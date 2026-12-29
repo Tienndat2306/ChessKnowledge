@@ -43,6 +43,20 @@ Local limits are 8 KiB per request, 32 KiB per response and 60 requests per minu
 
 ## Verification and contract maintenance
 
+### Optional SK-03 bridge check
+
+This opt-in command runs code from a trusted local ChessSensei checkout. Prepare Python 3.11 environments in both projects and start Docker Desktop. The default service remains standalone. The verifier compares the v1 JSON fixtures, runs the SK-01 and SK-02 checks and starts two real HTTP APIs. A deterministic Ky stub replaces Ollama during this test. Use only the test script for simulated reviews.
+
+```powershell
+& .\.venv\Scripts\python.exe scripts/verify_sk03.py --cached --chess-root D:\Game\ChessSensei --python D:\Game\ChessSensei\.venv311\Scripts\python.exe
+```
+
+The temporary knowledge project uses a random loopback port, separate token and disposable PostgreSQL volume. ChessSensei uses a temporary account database. The test simulates an unreachable endpoint, plays a legal local move, restores retrieval and verifies saved reference deletion. Its release ID is not a production release.
+
+For an approved deployment only, use the optional network overrides in both repositories following ChessSensei's docs/KNOWLEDGE.md. Leave both database services on their own project networks. The retrieval flag defaults to 0 and Ollama's existing endpoint remains unchanged.
+
+### Standalone checks
+
 For a self-contained SK-01 and SK-02 acceptance run from the project root, use the prepared Python 3.11 environment with Docker Desktop available.
 
 ```powershell

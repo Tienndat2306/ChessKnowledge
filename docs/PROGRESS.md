@@ -6,11 +6,20 @@ Updated 2026-12-29. [Setup and verification commands](../README.md) · [Design](
 |---|---|---|
 | SK-01 | Complete | Contract v1.0 frozen. Both cached and clean Docker acceptance runs passed on PostgreSQL 16.11. |
 | SK-02 | Complete | Repeatable local imports, review, rights checks, lexical retrieval and withdrawal passed in disposable PostgreSQL. Real publication requires a permission record and human decisions. |
-| SK-03 | Planned | Mock adapter, shared contract fixtures and feature-flagged Ky pilot with outage fallback. |
+| SK-03 | Complete | V1 contract pin, optional Ky integration and two-API outage checks passed. The pilot remains disabled by default. |
 | SK-04 | Planned | Freeze bilingual evaluation sets and compare baseline, lexical and hybrid retrieval. |
 | SK-05 | Planned | Approved collectors, resumable batches, quarantine, partitioned bulk storage and revocation. |
 | SK-06 | Planned | Reviewer dashboard, schedules, evidence inspection and rollback. |
 | SK-07 | Planned | Evaluate each new mentor and domain independently. |
+
+## SK-03 handoff
+
+Accepted 2026-12-29. Contract v1.0 and knowledge head sk02_corpus are unchanged. ChessSensei uses migration d91ea72b0403 after c391a8e42f10.
+
+- Added the optional internal Compose network override and the [two-API verifier](../README.md#optional-sk-03-bridge-check). The standalone services have no cross-project startup dependency.
+- Ran the verifier with --cached against the local ChessSensei checkout. V1 JSON pins matched. Temporary release lex-25edf4075b4640c38e5cb8867b852b7e passed guest VI and signed-in EN retrieval, citation checks, disconnection, a local game move, recovery and history deletion. Both API processes ran with a simulated teacher. An earlier repeat fell back on recovery. After reusing the TLS context the run passed with the 1.2-second deadline unchanged. This is a functional check, not a latency benchmark.
+- SenseiKnowledge passed 47 tests. ChessSensei passed 164 backend and 19 frontend tests, the production build and EN/VI keyboard checks in desktop and mobile Chrome layouts. Existing Starlette/AnyIO and frontend bundle size warnings remain.
+- All test data was disposable. No live deployment or publication. Next, freeze bilingual queries and evaluate retrieval-off, lexical and hybrid behavior in SK-04.
 
 ## SK-02 handoff
 

@@ -9,7 +9,7 @@ import httpx
 from verify_sk01 import ROOT, verify
 
 
-def corpus_check(compose, port, token):
+def corpus_check(compose, port, token, *, bridge=None):
     def worker(*args, answers=None):
         result = compose("run", "--rm", "-T", "--no-deps", "--pull", "never",
                          "knowledge-worker", "python", "-m", "senseiknowledge.cli", *args,
@@ -32,6 +32,8 @@ def corpus_check(compose, port, token):
     worker("validate", "--batch", "seed")
     worker("review", "--batch", "seed", answers="test-only\napprove\ntest\napprove\ntest\n")
     release = worker("publish", "--batch", "seed")
+    if bridge:
+        bridge(port, token)
     worker("ingest", "fixtures/seed")
     with httpx.Client(base_url=f"http://127.0.0.1:{port}", timeout=5, trust_env=False,
                       headers={"Authorization": f"Bearer {token}"}) as client:

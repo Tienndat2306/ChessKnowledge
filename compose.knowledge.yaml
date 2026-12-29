@@ -1,0 +1,10 @@
+services:
+  knowledge-api:
+    networks:
+      default: {}
+      retrieval:
+        aliases: [senseiknowledge-api]
+networks:
+  retrieval:
+    external: true
+    name: sensei-retrieval
