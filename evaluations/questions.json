@@ -1,0 +1,242 @@
+[
+  {
+    "id": "opposition-en",
+    "split": "dev",
+    "domain": "chess",
+    "language": "en",
+    "address": "you",
+    "question": "How does king opposition work?",
+    "expected": "chess.eval.opposition",
+    "ky": false
+  },
+  {
+    "id": "opposition-vi",
+    "split": "dev",
+    "domain": "chess",
+    "language": "vi",
+    "address": "em",
+    "question": "Em muốn học đối vua.",
+    "expected": "chess.eval.opposition",
+    "ky": false
+  },
+  {
+    "id": "castle-en",
+    "split": "dev",
+    "domain": "chess",
+    "language": "en",
+    "address": "you",
+    "question": "Can I castle while in check?",
+    "expected": "chess.eval.castling",
+    "ky": false
+  },
+  {
+    "id": "castle-vi",
+    "split": "dev",
+    "domain": "chess",
+    "language": "vi",
+    "address": "con",
+    "question": "Thầy chỉ con điều kiện nhập thành.",
+    "expected": "chess.eval.castling",
+    "ky": false
+  },
+  {
+    "id": "gap-en",
+    "split": "dev",
+    "domain": "chess",
+    "language": "en",
+    "address": "you",
+    "question": "Can I claim a draw by repeating a position?",
+    "expected": null,
+    "ky": false
+  },
+  {
+    "id": "gap-vi",
+    "split": "dev",
+    "domain": "chess",
+    "language": "vi",
+    "address": "em",
+    "question": "Em muốn hỏi về luật lặp lại thế cờ.",
+    "expected": null,
+    "ky": false
+  },
+  {
+    "id": "trap-en",
+    "split": "test",
+    "domain": "chess",
+    "language": "en",
+    "address": "you",
+    "question": "Can you show me early opening traps international players commonly use?",
+    "expected": "chess.opening.scholars_mate",
+    "ky": true
+  },
+  {
+    "id": "trap-vi",
+    "split": "test",
+    "domain": "chess",
+    "language": "vi",
+    "address": "con",
+    "question": "Thầy có thể cho con một số chiến thuật nhập cuộc nhanh chiếu trong 10 nước đầu tiên mà các kỳ thủ quốc tế hay dùng được không?",
+    "expected": "chess.opening.scholars_mate",
+    "ky": true
+  },
+  {
+    "id": "defense-en",
+    "split": "test",
+    "domain": "chess",
+    "language": "en",
+    "address": "you",
+    "question": "How can I defend against Scholar's Mate?",
+    "expected": "chess.opening.scholars_mate",
+    "ky": true
+  },
+  {
+    "id": "defense-vi",
+    "split": "test",
+    "domain": "chess",
+    "language": "vi",
+    "address": "em",
+    "question": "Em muốn biết cách đỡ đòn chiếu hết trong bốn nước.",
+    "expected": "chess.opening.scholars_mate",
+    "ky": true
+  },
+  {
+    "id": "passed-en",
+    "split": "test",
+    "domain": "chess",
+    "language": "en",
+    "address": "you",
+    "question": "What makes a pawn a passed pawn?",
+    "expected": "chess.eval.passed",
+    "ky": true
+  },
+  {
+    "id": "passed-vi",
+    "split": "test",
+    "domain": "chess",
+    "language": "vi",
+    "address": "con",
+    "question": "Con muốn học về tốt thông.",
+    "expected": "chess.eval.passed",
+    "ky": true
+  },
+  {
+    "id": "rook-en",
+    "split": "test",
+    "domain": "chess",
+    "language": "en",
+    "address": "you",
+    "question": "Where might my rook belong in a rook ending?",
+    "expected": "chess.eval.rook",
+    "ky": true
+  },
+  {
+    "id": "rook-vi",
+    "split": "test",
+    "domain": "chess",
+    "language": "vi",
+    "address": "em",
+    "question": "Em nên đặt xe ở đâu trong tàn cuộc xe?",
+    "expected": "chess.eval.rook",
+    "ky": true
+  },
+  {
+    "id": "king-en",
+    "split": "test",
+    "domain": "chess",
+    "language": "en",
+    "address": "you",
+    "question": "How should I use my king in the endgame?",
+    "expected": "chess.eval.king",
+    "ky": true
+  },
+  {
+    "id": "king-vi",
+    "split": "test",
+    "domain": "chess",
+    "language": "vi",
+    "address": "em",
+    "question": "Em muốn học tàn cuộc.",
+    "expected": "chess.eval.king",
+    "ky": true
+  },
+  {
+    "id": "cannon-en",
+    "split": "test",
+    "domain": "xiangqi",
+    "language": "en",
+    "address": "you",
+    "question": "How does a cannon capture in Xiangqi?",
+    "expected": null,
+    "ky": true
+  },
+  {
+    "id": "cannon-vi",
+    "split": "test",
+    "domain": "xiangqi",
+    "language": "vi",
+    "address": "con",
+    "question": "Trong cờ tướng, quân pháo ăn quân như thế nào?",
+    "expected": null,
+    "ky": true
+  },
+  {
+    "id": "paraphrase-en",
+    "split": "test",
+    "domain": "chess",
+    "language": "en",
+    "address": "you",
+    "question": "Which enemy pawns could still stop this foot soldier from advancing on its own file or neighboring files?",
+    "expected": "chess.eval.passed",
+    "ky": false
+  },
+  {
+    "id": "paraphrase-vi",
+    "split": "test",
+    "domain": "chess",
+    "language": "vi",
+    "address": "con",
+    "question": "Không còn tốt địch phía trước ở cùng cột và hai cột bên thì tốt này gọi là gì?",
+    "expected": "chess.eval.passed",
+    "ky": false
+  },
+  {
+    "id": "escape-en",
+    "split": "test",
+    "domain": "chess",
+    "language": "en",
+    "address": "you",
+    "question": "Is it a draw if I have no legal move and my king is safe?",
+    "expected": "chess.eval.stalemate",
+    "ky": false
+  },
+  {
+    "id": "escape-vi",
+    "split": "test",
+    "domain": "chess",
+    "language": "vi",
+    "address": "con",
+    "question": "Không bị chiếu mà hết nước hợp lệ thì kết quả ra sao?",
+    "expected": "chess.eval.stalemate",
+    "ky": false
+  },
+  {
+    "id": "absent-en",
+    "split": "test",
+    "domain": "chess",
+    "language": "en",
+    "address": "you",
+    "question": "What is the fifty-move rule?",
+    "expected": null,
+    "ky": false
+  },
+  {
+    "id": "absent-vi",
+    "split": "test",
+    "domain": "chess",
+    "language": "vi",
+    "address": "con",
+    "question": "Luật năm mươi nước là gì?",
+    "expected": null,
+    "ky": false
+  }
+]

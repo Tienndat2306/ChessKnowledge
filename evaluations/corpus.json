@@ -1,0 +1,79 @@
+[
+  [
+    "opposition",
+    "King opposition",
+    "Đối vua",
+    "With kings facing each other one square apart, the side forced to move its king yields ground. A spare pawn move can preserve the opposition.",
+    "Khi hai vua đối diện và cách nhau một ô trống, bên phải đi vua sẽ nhường đường. Một nước tốt dự trữ có thể giữ thế đối vua.",
+    [
+      "direct opposition",
+      "đối đỉnh"
+    ]
+  ],
+  [
+    "castling",
+    "Castling",
+    "Nhập thành",
+    "The king and chosen rook must not have moved. The intervening squares must be empty. The king may not be in check or pass through or land on an attacked square.",
+    "Vua và xe được chọn phải chưa di chuyển. Các ô giữa hai quân phải trống. Vua không được đang bị chiếu, đi qua hay đến ô bị tấn công.",
+    [
+      "castle",
+      "king safety"
+    ]
+  ],
+  [
+    "passed",
+    "Passed pawn",
+    "Tốt thông",
+    "No opposing pawn lies ahead on the same or a neighboring file. Before advancing, check whether the king can support the pawn and whether enemy pieces can blockade it.",
+    "Phía trước tốt thông không có tốt đối phương trên cùng cột hay hai cột kề. Trước khi đẩy, cần xét vua có thể hỗ trợ và quân đối phương có thể chặn tốt hay không.",
+    [
+      "chốt thông",
+      "passed pawns"
+    ]
+  ],
+  [
+    "rook",
+    "Rook endgame",
+    "Tàn cuộc xe",
+    "A useful starting plan is to put a rook behind a passed pawn. Check whether a side check can drive the supporting king away. Tactics may call for a different placement.",
+    "Trong tàn cuộc xe, có thể đặt xe sau tốt thông. Cần kiểm tra xem đòn chiếu ngang có đẩy vua hỗ trợ ra xa không. Tình huống chiến thuật có thể đòi hỏi cách bố trí khác.",
+    [
+      "rook ending",
+      "rook endings"
+    ]
+  ],
+  [
+    "king",
+    "Endgame",
+    "Tàn cuộc",
+    "In quiet endings the king can often approach the centre and support pawns. First check for enemy checks and mating threats.",
+    "Trong tàn cuộc yên tĩnh, vua thường có thể tiến về trung tâm và hỗ trợ tốt. Trước tiên cần kiểm tra các đòn chiếu và nguy cơ bị chiếu hết.",
+    [
+      "king activity",
+      "endgame king"
+    ]
+  ],
+  [
+    "fork",
+    "Fork",
+    "Đòn chĩa đôi",
+    "A fork attacks two targets with one piece. A knight can attack a king and a rook at the same time.",
+    "Đòn chĩa đôi dùng một quân tấn công hai mục tiêu. Mã có thể đồng thời chiếu vua và tấn công xe.",
+    [
+      "double attack",
+      "đòn đôi"
+    ]
+  ],
+  [
+    "stalemate",
+    "Stalemate",
+    "Hết nước đi",
+    "A player with no legal move who is not in check is stalemated. The game is drawn.",
+    "Bên đến lượt không bị chiếu nhưng không còn nước đi hợp lệ thì ván cờ hòa.",
+    [
+      "draw",
+      "hòa cờ"
+    ]
+  ]
+]

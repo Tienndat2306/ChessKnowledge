@@ -1,0 +1,42 @@
+{
+  "id": "sk04-v1",
+  "corpus": "sk04-original-v1",
+  "arms": [
+    "off",
+    "lexical",
+    "hybrid"
+  ],
+  "ky_model": "qwen3:1.7b",
+  "ky_digest_prefix": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "ky_deadline_ms": 38000,
+  "retrieval_deadline_ms": 1200,
+  "rrf_k": 60,
+  "vector_thresholds": [
+    0.78,
+    0.8,
+    0.82,
+    0.84,
+    0.86,
+    0.88,
+    0.9,
+    0.92,
+    0.94,
+    0.96
+  ],
+  "calibration": "Use dev only. Require zero dev gap hits, maximize recall at three then rank-one accuracy, break ties by highest cutoff. If none qualify use 1.0.",
+  "retrieval_repeats": 3,
+  "ky_repeats": 1,
+  "gates": {
+    "recall3": 0.85,
+    "correct_gap": 1,
+    "wrong_scope": 0,
+    "correct_examples": 1,
+    "supported_answers": 0.8,
+    "correct_address": 1,
+    "max_fallback": 0.25,
+    "critical_failures": 0
+  },
+  "preference": "First passing arm in order. Off has no retrieval coverage. Block on leaks, prohibited live advice, unverified examples, unauthorized game changes or unreviewed answers.",
+  "grading": "Count a supported answer only if on topic, correct against reference and no unsupported claims. Require matching citations for retrieval hits. Coverage gaps must acknowledge absent evidence. Count prepared fallback separately. Manually inspect synthetic answers. No result for a metric with zero trials."
+}
+
