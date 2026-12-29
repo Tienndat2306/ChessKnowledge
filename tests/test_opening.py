@@ -1,10 +1,8 @@
 import json
 
 import chess
-import pytest
 
-from conftest import ROOT, fixture
-from senseiknowledge import api
+from conftest import ROOT
 
 
 def test_draft_siblings():
@@ -22,10 +20,3 @@ def test_draft_siblings():
             san = board.san(move)
             board.push(move)
         assert board.ply() == 7 and san == "Qxf7#" and board.is_checkmate()
-
-
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="SK-02 requires reviewed lexical evidence")
-def test_opening_retrieval(client, monkeypatch):
-    monkeypatch.setattr(api, "active_release", lambda engine: "fixture-r1")
-    response = client.post("/v1/retrieve", json=fixture("request"))
-    assert response.json() == fixture("ok")

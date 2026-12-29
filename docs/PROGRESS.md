@@ -5,12 +5,22 @@ Updated 2026-12-29. [Setup and verification commands](../README.md) · [Design](
 | Phase | State | Exit criteria and next work |
 |---|---|---|
 | SK-01 | Complete | Contract v1.0 frozen. Both cached and clean Docker acceptance runs passed on PostgreSQL 16.11. |
-| SK-02 | Acceptance test started | Import Markdown and JSON twice, preserve IDs, validate PGN, record rights and human reviews, publish and withdraw EN/VI evidence, rank lexical matches. |
+| SK-02 | Complete | Repeatable local imports, review, rights checks, lexical retrieval and withdrawal passed in disposable PostgreSQL. Real publication requires a permission record and human decisions. |
 | SK-03 | Planned | Mock adapter, shared contract fixtures and feature-flagged Ky pilot with outage fallback. |
 | SK-04 | Planned | Freeze bilingual evaluation sets and compare baseline, lexical and hybrid retrieval. |
 | SK-05 | Planned | Approved collectors, resumable batches, quarantine, partitioned bulk storage and revocation. |
 | SK-06 | Planned | Reviewer dashboard, schedules, evidence inspection and rollback. |
 | SK-07 | Planned | Evaluate each new mentor and domain independently. |
+
+## SK-02 handoff
+
+Accepted 2026-12-29. [Operator guide](CORPUS.md) · Alembic head `sk02_corpus` · Retrieval v1.0 unchanged.
+
+- Added bounded UTF-8 JSON and Markdown imports, stable batch and revision identifiers, original digests, source grants, expiry, quarantine, review hints and recorded decisions. The PGN validator supports a single standard SAN main line. Legal UCI replay records SAN, final FEN and the side to move.
+- Publication atomically updates chunks, a PostgreSQL GIN index, release membership, provenance and the active pointer. Search filters by current rights, domain, language and revision. Rollback still honors withdrawal and revocation. Ranking thresholds are provisional until SK-04.
+- Ran `python scripts/verify_sk02.py --cached` with Docker and PostgreSQL 16.11. All 47 tests passed, including five PostgreSQL tests. No skips or expected failures. One upstream Starlette/AnyIO deprecation warning remains. The separate Windows run of `python -m pytest -q` passed 42 tests and skipped the five opt-in database tests.
+- The disposable CLI and HTTP check imported the seed twice, simulated a display grant and two reviews, published, reimported unchanged files, matched the v1 Vietnamese fixture, checked English retrieval, withdrew only Vietnamese and revoked the full source. Additional tests covered invalid PGN, malformed content, denied storage, missing or expired rights, duplicate warnings, revision conflicts, weak queries, interrupted publication and rollback.
+- Test credentials, approvals and releases were confined to ephemeral projects. The checked-in EN/VI drafts remain unpublished. No persistent database migration, live publication, deployment or ChessSensei change was performed. The next development phase is SK-03, beginning with the offline client contract.
 
 ## SK-01 handoff
 

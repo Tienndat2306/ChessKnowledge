@@ -20,5 +20,6 @@ def client(monkeypatch):
     token = secrets.token_hex(24)
     monkeypatch.setenv("SK_READ_TOKEN", token)
     monkeypatch.setattr(api, "active_release", lambda engine: None)
+    monkeypatch.setattr(api, "search", lambda engine, lookup: None)
     with TestClient(api.create_app(), headers={"Authorization": f"Bearer {token}"}) as c:
         yield c

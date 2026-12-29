@@ -1,0 +1,9 @@
+{
+  "batch_id": "seed",
+  "source_id": "original.openings",
+  "owner": "SenseiKnowledge",
+  "locator": "fixtures/seed",
+  "attribution": "SenseiKnowledge · Opening lessons · Scholar's Mate",
+  "storage": true,
+  "files": ["en.json", "vi.json"]
+}

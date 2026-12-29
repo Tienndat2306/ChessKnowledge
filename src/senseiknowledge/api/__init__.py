@@ -12,6 +12,7 @@ from sqlalchemy import create_engine
 
 from senseiknowledge.contracts import Failure, Lookup, Result
 from senseiknowledge.retrieval import active_release
+from senseiknowledge.retrieval.lexical import search
 from senseiknowledge.settings import database_url, secret
 
 BODY_LIMIT = 8192
@@ -111,14 +112,16 @@ def create_app() -> FastAPI:
     @app.post("/v1/retrieve", dependencies=[Depends(bearer)], response_model=Result,
               responses={code: {"model": Failure} for code in ERRORS})
     def retrieve(lookup: Lookup):
-        release = active_release(engine)
-        if not release:
+        result = search(engine, lookup)
+        if result is None:
             return failure(503)
-        # SK-02 will populate hits after rights and review filtering.
-        result = Result(schema_version="1.0", request_id=lookup.request_id,
-                        release_id=release, strategy="lexical", status="no_match", hits=[])
         result.check_request(lookup)
-        response = JSONResponse(result.model_dump(exclude_none=True))
-        return response if len(response.body) <= RESPONSE_LIMIT else failure(503)
+        while True:
+            response = JSONResponse(result.model_dump(exclude_none=True))
+            if len(response.body) <= RESPONSE_LIMIT:
+                return response
+            if len(result.hits) <= 1:
+                return failure(503)
+            result.hits.pop()
 
     return app

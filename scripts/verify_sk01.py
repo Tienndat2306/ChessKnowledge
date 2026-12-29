@@ -10,18 +10,19 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def verify(data_dir, *, cached=False):
+def verify(data_dir, *, cached=False, corpus_check=None):
     project = "sk01check" + secrets.token_hex(8)
     env = dict(os.environ, SK_DB_NAME="skcheck", SK_DB_USER="skcheck",
                SK_DB_PASSWORD=secrets.token_hex(32), SK_READ_TOKEN=secrets.token_hex(32),
                SK_DATA_ROOT=Path(data_dir).as_posix(), SK_HTTP_PORT="0", SK_SEARCH_MODE="lexical")
 
-    def compose(*args, capture=False):
+    def compose(*args, capture=False, answers=None):
         print(f"[{project}] docker compose {' '.join(args)}", flush=True)
         return subprocess.run(
             ["docker", "compose", "-f", "compose.yaml", "-p", project, *args],
             env=env, cwd=ROOT, check=True, text=True,
-            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE if capture else None,
+            stdin=subprocess.DEVNULL if answers is None else None, input=answers,
+            encoding="utf-8", stdout=subprocess.PIPE if capture else None,
             timeout=180 if args[0] == "run" else 900,
         ).stdout
 
@@ -43,7 +44,7 @@ def verify(data_dir, *, cached=False):
         compose("up", "-d", "--force-recreate", "--wait", "knowledge-db")
         if sql("SELECT value FROM persistence_probe") != "retained":
             raise RuntimeError("Volume persistence check failed")
-        if sql("SELECT version_num FROM alembic_version") != "sk01_foundation":
+        if sql("SELECT version_num FROM alembic_version") != "sk02_corpus":
             raise RuntimeError("Unexpected migration revision")
         compose("up", "-d", "--wait", "knowledge-api")
         address = compose("port", "knowledge-api", "8091", capture=True).strip()
@@ -52,6 +53,8 @@ def verify(data_dir, *, cached=False):
             raise RuntimeError("Unexpected API binding")
         env["SK_HTTP_PORT"] = port
         subprocess.run([sys.executable, "scripts/smoke.py"], cwd=ROOT, env=env, check=True)
+        if corpus_check:
+            corpus_check(compose, port, env["SK_READ_TOKEN"])
     finally:
         # Only this invocation's random project owns the disposable volume.
         compose("down", "--volumes")

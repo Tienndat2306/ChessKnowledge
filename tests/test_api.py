@@ -60,6 +60,7 @@ def test_contract(client, monkeypatch):
     lookup = Lookup.model_validate(fixture("request"))
     Result.model_validate(fixture("ok")).check_request(lookup)
     monkeypatch.setattr(api, "active_release", lambda engine: "fixture-r1")
+    monkeypatch.setattr(api, "search", lambda engine, req: Result.model_validate(fixture("no_match")))
     assert client.get("/health/ready").status_code == 200
     check(client.post(URL, json=lookup.model_dump()), 200, "no_match")
     for language in ("en", "vi"):
