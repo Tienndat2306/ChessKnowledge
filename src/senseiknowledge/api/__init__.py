@@ -25,7 +25,7 @@ def failure(status: int):
     return JSONResponse({"error": {"code": ERRORS[status]}}, status, headers)
 
 
-def create_app() -> FastAPI:
+def create_app(*, searcher=None) -> FastAPI:
     token = secret("SK_READ_TOKEN")
     url = database_url()
     if not token.isascii() or not token.isprintable() or " " in token or token == url.password:
@@ -112,7 +112,7 @@ def create_app() -> FastAPI:
     @app.post("/v1/retrieve", dependencies=[Depends(bearer)], response_model=Result,
               responses={code: {"model": Failure} for code in ERRORS})
     def retrieve(lookup: Lookup):
-        result = search(engine, lookup)
+        result = (searcher or search)(engine, lookup)
         if result is None:
             return failure(503)
         result.check_request(lookup)

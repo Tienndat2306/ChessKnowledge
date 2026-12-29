@@ -49,22 +49,26 @@ SEARCH = text("""
 """)
 
 
-def search(engine, lookup: Lookup):
+def ranked(conn, lookup: Lookup):
     phrase = fold(lookup.query)
     terms = sorted(set(phrase.split()) - STOP)
     params = dict(phrase=f" {phrase} ", terms=terms, query=" | ".join(terms),
                   domain=lookup.domain, language=lookup.language, limit=lookup.top_k,
                   minimum=CONFIG["min_terms"], bonus=CONFIG["exact_bonus"], two_terms=len(terms) == 2)
+    rows = conn.execute(SEARCH, params).mappings().all()
+    if not rows:
+        return None
+    hits = [Hit.model_validate({k: v for k, v in row.items()
+                                if k in Hit.model_fields and v is not None})
+            for row in rows if row["chunk_id"]]
+    return Result(schema_version="1.0", request_id=lookup.request_id,
+                  release_id=rows[0]["release_id"], strategy="lexical",
+                  status="ok" if hits else "no_match", hits=hits)
+
+
+def search(engine, lookup: Lookup):
     try:
         with engine.connect() as conn:
-            rows = conn.execute(SEARCH, params).mappings().all()
-        if not rows:
-            return None
-        hits = [Hit.model_validate({k: v for k, v in row.items()
-                                    if k in Hit.model_fields and v is not None})
-                for row in rows if row["chunk_id"]]
-        return Result(schema_version="1.0", request_id=lookup.request_id,
-                      release_id=rows[0]["release_id"], strategy="lexical",
-                      status="ok" if hits else "no_match", hits=hits)
+            return ranked(conn, lookup)
     except (SQLAlchemyError, ValueError):
         return None
