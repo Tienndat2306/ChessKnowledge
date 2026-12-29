@@ -193,7 +193,8 @@ def main():
     files = [HERE/f for f in ("protocol.json","questions.json","corpus.json","ky.py")]
     files += list((ROOT/"fixtures/seed").glob("*.json"))
     files += [args.chess/"backend/app/coach"/f for f in ("chat.py","context.py","ky.py","knowledge.py","linh.py")]
-    meta = {"pins": {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in files},
+    meta = {"pins": {("driver/" if f.parent == HERE else "coach/" if f.parent.name=="coach" else "seed/")
+                     + f.name: hashlib.sha256(f.read_bytes().replace(b"\r\n",b"\n")).hexdigest() for f in files},
             "ollama_image":docker("inspect",args.ollama,"--format","{{.Image}}")}
     if args.arm == "off":
         meta.update(teacher(args))

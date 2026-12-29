@@ -7,7 +7,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from senseiknowledge.contracts import Hit, Result
 from senseiknowledge.retrieval.lexical import ranked, search
-from .model import Encoder, PREPROCESS, REVISION
+from .model import Encoder
 
 
 def fuse(lexical, vector, limit, k):
@@ -59,18 +59,18 @@ MATCH = text("""
 
 
 class Hybrid:
-    def __init__(self, engine, release, protocol):
+    def __init__(self, engine, release, protocol, *, bge=False):
         self.release = release
         self.protocol = protocol
         self.threshold = 1.0
         t0 = time.perf_counter()
-        self.encoder = Encoder()
+        self.encoder = Encoder(bge=bge)
         with engine.begin() as conn:
             conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
-            conn.execute(text("""
+            conn.execute(text(f"""
                 CREATE TABLE eval_embeddings (
                     chunk_id text REFERENCES chunks, model_revision text, preprocessing_revision text,
-                    embedding vector(384) NOT NULL,
+                    embedding vector({self.encoder.dimension}) NOT NULL,
                     PRIMARY KEY (chunk_id, model_revision, preprocessing_revision)
                 )
             """))
@@ -81,7 +81,8 @@ class Hybrid:
                 vector = self.encoder.encode(item.title + "\n" + item.body, query=False)
                 conn.execute(text("""
                     INSERT INTO eval_embeddings VALUES (:id,:model,:pre,CAST(:value AS vector))
-                """), dict(id=item.chunk_id, model=REVISION, pre=PREPROCESS, value=json.dumps(vector)))
+                """), dict(id=item.chunk_id, model=self.encoder.revision, pre=self.encoder.preprocess,
+                           value=json.dumps(vector)))
             self.stats = dict(chunks=len(records), build_ms=round((time.perf_counter()-t0)*1000,2),
                               bytes=conn.scalar(text("SELECT pg_total_relation_size('eval_embeddings')")),
                               pgvector=conn.scalar(text("SELECT extversion FROM pg_extension WHERE extname='vector'")))
@@ -94,7 +95,7 @@ class Hybrid:
             if not lexical or lexical.release_id != self.release:
                 return lexical, None
             rows = conn.execute(MATCH, dict(release=self.release, query=json.dumps(encoded),
-                                           model=REVISION, pre=PREPROCESS, domain=query.domain,
+                                           model=self.encoder.revision, pre=self.encoder.preprocess, domain=query.domain,
                                            language=query.language)).mappings().all()
             pairs = [(row["score"], Hit.model_validate({key: value for key, value in row.items()
                        if key in Hit.model_fields and value is not None})) for row in rows]

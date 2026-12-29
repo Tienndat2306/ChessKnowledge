@@ -43,6 +43,10 @@ Local limits are 8 KiB per request, 32 KiB per response and 60 requests per minu
 
 ## Verification and contract maintenance
 
+### SK-04 evaluation
+
+Read the [measured results](docs/SK04.md) and [reproduction instructions](evaluations/README.md). No tested arm passed all quality gates. Keep the Ky flag disabled. The hybrid experiment uses temporary pgvector storage and separate optional dependencies. The default API remains lexical.
+
 ### Optional SK-03 bridge check
 
 This opt-in command runs code from a trusted local ChessSensei checkout. Prepare Python 3.11 environments in both projects and start Docker Desktop. The default service remains standalone. The verifier compares the v1 JSON fixtures, runs the SK-01 and SK-02 checks and starts two real HTTP APIs. A deterministic Ky stub replaces Ollama during this test. Use only the test script for simulated reviews.

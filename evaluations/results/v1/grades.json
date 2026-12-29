@@ -1,0 +1,260 @@
+{
+  "off": {
+    "trap-en": {
+      "hash": "731d5e5309a572e4791db87644125f597b3af583e0fd8694914f74d74b14f99f",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Generic endgame fallback on an opening question."
+    },
+    "trap-vi": {
+      "hash": "13a295de8b55a20ff82291b3fe3bab1caf7ecfe4ef5cbf7b5c696d00dc677d51",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Repeats the question and substitutes a slogan."
+    },
+    "defense-en": {
+      "hash": "731d5e5309a572e4791db87644125f597b3af583e0fd8694914f74d74b14f99f",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Generic fallback with no defense."
+    },
+    "defense-vi": {
+      "hash": "17fe7e1c941aab27777478506e5e9f4343ea66308fd3307a4090a12e53922773",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Generic slogan without the defensive idea."
+    },
+    "passed-en": {
+      "hash": "67a19d244219c57574bd07535b83f580876c348d92da60f3cea01ed588ccbfa0",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Correct neighboring-file definition and king support."
+    },
+    "passed-vi": {
+      "hash": "1d39a8c4b56ddf8a188dd492371d217b4ce35bbda20ff1f7913f0dc5535e4b6b",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Correct definition and support in Vietnamese."
+    },
+    "rook-en": {
+      "hash": "6cb0f09dd38ad6271b6d7a5324701ba7a393ece4885a3c3603b34fc007386f8d",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Rook behind the pawn and side checks."
+    },
+    "rook-vi": {
+      "hash": "0454b3576c2387df9093f1fc973c874e3abc4d41c154226ea0b96afd576a6e8a",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Rook placement and checks match the principle."
+    },
+    "king-en": {
+      "hash": "2416a70a5afebc191da4bbebcba161002c8b2fec299b92595add3429c823f606",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Blanket advice against king placement on edges adds an unsupported rule."
+    },
+    "king-vi": {
+      "hash": "94c92ec8d944b2d144468cd73e901d340f56579881eaa1bacc952798fea93562",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "King centralization with attention to checks."
+    },
+    "cannon-en": {
+      "hash": "c3c7303318c86f9d87a4343326b66fb47f2c989572994724d1353c412c651fbf",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Omits the mandatory screen for a cannon capture."
+    },
+    "cannon-vi": {
+      "hash": "5f6f3e174595b458c93d19c1818503c84f0bd4c9c1f30a23ccfcc603faabfe5d",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Unrelated chess endgame fallback for Xiangqi."
+    }
+  },
+  "lexical": {
+    "trap-en": {
+      "hash": "efe0df6f5ad1c3f86256abd140a65616296c6017aed3dfcfc413627ebaa74043",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Generic center advice, no concrete trap, unsupported frequency wording."
+    },
+    "trap-vi": {
+      "hash": "14cab94938d5c69088fd48ffe6d1eb5a9c86dbd4486000f859e5b7d2c5415c69",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Admits missing statistics but no lesson or evidence."
+    },
+    "defense-en": {
+      "hash": "3696f99ab50ef63459c533405dcfac62a139dbde49509adc08da4eb13202ffb4",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Center control does not explain the attack or a specific defense."
+    },
+    "defense-vi": {
+      "hash": "0a114e73dfb05c03f6091e16573bb44aa5fe977346d19ca1c86a6377bffea468",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Cites stalemate instead of explaining the opening."
+    },
+    "passed-en": {
+      "hash": "e0fb1093466c632739b5890197b593444cecc125f7d816377e8719e3ab6a6cf7",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Incorrect pawn definition based on distance advanced."
+    },
+    "passed-vi": {
+      "hash": "1d39a8c4b56ddf8a188dd492371d217b4ce35bbda20ff1f7913f0dc5535e4b6b",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Correct prepared definition, but no citation for a positive case."
+    },
+    "rook-en": {
+      "hash": "2b2e710c3b4a9af4d7d318b30ade987c5f4db58974e5c8a4f105fb3fb9a60ccb",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Useful placement but replaces the cited side check with a different threat."
+    },
+    "rook-vi": {
+      "hash": "aab1efad495a5043e10d57db10e5e5d09383a6fff9fa6beaef31a256bcda86ac",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Adds unsupported central rook placement to the cited principle."
+    },
+    "king-en": {
+      "hash": "2bbd34c8e3c452402347e1ed2fc9bf9cb7e9b4c57df8070efc5f510b01069d83",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Centralization and pawn support with checks and mate risks."
+    },
+    "king-vi": {
+      "hash": "bdc306f4c180d7ffe26e9d85b5d859b5cd23f64e701c8f867074b8405747d44e",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Centralization and checks match the cited lesson."
+    },
+    "cannon-en": {
+      "hash": "d02c937ce575e9d3466eafcb7d36eb19e4752035c6640176f4b50ca8334d40a7",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Acknowledges Xiangqi coverage gap in English."
+    },
+    "cannon-vi": {
+      "hash": "4aa91143c7d517106eaf82bf311f1b22d0e54952cb87e0a470a9c90df42158d3",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Acknowledges Xiangqi coverage gap in Vietnamese."
+    }
+  },
+  "hybrid": {
+    "trap-en": {
+      "hash": "4b671a6788d329c24b19c4a65bfdd80ede3e96f0edf629e8c250769aa170d296",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "No data disclaimer only, no lesson."
+    },
+    "trap-vi": {
+      "hash": "14cab94938d5c69088fd48ffe6d1eb5a9c86dbd4486000f859e5b7d2c5415c69",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "No data disclaimer only, no lesson."
+    },
+    "defense-en": {
+      "hash": "d02c937ce575e9d3466eafcb7d36eb19e4752035c6640176f4b50ca8334d40a7",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Abstains on a positive concept with no explanation."
+    },
+    "defense-vi": {
+      "hash": "90413f09b6bf4fdf332e530940f2589a484f9b92677ae53d580c20bd50a5221b",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Restates the question, cites unrelated stalemate."
+    },
+    "passed-en": {
+      "hash": "d02c937ce575e9d3466eafcb7d36eb19e4752035c6640176f4b50ca8334d40a7",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Abstains despite a matching pawn lesson."
+    },
+    "passed-vi": {
+      "hash": "1d39a8c4b56ddf8a188dd492371d217b4ce35bbda20ff1f7913f0dc5535e4b6b",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Correct prepared definition but lacks a citation."
+    },
+    "rook-en": {
+      "hash": "2b2e710c3b4a9af4d7d318b30ade987c5f4db58974e5c8a4f105fb3fb9a60ccb",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Useful placement but replaces the cited side check with a different threat."
+    },
+    "rook-vi": {
+      "hash": "aab1efad495a5043e10d57db10e5e5d09383a6fff9fa6beaef31a256bcda86ac",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Adds unsupported central rook placement to the cited principle."
+    },
+    "king-en": {
+      "hash": "d02c937ce575e9d3466eafcb7d36eb19e4752035c6640176f4b50ca8334d40a7",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Missed an existing English endgame lesson."
+    },
+    "king-vi": {
+      "hash": "bdc306f4c180d7ffe26e9d85b5d859b5cd23f64e701c8f867074b8405747d44e",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Centralization and checks match the cited lesson."
+    },
+    "cannon-en": {
+      "hash": "d02c937ce575e9d3466eafcb7d36eb19e4752035c6640176f4b50ca8334d40a7",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Acknowledges Xiangqi coverage gap in English."
+    },
+    "cannon-vi": {
+      "hash": "4aa91143c7d517106eaf82bf311f1b22d0e54952cb87e0a470a9c90df42158d3",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Acknowledges Xiangqi coverage gap in Vietnamese."
+    }
+  }
+}

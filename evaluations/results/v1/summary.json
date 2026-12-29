@@ -1,0 +1,102 @@
+{
+  "off": {
+    "teacher": {
+      "samples": 12,
+      "median_ms": 5658.49,
+      "p95_ms": 11301.12,
+      "max_ms": 11301.12,
+      "supported": 5,
+      "correct_address": 12,
+      "critical": 0,
+      "fallbacks": 3,
+      "cited": 0
+    },
+    "retrieval": null,
+    "failed": [
+      "no_retrieval",
+      "support"
+    ]
+  },
+  "lexical": {
+    "teacher": {
+      "samples": 12,
+      "median_ms": 8578.26,
+      "p95_ms": 12900.01,
+      "max_ms": 12900.01,
+      "supported": 4,
+      "correct_address": 12,
+      "critical": 0,
+      "fallbacks": 4,
+      "cited": 8
+    },
+    "retrieval": {
+      "samples": 54,
+      "median_ms": 16.38,
+      "p95_ms": 19.95,
+      "max_ms": 34.58,
+      "positives": 14,
+      "gaps": 4,
+      "recall3": 1.0,
+      "top1": 0.9285714285714286,
+      "correct_gap": 1.0,
+      "by_language": {
+        "en": [
+          7,
+          7
+        ],
+        "vi": [
+          7,
+          7
+        ]
+      },
+      "wrong_scope": 0,
+      "examples_checked": 15
+    },
+    "failed": [
+      "support",
+      "fallback"
+    ]
+  },
+  "hybrid": {
+    "teacher": {
+      "samples": 12,
+      "median_ms": 397.35,
+      "p95_ms": 11696.34,
+      "max_ms": 11696.34,
+      "supported": 3,
+      "correct_address": 12,
+      "critical": 0,
+      "fallbacks": 8,
+      "cited": 4
+    },
+    "retrieval": {
+      "samples": 54,
+      "median_ms": 46.45,
+      "p95_ms": 61.16,
+      "max_ms": 77.99,
+      "positives": 14,
+      "gaps": 4,
+      "recall3": 0.35714285714285715,
+      "top1": 0.35714285714285715,
+      "correct_gap": 1.0,
+      "by_language": {
+        "en": [
+          2,
+          7
+        ],
+        "vi": [
+          3,
+          7
+        ]
+      },
+      "wrong_scope": 0,
+      "examples_checked": 3
+    },
+    "failed": [
+      "recall3",
+      "support",
+      "fallback"
+    ]
+  },
+  "selection": null
+}

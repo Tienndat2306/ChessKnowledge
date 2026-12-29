@@ -7,10 +7,19 @@ Updated 2026-12-29. [Setup and verification commands](../README.md) · [Design](
 | SK-01 | Complete | Contract v1.0 frozen. Both cached and clean Docker acceptance runs passed on PostgreSQL 16.11. |
 | SK-02 | Complete | Repeatable local imports, review, rights checks, lexical retrieval and withdrawal passed in disposable PostgreSQL. Real publication requires a permission record and human decisions. |
 | SK-03 | Complete | V1 contract pin, optional Ky integration and two-API outage checks passed. The pilot remains disabled by default. |
-| SK-04 | Planned | Freeze bilingual evaluation sets and compare baseline, lexical and hybrid retrieval. |
+| SK-04 | Evaluation complete, release blocked | [Measured results](SK04.md). Keep lexical for experiments and the Ky pilot off. No arm passed all gates. |
 | SK-05 | Planned | Approved collectors, resumable batches, quarantine, partitioned bulk storage and revocation. |
 | SK-06 | Planned | Reviewer dashboard, schedules, evidence inspection and rollback. |
 | SK-07 | Planned | Evaluate each new mentor and domain independently. |
+
+## SK-04 handoff
+
+Evaluated 2026-12-29. Protocol sk04-v1, synthetic corpus sk04-original-v1, contract v1.0. [Reproduction](../evaluations/README.md) and [scores](../evaluations/results/v1/summary.json).
+
+- Ran Qwen3 1.7B locally for 36 synthetic turns across off, lexical and E5 hybrid. Lexical release lex-4e0ca9e4c2f54722b8ee06aacb65acd1 reached 14/14 recall@3 and hybrid release lex-4c5810fdfec84a27a5cb0cf1d1e38202 reached 5/14. Four coverage gaps were handled correctly by both retrievers. The separate BGE-M3 retrieval diagnostic reached 10/14.
+- Assistant grading found 5/12 supported turns off, 4/12 lexical and 3/12 hybrid. No strategy qualifies for automatic use. Human bilingual review and fresh held-out cases are still needed before any deployment decision.
+- Verified score reproducibility, safety checks for stale indexes and revoked permissions, 47 service tests and the two-API SK-03 regression on disposable release lex-0cc383f34ad4428aaa311a33045d708d. No production model, database, flag or network configuration changed.
+- Next priorities are correcting ambiguous lesson matches, adding reviewed defensive content and verifying generated claims. SK-05 remains separate from enabling automatic replies.
 
 ## SK-03 handoff
 
