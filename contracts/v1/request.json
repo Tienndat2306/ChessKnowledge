@@ -1,0 +1,7 @@
+{
+  "request_id": "lesson_000000001",
+  "domain": "chess",
+  "language": "vi",
+  "query": "bẫy khai cuộc chiếu hết trong mười nước đầu",
+  "top_k": 3
+}

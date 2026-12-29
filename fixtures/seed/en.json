@@ -1,0 +1,32 @@
+{
+  "source_id": "original.openings",
+  "document_id": "chess.opening.scholars_mate.en",
+  "concept_id": "chess.opening.scholars_mate",
+  "revision": 1,
+  "domain": "chess",
+  "topic": "opening_traps",
+  "language": "en",
+  "difficulty": "beginner",
+  "title": "Scholar's Mate",
+  "aliases": [
+    "four-move mate",
+    "chiếu hết bốn nước",
+    "bẫy khai cuộc"
+  ],
+  "text": "The queen and bishop coordinate against f7. This example depends on a defensive mistake. Black can prevent the threat.",
+  "example": {
+    "variant": "standard",
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "moves_uci": [
+      "e2e4",
+      "e7e5",
+      "d1h5",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "h5f7"
+    ],
+    "claim": "checkmate"
+  },
+  "status": "draft"
+}

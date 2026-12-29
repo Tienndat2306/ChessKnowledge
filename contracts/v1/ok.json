@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "request_id": "lesson_000000001",
+  "release_id": "fixture-r1",
+  "strategy": "lexical",
+  "status": "ok",
+  "hits": [
+    {
+      "chunk_id": "chess.opening.scholars_mate.vi.r1.c01",
+      "concept_id": "chess.opening.scholars_mate",
+      "revision": 1,
+      "domain": "chess",
+      "language": "vi",
+      "title": "Chiếu hết trong bốn nước",
+      "text": "Hậu và tượng phối hợp tấn công điểm yếu f7. Đây là ví dụ khi bên đen phòng thủ sai. Bên đen có thể ngăn đòn đánh.",
+      "source_id": "original.openings",
+      "attribution": "SenseiKnowledge · Opening lessons · Scholar's Mate",
+      "example": {
+        "variant": "standard",
+        "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves_uci": [
+          "e2e4",
+          "e7e5",
+          "d1h5",
+          "b8c6",
+          "f1c4",
+          "g8f6",
+          "h5f7"
+        ],
+        "claim": "checkmate"
+      }
+    }
+  ]
+}

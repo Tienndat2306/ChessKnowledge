@@ -1,0 +1,54 @@
+# SenseiKnowledge progress
+
+Updated 2026-12-29. [Setup and verification commands](../README.md) · [Design](../IMPLEMENTATION.md) · [Contract v1.0](../contracts/v1/openapi.json)
+
+| Phase | State | Exit criteria and next work |
+|---|---|---|
+| SK-01 | Complete | Contract v1.0 frozen. Both cached and clean Docker acceptance runs passed on PostgreSQL 16.11. |
+| SK-02 | Acceptance test started | Import Markdown and JSON twice, preserve IDs, validate PGN, record rights and human reviews, publish and withdraw EN/VI evidence, rank lexical matches. |
+| SK-03 | Planned | Mock adapter, shared contract fixtures and feature-flagged Ky pilot with outage fallback. |
+| SK-04 | Planned | Freeze bilingual evaluation sets and compare baseline, lexical and hybrid retrieval. |
+| SK-05 | Planned | Approved collectors, resumable batches, quarantine, partitioned bulk storage and revocation. |
+| SK-06 | Planned | Reviewer dashboard, schedules, evidence inspection and rollback. |
+| SK-07 | Planned | Evaluate each new mentor and domain independently. |
+
+## SK-01 handoff
+
+### Accepted on 2026-12-29
+
+- Both `python scripts/verify_sk01.py --cached` and `python scripts/verify_sk01.py` finished with `SK-01 acceptance checks passed`. Docker Engine 29.9.3 and Buildx 0.38.1 were available. The clean image passed pip check.
+- Each container run had 27 passing tests, zero skips and one strict expected failure for SK-02 opening retrieval. Starlette emitted one AnyIO deprecation warning.
+- PostgreSQL 16.11 passed upgrade from empty, synthetic release readiness, authenticated no-match and downgrade. The migration head `sk01_foundation` and a stored marker survived database container recreation.
+- The live API returned 200 for liveness, 503 for readiness before publication, 401 for missing credentials and 503 not_ready for authenticated retrieval without a release. Both isolated projects cleaned up their containers, private volumes and networks.
+- No corpus was published. The next milestone is SK-02. ChessSensei remains disconnected.
+
+## Earlier attempts (resolved)
+
+### Host retry and worker diagnostics
+
+- The owner's Windows run built the image with pip check and started a healthy PostgreSQL 16.11 container. A KeyboardInterrupt occurred while waiting for the worker command. The temporary database, volume and network were removed. No pytest result was reported. Migration, persistence and container HTTP checks remain unverified.
+- Git now recognizes the standalone repository on main with no commits. Docker Engine remains inaccessible from the agent session.
+- Retry with `python scripts/verify_sk01.py --cached`. The verifier prints each Compose command, runs the worker non-interactively with a 180-second timeout and shows individual test results. Cached builds still check for changed files. Only the final success message closes the acceptance run.
+
+### Acceptance retry on 2026-12-29
+
+- Rechecked Docker Engine, Buildx and Git. The session denied access to the Docker Desktop Linux pipe, the Buildx lock and creation of `.git`. Sandbox approval prompts were disabled. No containers or Git metadata were created.
+- Ran `.venv-check\Scripts\python.exe scripts/verify_sk01.py`. Compose configuration passed, including a loopback-only dynamic API port and a project-scoped volume. The build stopped at the Buildx lock before PostgreSQL started.
+- Ran `.venv-check\Scripts\python.exe -m pytest -q -rsx`. 26 tests passed, the PostgreSQL integration test skipped and the SK-02 opening test failed as expected. Alembic reported one head (`sk01_foundation`) and generated upgrade and downgrade SQL offline.
+- Strengthened the smoke check to require HTTP 200, the exact liveness body and no-store caching. With a real local Uvicorn process and an intentionally unavailable database, the HTTP checks passed (live 200, ready 503, anonymous retrieval 401, authenticated retrieval 503). This does not establish that a migrated database is readable.
+- Keep SK-01 open until the isolated acceptance command completes with Docker access. Verify Git initialization separately before tagging.
+
+### Follow-up verification
+
+- Installed the updated lock into a fresh Windows Python 3.11 environment (`.venv-check`) from cached wheels with no network access. Updated annotated-doc, Mako and MarkupSafe and removed unused sniffio. Dependency checks passed. The suite returned 26 passed, one PostgreSQL skip and one expected SK-02 failure, with the Starlette deprecation warning. Both Alembic SQL generation directions passed again.
+- Extended the PostgreSQL test with an active synthetic release to distinguish a successful empty lookup from a failed database query. Added `python scripts/verify_sk01.py` for the isolated build, migration, persistence and HTTP checks.
+- The acceptance run passed Compose configuration validation and stopped at the Docker Buildx lock with access denied. Docker engine access and creation of the Git metadata directory were also denied. PostgreSQL execution, container persistence, Docker HTTP checks and Git tagging remain open. No SK-01 release has been declared.
+
+### Initial implementation
+
+- Python 3.11, FastAPI, SQLAlchemy 2, psycopg 3, Alembic head `sk01_foundation`, PostgreSQL 16.11 and a separate dependency lock. Eight tables cover source rights, import identity and checkpoints, bilingual documents, revisions, chunks, examples, releases and membership.
+- Three routes, a private authenticated HTTPX test client, stable error fixtures and EN/VI draft lessons. No release has been published. The example release `fixture-r1` exists only in tests. No reviewer or permission record has been invented.
+- Compared ChessSensei dependencies, Compose configuration, coach routing, language resolution, mentor facts and Ky lesson selection. Its Alembic head was `b279d33a121a`. No changes were made there. Its backend retains ownership of policy, prompts and sessions.
+- Ran `python -m pip check`, `python -m pytest -q` (26 passed, one opt-in PostgreSQL skip, one strict expected failure), `python -m alembic heads`, offline upgrade and downgrade SQL generation and `docker compose --profile tools config --services`. Starlette emitted an AnyIO deprecation warning. Replayed the seven legal plies through Qxf7#. Confirmed the expected failure with `--runxfail`.
+- A local Uvicorn HTTP smoke check with an unreachable database passed for liveness, readiness, unauthorized and authenticated requests. SQLite exercised the release selection query only. Docker engine access was denied, so no container build or live PostgreSQL migration has been verified. Local tests used independently copied package files from the existing Python 3.11 installation because package network access was unavailable. A clean lock install still needs verification.
+- Git initialization was denied by workspace permissions. The snapshot and files are present locally, pending version control. No cross-project network, deployment, model calls or retrieval adapter were enabled.

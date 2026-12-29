@@ -1,0 +1,52 @@
+name: senseiknowledge
+x-service: &service
+  image: senseiknowledge:local
+  build: .
+  depends_on:
+    knowledge-db:
+      condition: service_healthy
+  environment: &database
+    SK_DB_HOST: knowledge-db
+    SK_DB_NAME: ${SK_DB_NAME:-senseiknowledge}
+    SK_DB_USER: ${SK_DB_USER:-knowledge}
+    SK_DB_PASSWORD: ${SK_DB_PASSWORD:?Set SK_DB_PASSWORD}
+
+services:
+  knowledge-db:
+    image: postgres:16.11-bookworm
+    environment:
+      POSTGRES_DB: ${SK_DB_NAME:-senseiknowledge}
+      POSTGRES_USER: ${SK_DB_USER:-knowledge}
+      POSTGRES_PASSWORD: ${SK_DB_PASSWORD:?Set SK_DB_PASSWORD}
+      POSTGRES_INITDB_ARGS: --encoding=UTF8
+    volumes:
+      - knowledge_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  knowledge-api:
+    <<: *service
+    environment:
+      <<: *database
+      SK_READ_TOKEN: ${SK_READ_TOKEN:?Set SK_READ_TOKEN}
+      SK_SEARCH_MODE: ${SK_SEARCH_MODE:-lexical}
+    ports:
+      - "127.0.0.1:${SK_HTTP_PORT:-8091}:8091"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8091/health/live', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  knowledge-worker:
+    <<: *service
+    profiles: [tools]
+    command: ["python", "-m", "senseiknowledge.cli", "--help"]
+    volumes:
+      - "${SK_DATA_ROOT:-./data}:/data"
+
+volumes:
+  knowledge_pgdata: {}

@@ -1,0 +1,10 @@
+**
+!requirements.lock
+!src/**
+!fixtures/**
+!contracts/**
+!tests/**
+!migrations/**
+!alembic.ini
+!pyproject.toml
+**/__pycache__
