@@ -1,0 +1,3 @@
+concept_id,language,title,text,topic,difficulty
+chess.skewer,vi,Đòn xiên,"Đòn xiên là một chiến thuật tấn công hai quân thẳng hàng. Khi quân phía trước tránh đòn, quân phía sau có thể bị bắt.",tactics,beginner
+chess.skewer,en,Skewer,"A skewer is a tactic against two pieces on the same line. When the front piece moves away, the piece behind it may be captured.",tactics,beginner

@@ -41,12 +41,61 @@ services:
       timeout: 3s
       retries: 12
 
+  knowledge-admin:
+    <<: *service
+    profiles: [admin]
+    environment:
+      <<: *database
+      SK_ADMIN_PASSWORD_HASH: ${SK_ADMIN_PASSWORD_HASH:-}
+      SK_ADMIN_DEMO: ${SK_ADMIN_DEMO:-0}
+      SK_MODEL_ROOT: /models
+      SK_DATA_ROOT: /data
+      SK_ALLOW_WEB: ${SK_ADMIN_WEB:-0}
+      SK_FEED_WEB: ${SK_FEED_WEB:-0}
+      SK_READ_TOKEN: ${SK_READ_TOKEN:?Set SK_READ_TOKEN}
+    volumes:
+      - "./models:/models:ro"
+      - "${SK_DATA_ROOT:-./data}:/data"
+    command: ["uvicorn", "senseiknowledge.dashboard:create_app", "--factory", "--host", "0.0.0.0", "--port", "8092", "--no-access-log", "--no-proxy-headers"]
+    ports:
+      - "127.0.0.1:${SK_ADMIN_PORT:-8092}:8092"
+
+  knowledge-scheduler:
+    <<: *service
+    profiles: [schedule]
+    environment:
+      <<: *database
+      SK_DATA_ROOT: /data
+      SK_ALLOW_WEB: ${SK_SCHEDULE_WEB:-0}
+      SK_FEED_WEB: ${SK_FEED_WEB:-0}
+    command: ["python", "-m", "senseiknowledge.dashboard.scheduler"]
+    volumes:
+      - "${SK_DATA_ROOT:-./data}:/data"
+
   knowledge-worker:
     <<: *service
+    environment:
+      <<: *database
+      SK_DATA_ROOT: /data
     profiles: [tools]
     command: ["python", "-m", "senseiknowledge.cli", "--help"]
     volumes:
       - "${SK_DATA_ROOT:-./data}:/data"
+
+  knowledge-collector:
+    <<: *service
+    profiles: [collect]
+    environment:
+      <<: *database
+      SK_DATA_ROOT: /data
+      SK_ALLOW_WEB: "1"
+    command: ["python", "-m", "senseiknowledge.cli", "collect", "--help"]
+    volumes:
+      - "${SK_DATA_ROOT:-./data}:/data"
+    networks: [default, collector]
+
+networks:
+  collector: {}
 
 volumes:
   knowledge_pgdata: {}

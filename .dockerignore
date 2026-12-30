@@ -1,5 +1,6 @@
 **
 !requirements.lock
+!processing.lock
 !src/**
 !fixtures/**
 !contracts/**

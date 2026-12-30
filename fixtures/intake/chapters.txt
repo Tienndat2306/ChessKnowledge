@@ -1,0 +1,5 @@
+Chương 1. Cột mở
+Cột mở là cột không có tốt của cả hai bên. Trước khi đưa xe lên cột mở, hãy kiểm tra xem xe có thể xâm nhập an toàn hay không.
+
+Chương 2. Tốt thông
+Tốt thông là tốt không còn tốt đối phương phía trước trên cùng cột hoặc hai cột liền kề. Vua đối phương vẫn có thể chặn tốt thông.
