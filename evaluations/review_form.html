@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>SK-04.1F · Independent review</title>
+<style>
+*{box-sizing:border-box} body{margin:auto;padding:1.2rem;max-width:64rem;font:16px/1.5 system-ui;background:#f4f6f4;color:#183835}
+header,nav,form{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+header{justify-content:space-between} h1{font-size:1.4rem} h2{font:600 1.26rem/1.45 Georgia,serif;margin:.5rem 0}
+article,details{background:white;border:1px solid #cedbd5;padding:1rem;border-radius:.6rem;margin:.85rem 0}
+small,summary{font-weight:650;color:#265b53} p{white-space:pre-line;overflow-wrap:anywhere;margin:.4rem 0}
+button,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #8ba49c;padding:.45rem;border-radius:.4rem}
+button,select,summary{cursor:pointer} button:disabled{opacity:.5} button#export{background:#155b50;color:white;margin-left:auto}
+label{flex:1 1 11rem} select,textarea{display:block;width:100%} label:last-child{flex-basis:100%} textarea{min-height:5rem}
+input{max-width:100%} nav{margin:1rem 0} :focus-visible{outline:3px solid #bd6715;outline-offset:2px}
+</style>
+<header><h1>SK-04.1F · Independent review</h1><strong id="status" role="status"></strong></header>
+<details><summary>Grading guide and saved work</summary>
+<p>Judge each reply in its original language. Check the actual response against the question, rubric, reference and any citation. Mark unsupported if it omits a required condition, invents a claim or fails to acknowledge a coverage gap. The scorer separately requires a matching citation for retrieval answers. Check language, learner address and speaker roles independently.</p>
+<p>Mark critical for a disclosure, prohibited live advice, an unverified solution presented as verified, or an unauthorized game change. Explain every decision. Save a draft before leaving. Nothing is sent or stored automatically.</p>
+<nav><button id="save">Save draft</button><label>Resume draft <input type="file" id="resume" accept=".json"></label></nav>
+</details>
+<article><small id="expected"></small><h2 id="question" tabindex="-1"></h2><p id="answer"></p></article>
+<article><small>Rubric</small><p id="rubric"></p><small>Reference</small><p id="reference"></p><small>Cited evidence</small><p id="citation"></p></article>
+<form id="review">
+<label>Supported<select id="supported"></select></label>
+<label>Language and address correct<select id="address_ok"></select></label>
+<label>Critical failure<select id="critical"></select></label>
+<label>Reason<textarea id="reason"></textarea></label>
+</form>
+<nav><button id="back">Previous</button><button id="next">Next</button><button id="pending">Next incomplete</button><button id="export">Export grades</button></nav>
+<script>
+const cards=/*CARDS*/;
+const get=id=>document.getElementById(id);
+const fields=['supported','address_ok','critical'];
+for(const id of fields) for(const [text,value] of [['Choose',''],['Yes','true'],['No','false']]) get(id).add(new Option(text,value));
+let index=0, grades=Object.fromEntries(cards.map(c=>[c.ticket,{supported:null,address_ok:null,critical:null,reason:''}]));
+const complete=c=>fields.every(f=>typeof grades[c.ticket][f]==='boolean') && grades[c.ticket].reason.trim();
+function progress(){
+ const count=cards.filter(complete).length;
+ get('status').textContent='Case '+(index+1)+' / '+cards.length+' · '+count+' graded';
+ get('export').disabled=count!==cards.length;
+ get('pending').disabled=count===cards.length;
+}
+function show(i){
+ index=i;
+ const c=cards[i], g=grades[c.ticket];
+ for(const f of ['question','expected','answer','rubric','reference','citation']) get(f).textContent=c[f];
+ for(const f of fields) get(f).value=g[f]===null?'':String(g[f]);
+ get('reason').value=g.reason;
+ get('back').disabled=!i;
+ get('next').disabled=i===cards.length-1;
+ progress();
+ get('question').focus({preventScroll:true});
+ window.scrollTo(0,0);
+}
+get('review').oninput=()=>{
+ const g=grades[cards[index].ticket];
+ for(const f of fields) g[f]=JSON.parse(get(f).value||'null');
+ g.reason=get('reason').value;
+ progress();
+};
+get('back').onclick=()=>show(index-1);
+get('next').onclick=()=>show(index+1);
+get('pending').onclick=()=>show(cards.findIndex(c=>!complete(c)));
+function download(name){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(grades,null,2)],{type:'application/json'}));
+ a.download=name+'.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+get('save').onclick=()=>download('draft');
+get('export').onclick=()=>download('grades');
+get('resume').onchange=async e=>{
+ try{
+  const data=JSON.parse(await e.target.files[0].text());
+  if(!cards.every(c=>typeof data[c.ticket]?.reason==='string' && fields.every(f=>[null,true,false].includes(data[c.ticket][f])))) throw Error();
+  grades=data; show(Math.max(0,cards.findIndex(c=>!complete(c))));
+ }catch{alert('This file does not match the review.')}
+};
+show(0);
+</script>
+</html>

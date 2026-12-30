@@ -1,0 +1,31 @@
+{
+  "source_id": "original.foundations",
+  "document_id": "chess.passed_pawn.support.vi",
+  "concept_id": "chess.passed_pawn.support",
+  "revision": 1,
+  "domain": "chess",
+  "topic": "passed_pawn",
+  "language": "vi",
+  "difficulty": "beginner",
+  "title": "Dùng vua hỗ trợ tốt thông",
+  "aliases": [
+    "passed pawn",
+    "tốt thông",
+    "chốt thông"
+  ],
+  "intents": [
+    "strategy"
+  ],
+  "text": "Trước khi đẩy tốt thông, hãy xem quân nào sẽ bảo vệ tốt sau khi nó tiến. Trong thế này vua Trắng ở b4, tốt Trắng ở d5. Nếu đẩy tốt ngay, vua Trắng chưa bảo vệ được tốt ở ô mới. Trắng đưa vua lại gần trước để vừa bảo vệ tốt vừa kiểm soát ô phía trước. Sau khi Đen đưa vua đến gần, Trắng tiến tốt dưới sự bảo vệ của vua. Cách hỗ trợ này không bảo đảm tốt sẽ phong cấp.",
+  "example": {
+    "variant": "standard",
+    "start_fen": "6k1/8/8/3P4/1K6/8/8/8 w - - 0 1",
+    "moves_uci": [
+      "b4c5",
+      "g8f7",
+      "d5d6"
+    ],
+    "claim": "legal"
+  },
+  "status": "draft"
+}

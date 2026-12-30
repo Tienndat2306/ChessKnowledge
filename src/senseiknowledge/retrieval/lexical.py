@@ -3,12 +3,9 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
 from senseiknowledge.contracts import Hit, Lookup, Result
-from senseiknowledge.indexing import CONFIG, fold
+from senseiknowledge.retrieval.query import parameters
 
-STOP = set("a an of to the in is can i how do against what and my for me con em thay cho ve "
-           "trong co the mot nhung la nao toi o va hay gi duoc khong hoc muon".split())
-
-SEARCH = text("""
+SEARCH = text(r"""
     SELECT active.release_id, best.*
     FROM (
         SELECT release_id FROM releases
@@ -24,8 +21,9 @@ SEARCH = text("""
                 jsonb_build_object('variant',e.variant,'start_fen',e.start_fen,
                                    'moves_uci',e.moves_uci,'claim',e.claim)
             END AS example,
-            ts_rank_cd(c.search_vector,to_tsquery('simple',:query)) +
-                CASE WHEN flags.exact THEN :bonus ELSE 0 END AS score
+            flags.supported, bool_or(flags.supported) OVER () AS has_support,
+            lower(r.title) = ANY(CAST(:titles AS text[])) AS title_match,
+            flags.exact, ts_rank_cd(c.search_vector,to_tsquery('simple',:query)) AS score
         FROM release_members m
         JOIN revisions r USING(document_id,revision)
         JOIN documents d USING(document_id)
@@ -33,29 +31,52 @@ SEARCH = text("""
         JOIN eligible_sources s USING(source_id)
         LEFT JOIN examples e USING(document_id,revision)
         CROSS JOIN LATERAL (
-            SELECT EXISTS (SELECT 1 FROM unnest(c.keywords) AS k
-                WHERE strpos(:phrase, ' ' || k || ' ')>0) AS exact
+            SELECT CASE WHEN :alternative THEN lower(c.body)
+                        ELSE regexp_replace(lower(c.body),'\n\n(alternative|biến khác) ·.*$', '')
+                   END AS main
+        ) passage
+        CROSS JOIN LATERAL (
+            SELECT CASE WHEN :named THEN c.keywords && CAST(:labels AS text[])
+                        ELSE EXISTS (SELECT 1 FROM unnest(c.keywords) AS k
+                              WHERE strpos(:phrase, ' ' || k || ' ')>0
+                                AND k NOT IN ('draw','hoa co','defense','phong thu'))
+                   END AS exact,
+                   coalesce(jsonb_exists(r.payload->'intents', :intent), false) AS supported
         ) flags
         WHERE m.release_id=active.release_id AND r.status='published'
           AND d.domain=:domain AND d.language=:language
-          AND c.search_vector @@ to_tsquery('simple',:query)
-          AND (flags.exact OR
-               (:two_terms AND c.search_vector @@ phraseto_tsquery('simple',:phrase)) OR
-               (SELECT count(*) FROM unnest(CAST(:terms AS text[])) AS t
-                WHERE t=ANY(tsvector_to_array(c.search_vector))) >= :minimum)
+          AND :allowed AND c.search_vector @@ to_tsquery('simple',:query)
+          AND (:puzzle = '' OR :puzzle = ANY(c.aliases))
+          AND (NOT :theory OR r.payload->'intents' IS NULL
+               OR jsonb_exists(r.payload->'intents','definition'))
+          AND (cardinality(CAST(:moves AS text[])) = 0 OR
+               CAST(:moves AS text[]) <@ regexp_split_to_array(passage.main, '[^a-z0-9]+'))
+          AND (cardinality(CAST(:squares AS text[])) = 0 OR
+               CAST(:squares AS text[]) <@ ARRAY(
+                 SELECT m[1] FROM regexp_matches(passage.main,
+                     '\m(?:[kqrbn]?[a-h1-8]?x?)?([a-h][1-8])\M','g') AS m))
+          AND (flags.exact OR (NOT :named AND (
+                (:two_terms AND c.search_vector @@ phraseto_tsquery('simple',:phrase)) OR
+                (SELECT count(*) FROM unnest(CAST(:terms AS text[])) AS t
+                 WHERE t=ANY(tsvector_to_array(c.search_vector))) >= :minimum)))
+          AND (:intent = '' OR flags.supported OR
+               (r.payload->'intents' IS NULL AND (
+                    :legacy OR (:intent = 'example' AND e.validation IS NOT NULL AND d.domain='chess'))))
         ORDER BY d.concept_id,score DESC,c.ordinal
-    ) best ON true
-    ORDER BY best.score DESC,best.chunk_id LIMIT :limit
+    ) best ON best.supported = best.has_support
+    ORDER BY best.title_match DESC,best.exact DESC,best.score DESC,best.chunk_id LIMIT :limit
 """)
 
 
-def ranked(conn, lookup: Lookup):
-    phrase = fold(lookup.query)
-    terms = sorted(set(phrase.split()) - STOP)
-    params = dict(phrase=f" {phrase} ", terms=terms, query=" | ".join(terms),
-                  domain=lookup.domain, language=lookup.language, limit=lookup.top_k,
-                  minimum=CONFIG["min_terms"], bonus=CONFIG["exact_bonus"], two_terms=len(terms) == 2)
+def rank_rows(conn, lookup: Lookup):
+    params = dict(parameters(lookup.query), domain=lookup.domain,
+                  language=lookup.language, limit=lookup.top_k)
     rows = conn.execute(SEARCH, params).mappings().all()
+    return params, rows
+
+
+def ranked(conn, lookup: Lookup):
+    _, rows = rank_rows(conn, lookup)
     if not rows:
         return None
     hits = [Hit.model_validate({k: v for k, v in row.items()

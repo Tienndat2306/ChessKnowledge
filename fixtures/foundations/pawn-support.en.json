@@ -1,0 +1,31 @@
+{
+  "source_id": "original.foundations",
+  "document_id": "chess.passed_pawn.support.en",
+  "concept_id": "chess.passed_pawn.support",
+  "revision": 1,
+  "domain": "chess",
+  "topic": "passed_pawn",
+  "language": "en",
+  "difficulty": "beginner",
+  "title": "Escorting a passed pawn",
+  "aliases": [
+    "passed pawn",
+    "tốt thông",
+    "chốt thông"
+  ],
+  "intents": [
+    "strategy"
+  ],
+  "text": "Before pushing your passed pawn, check who will protect it after the move. Here White’s king starts on b4 and the pawn on d5. If the pawn advances immediately, its king cannot protect it on the next square. White first moves the king closer so that it guards both the pawn and the square ahead. After Black brings the king nearer, White advances with support. This shows how to escort the pawn without assuming promotion is certain.",
+  "example": {
+    "variant": "standard",
+    "start_fen": "6k1/8/8/3P4/1K6/8/8/8 w - - 0 1",
+    "moves_uci": [
+      "b4c5",
+      "g8f7",
+      "d5d6"
+    ],
+    "claim": "legal"
+  },
+  "status": "draft"
+}

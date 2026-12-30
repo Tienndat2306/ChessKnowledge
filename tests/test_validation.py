@@ -5,7 +5,7 @@ import pytest
 
 from conftest import ROOT, fixture
 from senseiknowledge.contracts import Example
-from senseiknowledge.indexing import fold, passages
+from senseiknowledge.indexing import chunks, fold, passages
 from senseiknowledge.ingest import parse, read_file
 from senseiknowledge.validation import parse_pgn, replay
 
@@ -61,3 +61,17 @@ def test_bounded_inputs_and_passages(tmp_path):
     path.write_bytes(b"a" * 262145)
     with pytest.raises(ValueError):
         read_file(path)
+
+
+@pytest.mark.parametrize("intents", [["statistics"], ["defense", "defense"], "rules", ["other"]])
+def test_invalid_lesson_intents(intents):
+    draft = json.loads((ROOT / "fixtures/seed/en.json").read_text("utf8"))
+    with pytest.raises(ValueError):
+        parse(json.dumps(draft | {"intents": intents}).encode(), "lesson.json")
+
+
+def test_intent_must_describe_the_returned_passage():
+    draft = json.loads((ROOT / "fixtures/seed/en.json").read_text("utf8"))
+    draft.update(text="A long lesson. " * 110, intents=["strategy"], example=None)
+    with pytest.raises(ValueError, match="keep_intents_in_one_excerpt"):
+        list(chunks(parse(json.dumps(draft).encode(), "lesson.json")))

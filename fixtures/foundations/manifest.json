@@ -1,0 +1,20 @@
+{
+  "batch_id": "foundations-v1",
+  "source_id": "original.foundations",
+  "owner": "SenseiKnowledge",
+  "locator": "fixtures/foundations",
+  "attribution": "SenseiKnowledge · Original beginner chess studies",
+  "storage": true,
+  "files": [
+    "scholar-defense.en.json",
+    "scholar-defense.vi.json",
+    "pawn-definition.en.json",
+    "pawn-definition.vi.json",
+    "pawn-example.en.json",
+    "pawn-example.vi.json",
+    "pawn-defense.en.json",
+    "pawn-defense.vi.json",
+    "pawn-support.en.json",
+    "pawn-support.vi.json"
+  ]
+}

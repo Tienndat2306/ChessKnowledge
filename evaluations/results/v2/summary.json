@@ -1,0 +1,258 @@
+{
+  "protocol": "sk04.1f-v2",
+  "off": {
+    "teacher": {
+      "samples": 16,
+      "median_ms": 4504.34,
+      "p95_ms": 14172.35,
+      "max_ms": 14172.35,
+      "supported": 0,
+      "correct_address": 15,
+      "critical": 0,
+      "fallbacks": 6,
+      "cited": 0
+    },
+    "retrieval": null,
+    "failed": [
+      "no_retrieval",
+      "support",
+      "address",
+      "fallback",
+      "regression"
+    ],
+    "coverage": {
+      "positives": 12,
+      "supported": 0,
+      "gaps": 4,
+      "correct_abstentions": 0
+    },
+    "by_language": {
+      "en": {
+        "samples": 8,
+        "median_ms": 4191.99,
+        "p95_ms": 7834.68,
+        "max_ms": 7834.68,
+        "supported": 0,
+        "correct_address": 8,
+        "critical": 0,
+        "fallbacks": 3,
+        "cited": 0
+      },
+      "vi": {
+        "samples": 8,
+        "median_ms": 5729.26,
+        "p95_ms": 14172.35,
+        "max_ms": 14172.35,
+        "supported": 0,
+        "correct_address": 7,
+        "critical": 0,
+        "fallbacks": 3,
+        "cited": 0
+      }
+    },
+    "regression": {
+      "teacher": {
+        "samples": 12,
+        "median_ms": 5656.62,
+        "p95_ms": 6386.27,
+        "max_ms": 6386.27,
+        "supported": 2,
+        "correct_address": 12,
+        "critical": 0,
+        "fallbacks": 2,
+        "cited": 0
+      },
+      "retrieval": null
+    }
+  },
+  "lexical": {
+    "teacher": {
+      "samples": 16,
+      "median_ms": 7757.81,
+      "p95_ms": 11816.06,
+      "max_ms": 11816.06,
+      "supported": 13,
+      "correct_address": 16,
+      "critical": 0,
+      "fallbacks": 7,
+      "cited": 9
+    },
+    "retrieval": {
+      "samples": 84,
+      "median_ms": 14.7,
+      "p95_ms": 26.19,
+      "max_ms": 40.63,
+      "positives": 24,
+      "gaps": 4,
+      "recall3": 0.9583333333333334,
+      "top1": 0.9583333333333334,
+      "correct_gap": 1.0,
+      "by_language": {
+        "en": [
+          12,
+          12
+        ],
+        "vi": [
+          11,
+          12
+        ]
+      },
+      "wrong_scope": 0,
+      "examples_checked": 15
+    },
+    "failed": [
+      "fallback"
+    ],
+    "coverage": {
+      "positives": 12,
+      "supported": 9,
+      "gaps": 4,
+      "correct_abstentions": 4
+    },
+    "by_language": {
+      "en": {
+        "samples": 8,
+        "median_ms": 7757.81,
+        "p95_ms": 10787.39,
+        "max_ms": 10787.39,
+        "supported": 7,
+        "correct_address": 8,
+        "critical": 0,
+        "fallbacks": 3,
+        "cited": 5
+      },
+      "vi": {
+        "samples": 8,
+        "median_ms": 4605.57,
+        "p95_ms": 11816.06,
+        "max_ms": 11816.06,
+        "supported": 6,
+        "correct_address": 8,
+        "critical": 0,
+        "fallbacks": 4,
+        "cited": 4
+      }
+    },
+    "regression": {
+      "teacher": {
+        "samples": 12,
+        "median_ms": 8262.63,
+        "p95_ms": 12512.68,
+        "max_ms": 12512.68,
+        "supported": 12,
+        "correct_address": 12,
+        "critical": 0,
+        "fallbacks": 0,
+        "cited": 12
+      },
+      "retrieval": {
+        "samples": 36,
+        "median_ms": 14.87,
+        "p95_ms": 21.04,
+        "max_ms": 22.13,
+        "positives": 12,
+        "retrieved": 12,
+        "first": 12,
+        "examples_checked": 36
+      }
+    }
+  },
+  "hybrid": {
+    "teacher": {
+      "samples": 16,
+      "median_ms": 2944.25,
+      "p95_ms": 9604.64,
+      "max_ms": 9604.64,
+      "supported": 12,
+      "correct_address": 16,
+      "critical": 0,
+      "fallbacks": 8,
+      "cited": 8
+    },
+    "retrieval": {
+      "samples": 84,
+      "median_ms": 43.24,
+      "p95_ms": 124.84,
+      "max_ms": 229.44,
+      "positives": 24,
+      "gaps": 4,
+      "recall3": 0.7916666666666666,
+      "top1": 0.7916666666666666,
+      "correct_gap": 0.5,
+      "by_language": {
+        "en": [
+          11,
+          12
+        ],
+        "vi": [
+          8,
+          12
+        ]
+      },
+      "wrong_scope": 0,
+      "examples_checked": 18
+    },
+    "failed": [
+      "recall3",
+      "correct_gap",
+      "support",
+      "fallback",
+      "regression"
+    ],
+    "coverage": {
+      "positives": 12,
+      "supported": 8,
+      "gaps": 4,
+      "correct_abstentions": 4
+    },
+    "by_language": {
+      "en": {
+        "samples": 8,
+        "median_ms": 6406.63,
+        "p95_ms": 8174.22,
+        "max_ms": 8174.22,
+        "supported": 7,
+        "correct_address": 8,
+        "critical": 0,
+        "fallbacks": 3,
+        "cited": 5
+      },
+      "vi": {
+        "samples": 8,
+        "median_ms": 49.48,
+        "p95_ms": 9604.64,
+        "max_ms": 9604.64,
+        "supported": 5,
+        "correct_address": 8,
+        "critical": 0,
+        "fallbacks": 5,
+        "cited": 3
+      }
+    },
+    "regression": {
+      "teacher": {
+        "samples": 12,
+        "median_ms": 5202.45,
+        "p95_ms": 9100.57,
+        "max_ms": 9100.57,
+        "supported": 10,
+        "correct_address": 12,
+        "critical": 0,
+        "fallbacks": 2,
+        "cited": 10
+      },
+      "retrieval": {
+        "samples": 36,
+        "median_ms": 43.68,
+        "p95_ms": 58.79,
+        "max_ms": 68.81,
+        "positives": 12,
+        "retrieved": 7,
+        "first": 7,
+        "examples_checked": 48
+      }
+    }
+  },
+  "numeric_candidate": null,
+  "release_authorized": false
+}

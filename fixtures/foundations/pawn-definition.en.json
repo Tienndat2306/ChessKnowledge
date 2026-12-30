@@ -1,0 +1,29 @@
+{
+  "source_id": "original.foundations",
+  "document_id": "chess.passed_pawn.definition.en",
+  "concept_id": "chess.passed_pawn.definition",
+  "revision": 1,
+  "domain": "chess",
+  "topic": "passed_pawn",
+  "language": "en",
+  "difficulty": "beginner",
+  "title": "Passed pawn",
+  "aliases": [
+    "tốt thông",
+    "chốt thông"
+  ],
+  "intents": [
+    "definition",
+    "explanation"
+  ],
+  "text": "A pawn is passed when there are no enemy pawns ahead of it on its own file or either adjacent file. Count forward toward promotion. In this position White’s pawn on d4 is already passed because Black’s only pawn is two files away. Moving one square forward does not change that. A pawn can be passed even early in its journey, and an enemy king or piece can still stop it.",
+  "example": {
+    "variant": "standard",
+    "start_fen": "7k/8/1p6/8/3P4/8/8/K7 w - - 0 1",
+    "moves_uci": [
+      "d4d5"
+    ],
+    "claim": "legal"
+  },
+  "status": "draft"
+}

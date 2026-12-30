@@ -1,4 +1,55 @@
-# Reproducing SK-04
+# Reproducing RAG evaluations
+
+## SK-06.7
+
+See [retrieval and cited previews](../docs/SK067.md). Run `python scripts/verify_sk067.py` against the pinned demo for a fresh comparison. Run `python -m pytest -q evaluations/sk067` for the archived regression checks. The current ranker includes SK-06.7 changes. Use the recorded baseline to compare with the SK-06.6 ranker.
+
+## SK-06.6
+
+See the [bilingual retrieval study](../docs/SK066.md) for reproduction steps, sources and limitations. Run `python -m evaluations.sk066.score` to verify the archived grades and calculate the metrics offline. Open [the local comparison](results/sk066/index.html) to inspect ranked lesson IDs by language.
+
+## SK-04.1F follow-up
+
+Read the [second report](../docs/SK041F.md) alongside the [v2 protocol](v2/protocol.json). To reproduce the archived numerical results without a model or Docker, run the following from the repository root.
+
+```powershell
+$py = '.\.venv\Scripts\python.exe'
+& $py -m evaluations.score_followup evaluations/results/v2/measurements.json evaluations/results/v2/grades.json
+$env:PYTHONPATH = 'src'
+& $py -m pytest -q evaluations
+```
+
+For a new run, use the isolated environment, weights and temporary Ollama procedure under **Fresh experiment** below. Choose an empty output directory. Add `--followup` to the invocation **inside** the three-arm loop.
+
+```powershell
+& $py -m evaluations.run $arm --followup --output $out --chess $chess --python $python --ollama $id
+```
+
+The driver copies the unchanged v1 teacher script and the v2 questions and protocol into a temporary folder. It records LF-normalized file hashes before the first arm and checks them at the start of each subsequent arm. The corpus builder reads only the seed, foundation lessons, two calibration lessons and nine new bilingual concepts. It has no access to conversation history. Each arm uses 28 teacher turns. Each retrieval arm also makes 138 direct requests, pausing at every 54 requests to respect the rate limit. An interrupted study needs a fresh output directory.
+
+Keep the export command after the loop. Run the following commands after the temporary model has stopped. The optional diagnostics use a wider development grid and one pass each. They do not determine release eligibility.
+
+```powershell
+& $py -m evaluations.diagnostic --followup --output "$out\e5-extra.json"
+& $py -m evaluations.diagnostic --followup --bge --output "$out\bge-extra.json"
+& $py -m evaluations.review_followup $out
+```
+
+### Independent bilingual review
+
+Give the independent reviewer only the local file `independent/review.html`. It contains the synthetic replies, rubric, reference passages and any cited evidence with legal replay. The cards are shuffled. Model modes, timings and earlier grades are omitted. A citation or fixed phrasing may still suggest the mode. Keep the mapping file private with the run. The form works offline. Save a draft to resume later. Export grades once all answers have a decision and a reason.
+
+```powershell
+& $py -m evaluations.review_followup $out --completed "$out\grades.json"
+```
+
+This binds the returned decisions to their original answer hashes and writes `independent/reviewed.json`. Keep the independent review separate from the initial assessment. Compare disagreements case by case and record their resolution before any release. The software cannot attest to reviewer identity or independence. The initial assessment can be recomputed after filling in the exported blank form at `review/grades.json`.
+
+```powershell
+& $py -m evaluations.score_followup "$out\review\measurements.json" "$out\review\grades.json"
+```
+
+## Original SK-04 experiment
 
 See [findings and limitations](../docs/SK04.md). This is a local, opt-in evaluation. No production migrations, external model APIs or changes to ChessSensei are required. The benchmark takes minutes and needs memory for one local generation model. Run the two diagnostic encoders sequentially after stopping the temporary Ollama process.
 
@@ -60,6 +111,6 @@ Inspect the three JSONL files locally. For each row in review/grades.json, set s
 & $py -m evaluations.diagnostic --bge --output "$out\bge-extra.json"
 ```
 
-The driver starts a private PostgreSQL container on a random loopback port, runs migrations and publishes synthetic records with simulated permissions only there. The read API is local and temporary. Keep each arm in a separate process. A normal pause at request 55 preserves the API rate limit. The default API remains lexical and has no ML dependencies. Diagnostics run vector outage, stale snapshot and rights checks after measurement.
+The driver starts a private PostgreSQL container on a random loopback port, runs migrations and publishes synthetic records with simulated permissions only there. The read API is local and temporary. Keep each arm in a separate process. A normal pause after each group of 54 requests preserves the API rate limit. The default API remains lexical and has no ML dependencies. Diagnostics run vector outage, stale snapshot and rights checks after measurement.
 
 Model generation can vary even at temperature zero. Compare the new scores and explain differences. Freeze a new protocol ID, independent topic families, model pins and reviewer plan before changing prompts, labels, thresholds or eligibility rules.

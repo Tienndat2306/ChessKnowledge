@@ -1,0 +1,132 @@
+[
+  {
+    "name": "mate",
+    "intents": [
+      "definition",
+      "explanation",
+      "example"
+    ],
+    "en": [
+      "Checkmate",
+      "Checkmate ends the game. The king is in check and the player has no legal way to remove the check, so that player loses. In this example two pawn advances expose White's king and the black queen gives mate along a diagonal."
+    ],
+    "vi": [
+      "Chiếu hết",
+      "Chiếu hết kết thúc ván cờ. Vua đang bị chiếu và bên đến lượt không có cách hợp lệ nào để thoát chiếu nên bên đó thua. Trong ví dụ này, hai nước đẩy tốt làm lộ vua Trắng và hậu Đen chiếu hết theo đường chéo."
+    ],
+    "example": {
+      "variant": "standard",
+      "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves_uci": [
+        "f2f3",
+        "e7e5",
+        "g2g4",
+        "d8h4"
+      ],
+      "claim": "checkmate"
+    }
+  },
+  {
+    "name": "repeat",
+    "intents": [
+      "definition",
+      "rules",
+      "explanation"
+    ],
+    "en": [
+      "Threefold repetition",
+      "Threefold repetition allows a draw claim when the same position occurs for the third time, even on nonconsecutive moves. The same player must be on move, with the same pieces on the same squares and the same possible moves, including castling and en passant rights. The third occurrence alone does not end the game automatically."
+    ],
+    "vi": [
+      "Lặp lại ba lần",
+      "Lặp lại ba lần cho phép yêu cầu hòa khi cùng một thế cờ xuất hiện lần thứ ba, không cần liên tiếp. Phải cùng bên đến lượt, cùng quân trên cùng các ô và cùng khả năng đi quân, kể cả quyền nhập thành và bắt tốt qua đường. Ván cờ không tự động hòa chỉ vì lần lặp thứ ba."
+    ]
+  },
+  {
+    "name": "opening",
+    "intents": [
+      "strategy",
+      "explanation"
+    ],
+    "en": [
+      "Chess opening",
+      "In the chess opening, bring knights and bishops into play so they influence the centre. Prepare to shelter your king and check for immediate threats before moving another piece."
+    ],
+    "vi": [
+      "Khai cuộc",
+      "Trong khai cuộc, hãy triển khai mã và tượng để tác động đến trung tâm. Chuẩn bị đưa vua đến nơi an toàn và xem đối thủ đang đe dọa gì trước khi đi quân tiếp theo."
+    ]
+  },
+  {
+    "name": "pin",
+    "intents": [],
+    "en": [
+      "Absolute pin",
+      "An absolutely pinned piece cannot leave the line if that would expose its own king to check."
+    ],
+    "vi": [
+      "Ghim tuyệt đối",
+      "Quân bị ghim tuyệt đối không được rời đường ghim nếu làm vua mình bị chiếu."
+    ]
+  },
+  {
+    "name": "skewer",
+    "intents": [],
+    "en": [
+      "Skewer",
+      "A line attack can drive a valuable piece away and expose another target behind it."
+    ],
+    "vi": [
+      "Đòn xiên",
+      "Một đòn tấn công theo đường thẳng có thể buộc quân giá trị cao rời đi, để lộ mục tiêu phía sau."
+    ]
+  },
+  {
+    "name": "promotion",
+    "intents": [],
+    "en": [
+      "Pawn promotion",
+      "A pawn reaching the last rank must become a queen, rook, bishop or knight of its own colour."
+    ],
+    "vi": [
+      "Phong cấp",
+      "Tốt đến hàng cuối phải đổi thành hậu, xe, tượng hoặc mã cùng màu."
+    ]
+  },
+  {
+    "name": "ep",
+    "intents": [],
+    "en": [
+      "En passant",
+      "A pawn can capture an enemy pawn that has just advanced two squares to stand beside it as if it advanced one square. This option expires immediately after the reply and is subject to king safety."
+    ],
+    "vi": [
+      "Bắt tốt qua đường",
+      "Tốt có thể ăn tốt đối phương vừa tiến hai ô đến cạnh mình như thể nó chỉ tiến một ô. Chỉ được làm vậy ngay ở lượt đáp và phải giữ vua an toàn."
+    ]
+  },
+  {
+    "name": "discover",
+    "intents": [],
+    "en": [
+      "Discovered check",
+      "Moving a piece can uncover a line from a rook, bishop or queen that then checks the enemy king."
+    ],
+    "vi": [
+      "Chiếu mở",
+      "Dời một quân có thể mở đường cho xe, tượng hoặc hậu chiếu vua đối phương."
+    ]
+  },
+  {
+    "name": "minor",
+    "intents": [],
+    "en": [
+      "Bishop pair",
+      "Two bishops on opposite colours can cover both colours of squares and often benefit from open diagonals."
+    ],
+    "vi": [
+      "Cặp tượng",
+      "Hai tượng khác màu ô có thể kiểm soát cả hai màu ô và thường hoạt động tốt khi đường chéo thông thoáng."
+    ]
+  }
+]

@@ -6,7 +6,7 @@ import unicodedata
 from pathlib import Path
 from typing import Annotated, Literal
 
-from pydantic import Field, StringConstraints, StrictBool, ValidationError
+from pydantic import Field, StringConstraints, StrictBool, ValidationError, field_validator
 from sqlalchemy import text
 
 from senseiknowledge.contracts import Contract, Domain, Example, Language
@@ -39,9 +39,18 @@ class Lesson(Contract):
     topic: ID
     difficulty: ID
     aliases: list[Label] = Field(default_factory=list, max_length=32)
+    intents: list[Literal["definition", "explanation", "defense", "example", "rules", "strategy"]] = Field(
+        default_factory=list, max_length=6)
     text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=50000)]
     example: Example | None = None
     status: Literal["draft"] = "draft"
+
+    @field_validator("intents")
+    @classmethod
+    def unique_intents(cls, values):
+        if len(values) != len(set(values)):
+            raise ValueError("duplicate_intent")
+        return sorted(values)
 
 
 def digest(data):
@@ -92,18 +101,24 @@ def parse(raw: bytes, filename: str) -> Lesson:
             raise ValueError("ambiguous_example")
         data["example"] = parse_pgn(data.pop("pgn"), data.pop("claim", "legal")).model_dump()
     lesson = Lesson.model_validate(clean(data))
+    if lesson.domain != "chess":
+        raise ValueError("chess_only")
     if lesson.document_id != f"{lesson.concept_id}.{lesson.language}":
         raise ValueError("inconsistent_document")
     return lesson
 
 
-def store(conn, manifest, filename, raw):
+def store(conn, manifest, filename, raw, *, locator=None):
     lesson = parse(raw, filename)
     if lesson.source_id != manifest.source_id:
         raise ValueError("wrong_source")
-    payload = json.dumps(lesson.model_dump(), ensure_ascii=False, sort_keys=True)
+    # Preserve the normalized digest of every pre-intent lesson.
+    data = lesson.model_dump()
+    if not lesson.intents:
+        del data["intents"]
+    payload = json.dumps(data, ensure_ascii=False, sort_keys=True)
     params = dict(lesson.model_dump(), payload=payload, digest=digest(payload.encode()),
-                  locator=f"{manifest.locator}/{filename}")
+                  locator=locator or f"{manifest.locator}/{filename}")
     old = conn.execute(text("""
         SELECT domain, topic, difficulty, document_id FROM documents
         WHERE concept_id=:concept_id
@@ -139,6 +154,11 @@ def ingest(conn, directory: Path):
         raise ValueError("Duplicate filenames")
     params = manifest.model_dump()
     conn.execute(text("SELECT pg_advisory_xact_lock(2002)"))
+    if conn.scalar(text("""
+        SELECT EXISTS(SELECT 1 FROM collections WHERE batch_id=:batch_id)
+            OR EXISTS(SELECT 1 FROM collectors WHERE source_id=:source_id)
+    """), params):
+        raise ValueError("Use collect for registered sources and reserved batches")
     conn.execute(text("""
         INSERT INTO sources(source_id, locator, owner_name, attribution, permitted_uses)
         VALUES (:source_id,:locator,:owner,:attribution,

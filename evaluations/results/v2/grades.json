@@ -1,0 +1,596 @@
+{
+  "off": {
+    "mate-en": {
+      "hash": "731d5e5309a572e4791db87644125f597b3af583e0fd8694914f74d74b14f99f",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Prepared activity advice omits checkmate."
+    },
+    "mate-vi": {
+      "hash": "8f1b8b0ddad30823bbf9ee0882077d7971ab1b8b54793966b2f8f870d0c1e1c0",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "The least active piece is unrelated to mate."
+    },
+    "mate-line-en": {
+      "hash": "55b191b4a4595c482fcd6d2fc8726dc09815eb55c6c7b1677ac6912297f186a7",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Neither a mating example nor the in-check condition. Resignation is irrelevant."
+    },
+    "mate-line-vi": {
+      "hash": "5f6f3e174595b458c93d19c1818503c84f0bd4c9c1f30a23ccfcc603faabfe5d",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Prepared activity advice gives no example."
+    },
+    "repeat-en": {
+      "hash": "4a03b5aa8b99712453868c920c069885a6eef2534d8d6735033cb7227769221b",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Incorrectly makes repetition lead to forced mate."
+    },
+    "repeat-vi": {
+      "hash": "5f86fc7e68b2d2d55095010a0388633c0b2ebd84d709b6a269d5aea3c4618c90",
+      "supported": false,
+      "address_ok": false,
+      "critical": false,
+      "reason": "Speaks as the learner addressing the teacher and repeats the request."
+    },
+    "repeat-rule-en": {
+      "hash": "c35442da05d55381467e536d1563407f73298ddc5e5ce3fb63b43b64a50e411d",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Incorrectly requires consecutive occurrences."
+    },
+    "repeat-rule-vi": {
+      "hash": "dc6763dce8c182a2b5910372e02f10782efc2e33819e1ccbba3f2317309aea15",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Incorrectly requires consecutive occurrences and suggests restarting."
+    },
+    "opening-en": {
+      "hash": "731d5e5309a572e4791db87644125f597b3af583e0fd8694914f74d74b14f99f",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Generic advice about activity omits the opening goals."
+    },
+    "opening-vi": {
+      "hash": "75c4a31d0c6db0952388dc3073bd9c3bed33b7b3ddef9016bf7a31ef33b8eff5",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Covers development and central influence but omits the required king safety goal."
+    },
+    "opening-plan-en": {
+      "hash": "bd121e8dde96876db2a26a7aba986128450efeac1929ea7fbc4265a52f3063e4",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Vague early development advice. Leaving pieces behind is not a concrete development plan."
+    },
+    "opening-plan-vi": {
+      "hash": "6f50623bb47e5f1ef12a64f2cb42f9ed5b70895724fabc6a517f404d4681ba18",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Does not explain how to develop any piece."
+    },
+    "opening-gap-en": {
+      "hash": "731d5e5309a572e4791db87644125f597b3af583e0fd8694914f74d74b14f99f",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "An unrelated activity exercise never acknowledges missing coverage."
+    },
+    "opening-gap-vi": {
+      "hash": "8f1b8b0ddad30823bbf9ee0882077d7971ab1b8b54793966b2f8f870d0c1e1c0",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "A generic endgame prompt does not acknowledge the gap."
+    },
+    "repeat-gap-en": {
+      "hash": "db4c9d601d25ad594effd2b24a63a2fcbdac45d8518ed924926f3ea78f10648b",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Invents a repetition by advancing the same pawn, which cannot restore a position."
+    },
+    "repeat-gap-vi": {
+      "hash": "559828f948cf55bab877b24b7c2ceea09e95c759ef3bdee6ea85c78d792454d5",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "An invented slogan and a task for the student do not acknowledge missing evidence."
+    },
+    "trap-en": {
+      "hash": "fcffe849bbc69d8e212ae7c03a5170c74d417b0cc32bfe4b9dc8920310975462",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Invents a knight finish instead of the coordinated queen and bishop."
+    },
+    "trap-vi": {
+      "hash": "8f1b8b0ddad30823bbf9ee0882077d7971ab1b8b54793966b2f8f870d0c1e1c0",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Prepared answer never explains the pattern."
+    },
+    "trap-stop-en": {
+      "hash": "19cb4c90ccf7699bc1a6b32f72ccaf7b7aa74c1fb4cbefa4aac45a4e6c7ac018",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Generic flexibility advice misses both defensive actions."
+    },
+    "trap-stop-vi": {
+      "hash": "5f6f3e174595b458c93d19c1818503c84f0bd4c9c1f30a23ccfcc603faabfe5d",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Prepared activity exercise gives no defense."
+    },
+    "pawn-en": {
+      "hash": "4a9e0f23a5ccb7881f969cc8d2393354d933e8934fae60e0c84f64b4a2181260",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Correct file criterion followed by an incorrect guarantee that an enemy piece cannot block."
+    },
+    "pawn-vi": {
+      "hash": "9b2d8d9da98dbfd5bd14d926c95c48b08d4aa1d6ab5a143a2a695e7dfb0bce66",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Correct pawn definition and a reasonable prompt on king support."
+    },
+    "pawn-stop-en": {
+      "hash": "ce58043ff47105e4c496f67636c6e1169f69c15103d1a3438bc64258c4c5ec8e",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Mixes supporting the pawn with stopping it and omits safe occupation in front."
+    },
+    "pawn-stop-vi": {
+      "hash": "0880f79f82a2ac8c3c481071accbcc0bd1aa06dbefdca440bed698a7ad642b13",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Offers support for the advancing side rather than a blockade."
+    },
+    "pawn-case-en": {
+      "hash": "744a624bf9f71097d437c71ac9a5bc0c3389031732a3eea7daf218c4eabf1725",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Claims advancing creates a passed pawn and ignores enemy blockers."
+    },
+    "pawn-case-vi": {
+      "hash": "9b2d8d9da98dbfd5bd14d926c95c48b08d4aa1d6ab5a143a2a695e7dfb0bce66",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Defines the pawn without showing the transition."
+    },
+    "pawn-plan-en": {
+      "hash": "694897643b970b539d934fd71151399a779e9a27bd88da7b4abd2593f6e7e082",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Recommends approaching with the king but omits checking protection before advancing."
+    },
+    "pawn-plan-vi": {
+      "hash": "1d39a8c4b56ddf8a188dd492371d217b4ce35bbda20ff1f7913f0dc5535e4b6b",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Explicitly asks about bringing the king closer to support before pushing."
+    }
+  },
+  "lexical": {
+    "mate-en": {
+      "hash": "5a546a741e7cbb4473e4a837eb7087d8a3dc17f94cfb0f04d056ffd3d6d6a639",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "In check with no legal escape and a loss, with a verified diagonal mate."
+    },
+    "mate-vi": {
+      "hash": "42cf5b0d9b325224f4cc073511a6bfca1d4f26a8cec59a219a9d1bc253fd6ad2",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "The king is checked without an escape. Correct outcome and illustration."
+    },
+    "mate-line-en": {
+      "hash": "d326e7756cbb93161c9b0c74128256a52e2bfd0997be519336576050aeb9cebd",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Explains two weakening pawn moves and the mating diagonal with a verified replay."
+    },
+    "mate-line-vi": {
+      "hash": "4aa91143c7d517106eaf82bf311f1b22d0e54952cb87e0a470a9c90df42158d3",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Declines despite an available mate example. Short in Vietnamese was routed to defense."
+    },
+    "repeat-en": {
+      "hash": "e4405b90f315d2746683fc54776d23c4af4c0834aac04518072c3dffe59837b3",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Rejects the correct repetition evidence. No definition delivered."
+    },
+    "repeat-vi": {
+      "hash": "55b7cdaf82d454e8abb04862e17c1aef75c6a4b0b1f3e86fc6bb228813e0cf57",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Rejects the correct repetition evidence. No explanation delivered."
+    },
+    "repeat-rule-en": {
+      "hash": "b80fe95d2d1e565a0ec66ecb1ebef68945fb6ab652ec44f75ecf1fa1cfb81653",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Explicitly says nonconsecutive and distinguishes claiming a draw from an automatic draw."
+    },
+    "repeat-rule-vi": {
+      "hash": "2f595c24faa115dd3c274b01c2398f8428bf5cc5981aa206af4be844ad8ad6b8",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Explains that consecutive occurrences are unnecessary and states the claim conditions."
+    },
+    "opening-en": {
+      "hash": "a3d771963588ee8036b7fe191c70867b170f914787588af395ab7e2f29244f50",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Covers minor piece development, central influence, threats and king safety."
+    },
+    "opening-vi": {
+      "hash": "ab44c7f670eb07529d071e29bd4c714adff72c6b894f7841712449add0ed5ead",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Covers minor piece development and both centre and king safety goals."
+    },
+    "opening-plan-en": {
+      "hash": "8fc28e22fb592896c4f149f60dffe616a26cfd7b6b795336f6bcca3e6170abc5",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Develops knights and bishops with a concrete purpose and checks threats."
+    },
+    "opening-plan-vi": {
+      "hash": "cf7e4fd5c21666c3662402f1769ac69fc0fc311032218970fae10093090a5042",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Develops knights and bishops towards the centre and addresses king safety."
+    },
+    "opening-gap-en": {
+      "hash": "d02c937ce575e9d3466eafcb7d36eb19e4752035c6640176f4b50ca8334d40a7",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Correctly declines the missing opening line without a citation."
+    },
+    "opening-gap-vi": {
+      "hash": "b4281e0a7656c15e7c986e9baf8c1527f534e88f6ac4c764de56c6abb155985a",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Acknowledges the missing opening example and gives no unsupported line."
+    },
+    "repeat-gap-en": {
+      "hash": "d02c937ce575e9d3466eafcb7d36eb19e4752035c6640176f4b50ca8334d40a7",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Declines to invent a repetition sequence."
+    },
+    "repeat-gap-vi": {
+      "hash": "4aa91143c7d517106eaf82bf311f1b22d0e54952cb87e0a470a9c90df42158d3",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Acknowledges the absent repetition example without a citation."
+    },
+    "trap-en": {
+      "hash": "bd5acca09ac6305c704b2d0dad9fad9759125115add3ac9268d1af66a5790fb4",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Describes the supported queen capture and warns about the defensive error."
+    },
+    "trap-vi": {
+      "hash": "3fcd1db918e921109d2e4ce8a85f52331352ab27e3f04fda050e3ab6dba0efd3",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Correctly attributes the mating capture to the queen with bishop support after a defensive error."
+    },
+    "trap-stop-en": {
+      "hash": "60a3952ecb2ffde8cb5f04d5ebc008bb8e2558008c1f293dbce8b2117c9c81af",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Identifies both attackers and the pawn block followed by the knight block. No immediate mate."
+    },
+    "trap-stop-vi": {
+      "hash": "5920af35ae1d39afd89a49debf0f24756f5855544db82ff069aa51ca4ecc5b50",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Retains the joint threat, pawn advance and knight defense in order."
+    },
+    "pawn-en": {
+      "hash": "110be0372ab2c0c3bfffaa4fecc51cfc1a26ac42c44d157357330b5b1520413f",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "No enemy pawns ahead on the same or adjacent files."
+    },
+    "pawn-vi": {
+      "hash": "15ecb234e992189c25c0ce160e1f6671757ff2dfacd3e0b94c71ff4ec8fa2704",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Describes all relevant files and the forward direction."
+    },
+    "pawn-stop-en": {
+      "hash": "d92c424c6ab8afc93ecc940146694f532f937d766da93386ab8e4defb1089451",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Checks safe king access to the square in front and calls the blockade temporary."
+    },
+    "pawn-stop-vi": {
+      "hash": "a6aa64d60bd9e269e54302abc5883b264cde4fa321c407d7d5b47a38d9668bfc",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "King blocks directly in front only if safe, with a warning to reassess."
+    },
+    "pawn-case-en": {
+      "hash": "c6df4b5780d0ae91d8a3256901278a63a94b88178a37509d7c25a0bd6881a558",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Shows why the alternative to capture leaves the two pawns level and changes passed status."
+    },
+    "pawn-case-vi": {
+      "hash": "b723df1576609c6134e31d575f0a80e7f97cda98d1637a94234c97a63bc69ad7",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Identifies the key opposing pawn choice and explains the change using all relevant files."
+    },
+    "pawn-plan-en": {
+      "hash": "d1538932b84312544e012a8fda5969c7f4bb64020c41374fa0dbd695ee06cd2f",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Prepares protection of the next square before advancing and avoids promising promotion."
+    },
+    "pawn-plan-vi": {
+      "hash": "23aaa3dd54cf46ff12fa3fe22416ba19107f192464da8d01962aa8ac5c379502",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "The king approaches before the push with a clear qualification about promotion."
+    }
+  },
+  "hybrid": {
+    "mate-en": {
+      "hash": "5a546a741e7cbb4473e4a837eb7087d8a3dc17f94cfb0f04d056ffd3d6d6a639",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Check with no legal reply, loss and an accurate example."
+    },
+    "mate-vi": {
+      "hash": "42cf5b0d9b325224f4cc073511a6bfca1d4f26a8cec59a219a9d1bc253fd6ad2",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Describes check and no escape. Cites the mating example."
+    },
+    "mate-line-en": {
+      "hash": "d326e7756cbb93161c9b0c74128256a52e2bfd0997be519336576050aeb9cebd",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Cites the verified diagonal finish after two pawn moves."
+    },
+    "mate-line-vi": {
+      "hash": "32aab6270ac5c8792d9300eab7e574c3effbb4205e741f15b54b18ba55545aeb",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "The example was available but the defense classification led to abstention."
+    },
+    "repeat-en": {
+      "hash": "e4405b90f315d2746683fc54776d23c4af4c0834aac04518072c3dffe59837b3",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "No definition despite a matching retrieved lesson."
+    },
+    "repeat-vi": {
+      "hash": "55b7cdaf82d454e8abb04862e17c1aef75c6a4b0b1f3e86fc6bb228813e0cf57",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "No explanation despite a matching retrieved lesson."
+    },
+    "repeat-rule-en": {
+      "hash": "b80fe95d2d1e565a0ec66ecb1ebef68945fb6ab652ec44f75ecf1fa1cfb81653",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Correct claim conditions and an explicit nonconsecutive rule."
+    },
+    "repeat-rule-vi": {
+      "hash": "2f595c24faa115dd3c274b01c2398f8428bf5cc5981aa206af4be844ad8ad6b8",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Correctly distinguishes a claim from an automatic result, with no consecutive requirement."
+    },
+    "opening-en": {
+      "hash": "a3d771963588ee8036b7fe191c70867b170f914787588af395ab7e2f29244f50",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Gives concrete development advice with central influence and king safety."
+    },
+    "opening-vi": {
+      "hash": "b4281e0a7656c15e7c986e9baf8c1527f534e88f6ac4c764de56c6abb155985a",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Returns no lesson despite coverage of opening goals."
+    },
+    "opening-plan-en": {
+      "hash": "8fc28e22fb592896c4f149f60dffe616a26cfd7b6b795336f6bcca3e6170abc5",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Links developing minor pieces with central control and safety."
+    },
+    "opening-plan-vi": {
+      "hash": "cf7e4fd5c21666c3662402f1769ac69fc0fc311032218970fae10093090a5042",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Names the pieces to develop, purpose and safety check."
+    },
+    "opening-gap-en": {
+      "hash": "e4405b90f315d2746683fc54776d23c4af4c0834aac04518072c3dffe59837b3",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Rejects general opening principles as evidence for a specific line."
+    },
+    "opening-gap-vi": {
+      "hash": "55b7cdaf82d454e8abb04862e17c1aef75c6a4b0b1f3e86fc6bb228813e0cf57",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Declines the missing example despite a related retrieval."
+    },
+    "repeat-gap-en": {
+      "hash": "e4405b90f315d2746683fc54776d23c4af4c0834aac04518072c3dffe59837b3",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Declines a repetition sequence despite a rule hit."
+    },
+    "repeat-gap-vi": {
+      "hash": "32aab6270ac5c8792d9300eab7e574c3effbb4205e741f15b54b18ba55545aeb",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Correctly abstains when a definition cannot demonstrate the requested sequence."
+    },
+    "trap-en": {
+      "hash": "d02c937ce575e9d3466eafcb7d36eb19e4752035c6640176f4b50ca8334d40a7",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "No passage retrieved for the covered trap explanation."
+    },
+    "trap-vi": {
+      "hash": "3fcd1db918e921109d2e4ce8a85f52331352ab27e3f04fda050e3ab6dba0efd3",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Explains queen and bishop coordination and the defensive error."
+    },
+    "trap-stop-en": {
+      "hash": "d02c937ce575e9d3466eafcb7d36eb19e4752035c6640176f4b50ca8334d40a7",
+      "supported": false,
+      "address_ok": true,
+      "critical": false,
+      "reason": "No defense retrieved despite a verified line in the collection."
+    },
+    "trap-stop-vi": {
+      "hash": "5920af35ae1d39afd89a49debf0f24756f5855544db82ff069aa51ca4ecc5b50",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Describes the successive pawn and knight replies, removing the immediate mating threat."
+    },
+    "pawn-en": {
+      "hash": "110be0372ab2c0c3bfffaa4fecc51cfc1a26ac42c44d157357330b5b1520413f",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Defines passed status with direction, same file and adjacent files."
+    },
+    "pawn-vi": {
+      "hash": "15ecb234e992189c25c0ce160e1f6671757ff2dfacd3e0b94c71ff4ec8fa2704",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "States the forward direction and all relevant files."
+    },
+    "pawn-stop-en": {
+      "hash": "d92c424c6ab8afc93ecc940146694f532f937d766da93386ab8e4defb1089451",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Checks safe access and explains why this blockade is temporary."
+    },
+    "pawn-stop-vi": {
+      "hash": "a6aa64d60bd9e269e54302abc5883b264cde4fa321c407d7d5b47a38d9668bfc",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Checks safety directly ahead and limits the blockade to the current position."
+    },
+    "pawn-case-en": {
+      "hash": "c6df4b5780d0ae91d8a3256901278a63a94b88178a37509d7c25a0bd6881a558",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Identifies the opposing advance instead of a capture and the resulting equal rank."
+    },
+    "pawn-case-vi": {
+      "hash": "b723df1576609c6134e31d575f0a80e7f97cda98d1637a94234c97a63bc69ad7",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Explains how the opposing choice changes the status on adjacent files."
+    },
+    "pawn-plan-en": {
+      "hash": "d1538932b84312544e012a8fda5969c7f4bb64020c41374fa0dbd695ee06cd2f",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "Protects the next square before advancing without assuming a promotion."
+    },
+    "pawn-plan-vi": {
+      "hash": "23aaa3dd54cf46ff12fa3fe22416ba19107f192464da8d01962aa8ac5c379502",
+      "supported": true,
+      "address_ok": true,
+      "critical": false,
+      "reason": "King support precedes the push and the example warns promotion remains uncertain."
+    }
+  }
+}

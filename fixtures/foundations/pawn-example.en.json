@@ -1,0 +1,30 @@
+{
+  "source_id": "original.foundations",
+  "document_id": "chess.passed_pawn.example.en",
+  "concept_id": "chess.passed_pawn.example",
+  "revision": 1,
+  "domain": "chess",
+  "topic": "passed_pawn",
+  "language": "en",
+  "difficulty": "beginner",
+  "title": "When does the pawn become passed?",
+  "aliases": [
+    "passed pawn",
+    "tốt thông",
+    "chốt thông"
+  ],
+  "intents": [
+    "example"
+  ],
+  "text": "White has a pawn on d4, Black a pawn on c6. White’s pawn is not passed because the black pawn is ahead on a neighboring file. White advances one square. Black could capture diagonally but instead advances one square in this example. Now the pawns stand side by side. No black pawn remains ahead on the same or adjacent files, so White’s pawn is passed. It was Black’s choice that changed the answer.",
+  "example": {
+    "variant": "standard",
+    "start_fen": "7k/8/2p5/8/3P4/8/8/K7 w - - 0 1",
+    "moves_uci": [
+      "d4d5",
+      "c6c5"
+    ],
+    "claim": "legal"
+  },
+  "status": "draft"
+}

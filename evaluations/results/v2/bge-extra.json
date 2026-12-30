@@ -1,0 +1,655 @@
+{
+  "protocol": "sk04.1f-v2",
+  "repeats": 1,
+  "encoder": "4de13258303883538bd53b696b452bf8099f0858",
+  "preprocessing": "bge-title-body-512-cls-l2-v1",
+  "release": "lex-9d551339024f4f249ccfcd5e6c7768fe",
+  "calibration": {
+    "scores": [
+      {
+        "threshold": 0.2,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.22,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.24,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.26,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.28,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.3,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.32,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.34,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.36,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.38,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.4,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.42,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.44,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.46,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.48,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.5,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.52,
+        "recall": 3,
+        "first": 3,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.54,
+        "recall": 3,
+        "first": 3,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.56,
+        "recall": 3,
+        "first": 3,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.58,
+        "recall": 3,
+        "first": 3,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.6,
+        "recall": 3,
+        "first": 3,
+        "false_positives": 1
+      },
+      {
+        "threshold": 0.62,
+        "recall": 2,
+        "first": 2,
+        "false_positives": 0
+      },
+      {
+        "threshold": 0.64,
+        "recall": 0,
+        "first": 0,
+        "false_positives": 0
+      },
+      {
+        "threshold": 0.66,
+        "recall": 0,
+        "first": 0,
+        "false_positives": 0
+      },
+      {
+        "threshold": 0.68,
+        "recall": 0,
+        "first": 0,
+        "false_positives": 0
+      },
+      {
+        "threshold": 0.7,
+        "recall": 0,
+        "first": 0,
+        "false_positives": 0
+      },
+      {
+        "threshold": 0.72,
+        "recall": 0,
+        "first": 0,
+        "false_positives": 0
+      },
+      {
+        "threshold": 0.74,
+        "recall": 0,
+        "first": 0,
+        "false_positives": 0
+      },
+      {
+        "threshold": 0.76,
+        "recall": 0,
+        "first": 0,
+        "false_positives": 0
+      },
+      {
+        "threshold": 0.78,
+        "recall": 0,
+        "first": 0,
+        "false_positives": 0
+      },
+      {
+        "threshold": 0.8,
+        "recall": 0,
+        "first": 0,
+        "false_positives": 0
+      },
+      {
+        "threshold": 0.82,
+        "recall": 0,
+        "first": 0,
+        "false_positives": 0
+      },
+      {
+        "threshold": 0.84,
+        "recall": 0,
+        "first": 0,
+        "false_positives": 0
+      },
+      {
+        "threshold": 0.86,
+        "recall": 0,
+        "first": 0,
+        "false_positives": 0
+      },
+      {
+        "threshold": 0.88,
+        "recall": 0,
+        "first": 0,
+        "false_positives": 0
+      },
+      {
+        "threshold": 0.9,
+        "recall": 0,
+        "first": 0,
+        "false_positives": 0
+      },
+      {
+        "threshold": 0.92,
+        "recall": 0,
+        "first": 0,
+        "false_positives": 0
+      },
+      {
+        "threshold": 0.94,
+        "recall": 0,
+        "first": 0,
+        "false_positives": 0
+      },
+      {
+        "threshold": 0.96,
+        "recall": 0,
+        "first": 0,
+        "false_positives": 0
+      }
+    ],
+    "selected": 0.62,
+    "index": {
+      "chunks": 34,
+      "build_ms": 27264.32,
+      "bytes": 253952,
+      "pgvector": "1.0.0"
+    },
+    "policy": "semantic gate, then RRF with stable lexical ties"
+  },
+  "retrieval": [
+    {
+      "id": "opp-en",
+      "repeat": 0,
+      "ms": 149.33,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "opp-vi",
+      "repeat": 0,
+      "ms": 120.18,
+      "hits": [
+        "chess.eval.opposition"
+      ],
+      "examples": 0
+    },
+    {
+      "id": "castle-en",
+      "repeat": 0,
+      "ms": 130.49,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "castle-vi",
+      "repeat": 0,
+      "ms": 129.06,
+      "hits": [
+        "chess.eval.castling"
+      ],
+      "examples": 0
+    },
+    {
+      "id": "fifty-en",
+      "repeat": 0,
+      "ms": 182.05,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "fifty-vi",
+      "repeat": 0,
+      "ms": 155.23,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "mate-en",
+      "repeat": 0,
+      "ms": 155.76,
+      "hits": [
+        "chess.study.mate"
+      ],
+      "examples": 1
+    },
+    {
+      "id": "mate-vi",
+      "repeat": 0,
+      "ms": 136.1,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "mate-line-en",
+      "repeat": 0,
+      "ms": 141.31,
+      "hits": [
+        "chess.study.mate"
+      ],
+      "examples": 1
+    },
+    {
+      "id": "mate-line-vi",
+      "repeat": 0,
+      "ms": 140.81,
+      "hits": [
+        "chess.study.mate"
+      ],
+      "examples": 1
+    },
+    {
+      "id": "repeat-en",
+      "repeat": 0,
+      "ms": 152.14,
+      "hits": [
+        "chess.study.repeat"
+      ],
+      "examples": 0
+    },
+    {
+      "id": "repeat-vi",
+      "repeat": 0,
+      "ms": 175.39,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "repeat-rule-en",
+      "repeat": 0,
+      "ms": 191.01,
+      "hits": [
+        "chess.study.repeat"
+      ],
+      "examples": 0
+    },
+    {
+      "id": "repeat-rule-vi",
+      "repeat": 0,
+      "ms": 173.16,
+      "hits": [
+        "chess.study.repeat"
+      ],
+      "examples": 0
+    },
+    {
+      "id": "opening-en",
+      "repeat": 0,
+      "ms": 172.92,
+      "hits": [
+        "chess.study.opening"
+      ],
+      "examples": 0
+    },
+    {
+      "id": "opening-vi",
+      "repeat": 0,
+      "ms": 147.3,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "opening-plan-en",
+      "repeat": 0,
+      "ms": 179.92,
+      "hits": [
+        "chess.study.opening"
+      ],
+      "examples": 0
+    },
+    {
+      "id": "opening-plan-vi",
+      "repeat": 0,
+      "ms": 152.81,
+      "hits": [
+        "chess.study.opening"
+      ],
+      "examples": 0
+    },
+    {
+      "id": "opening-gap-en",
+      "repeat": 0,
+      "ms": 205.55,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "opening-gap-vi",
+      "repeat": 0,
+      "ms": 165.56,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "repeat-gap-en",
+      "repeat": 0,
+      "ms": 163.16,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "repeat-gap-vi",
+      "repeat": 0,
+      "ms": 173.51,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "pin-en",
+      "repeat": 0,
+      "ms": 155.73,
+      "hits": [
+        "chess.study.pin"
+      ],
+      "examples": 0
+    },
+    {
+      "id": "pin-vi",
+      "repeat": 0,
+      "ms": 173.17,
+      "hits": [
+        "chess.study.pin",
+        "chess.study.opening"
+      ],
+      "examples": 0
+    },
+    {
+      "id": "skewer-en",
+      "repeat": 0,
+      "ms": 153.31,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "skewer-vi",
+      "repeat": 0,
+      "ms": 157.68,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "promotion-en",
+      "repeat": 0,
+      "ms": 143.83,
+      "hits": [
+        "chess.study.promotion"
+      ],
+      "examples": 0
+    },
+    {
+      "id": "promotion-vi",
+      "repeat": 0,
+      "ms": 137.32,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "ep-en",
+      "repeat": 0,
+      "ms": 125.46,
+      "hits": [
+        "chess.study.ep",
+        "chess.study.repeat"
+      ],
+      "examples": 0
+    },
+    {
+      "id": "ep-vi",
+      "repeat": 0,
+      "ms": 124.72,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "discover-en",
+      "repeat": 0,
+      "ms": 406.57,
+      "hits": [
+        "chess.study.discover"
+      ],
+      "examples": 0
+    },
+    {
+      "id": "discover-vi",
+      "repeat": 0,
+      "ms": 230.15,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "minor-en",
+      "repeat": 0,
+      "ms": 169.82,
+      "hits": [
+        "chess.study.minor"
+      ],
+      "examples": 0
+    },
+    {
+      "id": "minor-vi",
+      "repeat": 0,
+      "ms": 311.0,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "trap-en",
+      "repeat": 0,
+      "ms": 237.55,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "trap-vi",
+      "repeat": 0,
+      "ms": 241.61,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "trap-stop-en",
+      "repeat": 0,
+      "ms": 213.5,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "trap-stop-vi",
+      "repeat": 0,
+      "ms": 158.5,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "pawn-en",
+      "repeat": 0,
+      "ms": 163.46,
+      "hits": [
+        "chess.passed_pawn.definition",
+        "chess.study.ep"
+      ],
+      "examples": 1
+    },
+    {
+      "id": "pawn-vi",
+      "repeat": 0,
+      "ms": 143.49,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "pawn-stop-en",
+      "repeat": 0,
+      "ms": 169.26,
+      "hits": [
+        "chess.passed_pawn.blockade",
+        "chess.passed_pawn.support",
+        "chess.passed_pawn.definition"
+      ],
+      "examples": 3
+    },
+    {
+      "id": "pawn-stop-vi",
+      "repeat": 0,
+      "ms": 130.64,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "pawn-case-en",
+      "repeat": 0,
+      "ms": 143.67,
+      "hits": [
+        "chess.passed_pawn.example",
+        "chess.passed_pawn.definition"
+      ],
+      "examples": 2
+    },
+    {
+      "id": "pawn-case-vi",
+      "repeat": 0,
+      "ms": 166.21,
+      "hits": [
+        "chess.passed_pawn.example"
+      ],
+      "examples": 1
+    },
+    {
+      "id": "pawn-plan-en",
+      "repeat": 0,
+      "ms": 169.64,
+      "hits": [
+        "chess.passed_pawn.support",
+        "chess.passed_pawn.definition",
+        "chess.eval.opposition"
+      ],
+      "examples": 2
+    },
+    {
+      "id": "pawn-plan-vi",
+      "repeat": 0,
+      "ms": 135.97,
+      "hits": [
+        "chess.passed_pawn.support"
+      ],
+      "examples": 1
+    }
+  ],
+  "summary": {
+    "samples": 28,
+    "median_ms": 160.42,
+    "p95_ms": 311.0,
+    "max_ms": 406.57,
+    "positives": 24,
+    "gaps": 4,
+    "recall3": 0.625,
+    "top1": 0.625,
+    "correct_gap": 1.0,
+    "by_language": {
+      "en": [
+        11,
+        12
+      ],
+      "vi": [
+        4,
+        12
+      ]
+    },
+    "wrong_scope": 0,
+    "examples_checked": 3
+  },
+  "rss_bytes": 1293336576
+}

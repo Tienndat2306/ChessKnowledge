@@ -1,0 +1,29 @@
+{
+  "source_id": "original.foundations",
+  "document_id": "chess.passed_pawn.definition.vi",
+  "concept_id": "chess.passed_pawn.definition",
+  "revision": 1,
+  "domain": "chess",
+  "topic": "passed_pawn",
+  "language": "vi",
+  "difficulty": "beginner",
+  "title": "Tốt thông",
+  "aliases": [
+    "passed pawn",
+    "chốt thông"
+  ],
+  "intents": [
+    "definition",
+    "explanation"
+  ],
+  "text": "Tốt thông là tốt không còn tốt đối phương ở phía trước trên cùng cột hoặc hai cột liền kề. Hãy nhìn theo hướng tiến đến hàng phong cấp. Trong thế này, tốt Trắng ở d4 đã là tốt thông vì tốt duy nhất của Đen cách nó hai cột. Tiến thêm một ô không làm thay đổi điều đó. Tốt không cần tiến xa mới thành tốt thông, và vua hay quân khác của đối phương vẫn có thể chặn nó.",
+  "example": {
+    "variant": "standard",
+    "start_fen": "7k/8/1p6/8/3P4/8/8/K7 w - - 0 1",
+    "moves_uci": [
+      "d4d5"
+    ],
+    "claim": "legal"
+  },
+  "status": "draft"
+}

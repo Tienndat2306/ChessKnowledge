@@ -1,0 +1,29 @@
+{
+  "source_id": "original.foundations",
+  "document_id": "chess.passed_pawn.blockade.en",
+  "concept_id": "chess.passed_pawn.blockade",
+  "revision": 1,
+  "domain": "chess",
+  "topic": "passed_pawn",
+  "language": "en",
+  "difficulty": "beginner",
+  "title": "Stopping a passed pawn with the king",
+  "aliases": [
+    "passed pawn",
+    "tốt thông",
+    "chốt thông"
+  ],
+  "intents": [
+    "defense"
+  ],
+  "text": "Look at the square immediately in front of the enemy passed pawn. Can your king reach it safely? Here Black moves first. The white pawn on d5 attacks the two squares diagonally ahead of it, and the white king is too far away to guard the square directly ahead. Black steps onto that square. The pawn cannot move forward into an occupied square or capture straight ahead. This blocks the pawn for now. Check again if the opposing king approaches.",
+  "example": {
+    "variant": "standard",
+    "start_fen": "8/4k3/8/3P4/8/1K6/8/8 b - - 0 1",
+    "moves_uci": [
+      "e7d6"
+    ],
+    "claim": "legal"
+  },
+  "status": "draft"
+}

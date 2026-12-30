@@ -1,0 +1,35 @@
+{
+  "source_id": "original.foundations",
+  "document_id": "chess.opening.scholars_mate_defense.vi",
+  "concept_id": "chess.opening.scholars_mate_defense",
+  "revision": 1,
+  "domain": "chess",
+  "topic": "opening_defense",
+  "language": "vi",
+  "difficulty": "beginner",
+  "title": "Chống đòn chiếu hết bốn nước",
+  "aliases": [
+    "Scholar's Mate",
+    "chiếu hết bốn nước"
+  ],
+  "intents": [
+    "defense"
+  ],
+  "text": "Hậu và tượng Trắng cùng nhắm vào tốt f7. Vua Đen chưa bị chiếu, nhưng Trắng dọa dùng hậu ăn tốt để chiếu hết. Đen có thể đẩy tốt cột g một ô, vừa chặn đường chéo của hậu vừa đuổi hậu. Trong biến này, hậu lùi về và lại dọa chiếu hết dọc cột f. Đen triển khai mã cánh vua để chắn đường hậu. Tượng vẫn tấn công tốt, nhưng Trắng không còn nước chiếu hết ngay.",
+  "example": {
+    "variant": "standard",
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "moves_uci": [
+      "e2e4",
+      "e7e5",
+      "d1h5",
+      "b8c6",
+      "f1c4",
+      "g7g6",
+      "h5f3",
+      "g8f6"
+    ],
+    "claim": "legal"
+  },
+  "status": "draft"
+}

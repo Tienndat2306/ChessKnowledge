@@ -1,0 +1,29 @@
+{
+  "source_id": "original.foundations",
+  "document_id": "chess.passed_pawn.blockade.vi",
+  "concept_id": "chess.passed_pawn.blockade",
+  "revision": 1,
+  "domain": "chess",
+  "topic": "passed_pawn",
+  "language": "vi",
+  "difficulty": "beginner",
+  "title": "Dùng vua chặn tốt thông",
+  "aliases": [
+    "passed pawn",
+    "tốt thông",
+    "chốt thông"
+  ],
+  "intents": [
+    "defense"
+  ],
+  "text": "Hãy xét ô ngay trước tốt thông của đối phương. Vua mình có thể đến đó an toàn không? Trong thế này Đen đi trước. Tốt Trắng ở d5 kiểm soát hai ô chéo phía trước, còn vua Trắng ở quá xa để bảo vệ ô thẳng phía trước tốt. Vua Đen bước vào ô đó. Tốt không thể tiến vào ô đã có quân và cũng không thể ăn thẳng. Như vậy Đen tạm thời chặn được tốt. Hãy xét lại khi vua Trắng tiến gần.",
+  "example": {
+    "variant": "standard",
+    "start_fen": "8/4k3/8/3P4/8/1K6/8/8 b - - 0 1",
+    "moves_uci": [
+      "e7d6"
+    ],
+    "claim": "legal"
+  },
+  "status": "draft"
+}

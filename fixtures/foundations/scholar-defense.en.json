@@ -1,0 +1,35 @@
+{
+  "source_id": "original.foundations",
+  "document_id": "chess.opening.scholars_mate_defense.en",
+  "concept_id": "chess.opening.scholars_mate_defense",
+  "revision": 1,
+  "domain": "chess",
+  "topic": "opening_defense",
+  "language": "en",
+  "difficulty": "beginner",
+  "title": "Defending against Scholar's Mate",
+  "aliases": [
+    "Scholar's Mate",
+    "chiếu hết bốn nước"
+  ],
+  "intents": [
+    "defense"
+  ],
+  "text": "White’s queen and bishop both attack the pawn on f7. The black king is not in check yet, but White threatens checkmate by capturing that pawn with the queen. Black can advance the g-pawn one square to block the queen’s diagonal and attack the queen. In this line the queen retreats and renews the threat along the f-file. Black develops the kingside knight into the queen’s path. The bishop still attacks the pawn, but White has no mate in one.",
+  "example": {
+    "variant": "standard",
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "moves_uci": [
+      "e2e4",
+      "e7e5",
+      "d1h5",
+      "b8c6",
+      "f1c4",
+      "g7g6",
+      "h5f3",
+      "g8f6"
+    ],
+    "claim": "legal"
+  },
+  "status": "draft"
+}

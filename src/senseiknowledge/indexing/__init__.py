@@ -1,7 +1,9 @@
 import re
 import unicodedata
 
-CONFIG = {"version": 1, "parser": "simple", "min_terms": 3, "exact_bonus": 2}
+CONFIG = {"version": 2, "parser": "simple", "min_terms": 3,
+          "ranking": ["intent", "title", "alias", "ts_rank_cd", "chunk_id"],
+          "legacy_intents": ["definition", "explanation"]}
 TOPICS = {"opening_traps": ["opening traps", "opening trap", "bẫy nhập cuộc", "bẫy khai cuộc"]}
 
 
@@ -27,6 +29,8 @@ def chunks(lesson):
     aliases = sorted(set(lesson.aliases + TOPICS.get(lesson.topic, [])))
     keywords = sorted({fold(value) for value in [lesson.title, *aliases]} - {""})
     for ordinal, body in enumerate(passages(lesson.text), 1):
+        if lesson.intents and ordinal > 1:
+            raise ValueError("keep_intents_in_one_excerpt")
         if lesson.example and ordinal > 1:
             raise ValueError("keep_example_in_one_excerpt")
         yield dict(chunk_id=f"{lesson.document_id}.r{lesson.revision}.c{ordinal:02}",

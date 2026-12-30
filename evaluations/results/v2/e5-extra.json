@@ -1,0 +1,676 @@
+{
+  "protocol": "sk04.1f-v2",
+  "repeats": 1,
+  "encoder": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "preprocessing": "e5-prefix-title-body-512-mean-l2-v1",
+  "release": "lex-34802fb7324e4ecd9e03bdf9d4b4407e",
+  "calibration": {
+    "scores": [
+      {
+        "threshold": 0.2,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.22,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.24,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.26,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.28,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.3,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.32,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.34,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.36,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.38,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.4,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.42,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.44,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.46,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.48,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.5,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.52,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.54,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.56,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.58,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.6,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.62,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.64,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.66,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.68,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.7,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.72,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.74,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.76,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.78,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.8,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.82,
+        "recall": 4,
+        "first": 4,
+        "false_positives": 2
+      },
+      {
+        "threshold": 0.84,
+        "recall": 2,
+        "first": 2,
+        "false_positives": 0
+      },
+      {
+        "threshold": 0.86,
+        "recall": 2,
+        "first": 2,
+        "false_positives": 0
+      },
+      {
+        "threshold": 0.88,
+        "recall": 0,
+        "first": 0,
+        "false_positives": 0
+      },
+      {
+        "threshold": 0.9,
+        "recall": 0,
+        "first": 0,
+        "false_positives": 0
+      },
+      {
+        "threshold": 0.92,
+        "recall": 0,
+        "first": 0,
+        "false_positives": 0
+      },
+      {
+        "threshold": 0.94,
+        "recall": 0,
+        "first": 0,
+        "false_positives": 0
+      },
+      {
+        "threshold": 0.96,
+        "recall": 0,
+        "first": 0,
+        "false_positives": 0
+      }
+    ],
+    "selected": 0.86,
+    "index": {
+      "chunks": 34,
+      "build_ms": 6204.99,
+      "bytes": 122880,
+      "pgvector": "1.0.0"
+    },
+    "policy": "semantic gate, then RRF with stable lexical ties"
+  },
+  "retrieval": [
+    {
+      "id": "opp-en",
+      "repeat": 0,
+      "ms": 75.22,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "opp-vi",
+      "repeat": 0,
+      "ms": 39.26,
+      "hits": [
+        "chess.eval.opposition"
+      ],
+      "examples": 0
+    },
+    {
+      "id": "castle-en",
+      "repeat": 0,
+      "ms": 45.61,
+      "hits": [
+        "chess.eval.castling"
+      ],
+      "examples": 0
+    },
+    {
+      "id": "castle-vi",
+      "repeat": 0,
+      "ms": 51.11,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "fifty-en",
+      "repeat": 0,
+      "ms": 48.54,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "fifty-vi",
+      "repeat": 0,
+      "ms": 42.38,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "mate-en",
+      "repeat": 0,
+      "ms": 44.92,
+      "hits": [
+        "chess.study.mate"
+      ],
+      "examples": 1
+    },
+    {
+      "id": "mate-vi",
+      "repeat": 0,
+      "ms": 45.52,
+      "hits": [
+        "chess.study.mate"
+      ],
+      "examples": 1
+    },
+    {
+      "id": "mate-line-en",
+      "repeat": 0,
+      "ms": 49.43,
+      "hits": [
+        "chess.study.mate"
+      ],
+      "examples": 1
+    },
+    {
+      "id": "mate-line-vi",
+      "repeat": 0,
+      "ms": 52.8,
+      "hits": [
+        "chess.study.mate"
+      ],
+      "examples": 1
+    },
+    {
+      "id": "repeat-en",
+      "repeat": 0,
+      "ms": 43.32,
+      "hits": [
+        "chess.study.repeat"
+      ],
+      "examples": 0
+    },
+    {
+      "id": "repeat-vi",
+      "repeat": 0,
+      "ms": 54.36,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "repeat-rule-en",
+      "repeat": 0,
+      "ms": 49.98,
+      "hits": [
+        "chess.study.repeat"
+      ],
+      "examples": 0
+    },
+    {
+      "id": "repeat-rule-vi",
+      "repeat": 0,
+      "ms": 50.49,
+      "hits": [
+        "chess.study.repeat"
+      ],
+      "examples": 0
+    },
+    {
+      "id": "opening-en",
+      "repeat": 0,
+      "ms": 47.25,
+      "hits": [
+        "chess.study.opening"
+      ],
+      "examples": 0
+    },
+    {
+      "id": "opening-vi",
+      "repeat": 0,
+      "ms": 48.66,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "opening-plan-en",
+      "repeat": 0,
+      "ms": 48.27,
+      "hits": [
+        "chess.study.opening"
+      ],
+      "examples": 0
+    },
+    {
+      "id": "opening-plan-vi",
+      "repeat": 0,
+      "ms": 43.81,
+      "hits": [
+        "chess.study.opening"
+      ],
+      "examples": 0
+    },
+    {
+      "id": "opening-gap-en",
+      "repeat": 0,
+      "ms": 47.72,
+      "hits": [
+        "chess.study.opening"
+      ],
+      "examples": 0
+    },
+    {
+      "id": "opening-gap-vi",
+      "repeat": 0,
+      "ms": 47.17,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "repeat-gap-en",
+      "repeat": 0,
+      "ms": 49.26,
+      "hits": [
+        "chess.study.repeat"
+      ],
+      "examples": 0
+    },
+    {
+      "id": "repeat-gap-vi",
+      "repeat": 0,
+      "ms": 49.18,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "pin-en",
+      "repeat": 0,
+      "ms": 45.2,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "pin-vi",
+      "repeat": 0,
+      "ms": 55.73,
+      "hits": [
+        "chess.study.pin",
+        "chess.study.opening"
+      ],
+      "examples": 0
+    },
+    {
+      "id": "skewer-en",
+      "repeat": 0,
+      "ms": 44.51,
+      "hits": [
+        "chess.study.skewer"
+      ],
+      "examples": 0
+    },
+    {
+      "id": "skewer-vi",
+      "repeat": 0,
+      "ms": 43.79,
+      "hits": [
+        "chess.study.skewer",
+        "chess.eval.castling",
+        "chess.passed_pawn.blockade"
+      ],
+      "examples": 1
+    },
+    {
+      "id": "promotion-en",
+      "repeat": 0,
+      "ms": 43.59,
+      "hits": [
+        "chess.study.promotion"
+      ],
+      "examples": 0
+    },
+    {
+      "id": "promotion-vi",
+      "repeat": 0,
+      "ms": 41.65,
+      "hits": [
+        "chess.study.promotion",
+        "chess.passed_pawn.support"
+      ],
+      "examples": 1
+    },
+    {
+      "id": "ep-en",
+      "repeat": 0,
+      "ms": 39.39,
+      "hits": [
+        "chess.study.ep",
+        "chess.study.repeat"
+      ],
+      "examples": 0
+    },
+    {
+      "id": "ep-vi",
+      "repeat": 0,
+      "ms": 37.28,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "discover-en",
+      "repeat": 0,
+      "ms": 39.99,
+      "hits": [
+        "chess.study.discover"
+      ],
+      "examples": 0
+    },
+    {
+      "id": "discover-vi",
+      "repeat": 0,
+      "ms": 44.8,
+      "hits": [
+        "chess.study.discover"
+      ],
+      "examples": 0
+    },
+    {
+      "id": "minor-en",
+      "repeat": 0,
+      "ms": 41.27,
+      "hits": [
+        "chess.study.minor"
+      ],
+      "examples": 0
+    },
+    {
+      "id": "minor-vi",
+      "repeat": 0,
+      "ms": 40.3,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "trap-en",
+      "repeat": 0,
+      "ms": 43.26,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "trap-vi",
+      "repeat": 0,
+      "ms": 52.4,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "trap-stop-en",
+      "repeat": 0,
+      "ms": 45.98,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "trap-stop-vi",
+      "repeat": 0,
+      "ms": 51.76,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "pawn-en",
+      "repeat": 0,
+      "ms": 46.69,
+      "hits": [
+        "chess.passed_pawn.definition",
+        "chess.passed_pawn.support"
+      ],
+      "examples": 2
+    },
+    {
+      "id": "pawn-vi",
+      "repeat": 0,
+      "ms": 47.6,
+      "hits": [],
+      "examples": 0
+    },
+    {
+      "id": "pawn-stop-en",
+      "repeat": 0,
+      "ms": 40.6,
+      "hits": [
+        "chess.passed_pawn.blockade",
+        "chess.passed_pawn.support",
+        "chess.passed_pawn.definition"
+      ],
+      "examples": 3
+    },
+    {
+      "id": "pawn-stop-vi",
+      "repeat": 0,
+      "ms": 46.22,
+      "hits": [
+        "chess.passed_pawn.blockade",
+        "chess.passed_pawn.support"
+      ],
+      "examples": 2
+    },
+    {
+      "id": "pawn-case-en",
+      "repeat": 0,
+      "ms": 44.74,
+      "hits": [
+        "chess.passed_pawn.example",
+        "chess.passed_pawn.definition",
+        "chess.passed_pawn.support"
+      ],
+      "examples": 3
+    },
+    {
+      "id": "pawn-case-vi",
+      "repeat": 0,
+      "ms": 47.49,
+      "hits": [
+        "chess.passed_pawn.example",
+        "chess.passed_pawn.definition"
+      ],
+      "examples": 2
+    },
+    {
+      "id": "pawn-plan-en",
+      "repeat": 0,
+      "ms": 46.07,
+      "hits": [
+        "chess.passed_pawn.support",
+        "chess.passed_pawn.blockade",
+        "chess.eval.opposition"
+      ],
+      "examples": 2
+    },
+    {
+      "id": "pawn-plan-vi",
+      "repeat": 0,
+      "ms": 39.91,
+      "hits": [
+        "chess.passed_pawn.support",
+        "chess.passed_pawn.blockade"
+      ],
+      "examples": 2
+    }
+  ],
+  "summary": {
+    "samples": 28,
+    "median_ms": 45.36,
+    "p95_ms": 54.36,
+    "max_ms": 55.73,
+    "positives": 24,
+    "gaps": 4,
+    "recall3": 0.7916666666666666,
+    "top1": 0.7916666666666666,
+    "correct_gap": 0.5,
+    "by_language": {
+      "en": [
+        11,
+        12
+      ],
+      "vi": [
+        8,
+        12
+      ]
+    },
+    "wrong_scope": 0,
+    "examples_checked": 6
+  },
+  "rss_bytes": 543793152
+}
