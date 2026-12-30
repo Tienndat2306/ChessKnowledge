@@ -8,11 +8,16 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from senseiknowledge.admin_password import hash_password
 
 
-def verify(data_dir, *, cached=False, corpus_check=None):
+def verify(data_dir, *, cached=False, corpus_check=None, dashboard_check=None):
     project = "sk01check" + secrets.token_hex(8)
+    password = secrets.token_urlsafe(18)
     env = dict(os.environ, SK_DB_NAME="skcheck", SK_DB_USER="skcheck",
+               SK_ADMIN_PASSWORD_HASH=hash_password(password), SK_ADMIN_PORT="0", SK_ADMIN_WEB="0", SK_FEED_WEB="0",
                SK_DB_PASSWORD=secrets.token_hex(32), SK_READ_TOKEN=secrets.token_hex(32),
                SK_DATA_ROOT=Path(data_dir).as_posix(), SK_HTTP_PORT="0", SK_SEARCH_MODE="lexical")
 
@@ -44,7 +49,7 @@ def verify(data_dir, *, cached=False, corpus_check=None):
         compose("up", "-d", "--force-recreate", "--wait", "knowledge-db")
         if sql("SELECT value FROM persistence_probe") != "retained":
             raise RuntimeError("Volume persistence check failed")
-        if sql("SELECT version_num FROM alembic_version") != "sk02_corpus":
+        if sql("SELECT version_num FROM alembic_version") != "sk065_review":
             raise RuntimeError("Unexpected migration revision")
         compose("up", "-d", "--wait", "knowledge-api")
         address = compose("port", "knowledge-api", "8091", capture=True).strip()
@@ -55,9 +60,11 @@ def verify(data_dir, *, cached=False, corpus_check=None):
         subprocess.run([sys.executable, "scripts/smoke.py"], cwd=ROOT, env=env, check=True)
         if corpus_check:
             corpus_check(compose, port, env["SK_READ_TOKEN"])
+        if dashboard_check:
+            dashboard_check(compose, port, env["SK_READ_TOKEN"], password, Path(data_dir))
     finally:
         # Only this invocation's random project owns the disposable volume.
-        compose("down", "--volumes")
+        compose("--profile", "admin", "--profile", "schedule", "down", "--volumes")
     print("SK-01 acceptance checks passed")
 
 

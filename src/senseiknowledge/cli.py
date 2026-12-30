@@ -1,5 +1,6 @@
 import argparse
 import json
+import os
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -11,6 +12,37 @@ from senseiknowledge import review
 from senseiknowledge.ingest import ingest, read_file
 from senseiknowledge.settings import database_url
 from senseiknowledge.validation import parse_pgn, replay
+
+
+def collection_command(engine, args):
+    from senseiknowledge import collection
+    from senseiknowledge.collection.bulk import stats
+    from senseiknowledge.collection.connectors import policy_file
+
+    root = os.getenv("SK_DATA_ROOT")
+    if args.command in ("collect", "game-stats", "retire") and not root:
+        raise ValueError("Set SK_DATA_ROOT to the external data directory")
+    if args.command == "collect":
+        return collection.collect(engine, Path(root), args.source, args.batch,
+                                  rows=args.rows, max_parts=args.max_parts, unseen=args.unseen)
+    with engine.begin() as conn:
+        if args.command == "register-source":
+            return collection.register(conn, policy_file(args.file))
+        if args.command == "collection-status":
+            return collection.status(conn, args.batch, args.after)
+        if args.command == "game-stats":
+            return stats(conn, Path(root), args.batch)
+        if args.command == "retire":
+            return collection.retire(conn, Path(root), args.source)
+        review.revoke(conn, args.source)
+        managed = conn.scalar(text("SELECT 1 FROM collections WHERE source_id=:s LIMIT 1"),
+                              dict(s=args.source))
+    if managed:
+        if not root:
+            raise ValueError("Source revoked. Set SK_DATA_ROOT and run retire to remove managed files")
+        with engine.connect() as conn:
+            collection.retire(conn, Path(root), args.source)
+    return args.source
 
 
 def interactive_review(engine, batch):
@@ -26,7 +58,7 @@ def interactive_review(engine, batch):
         with engine.connect() as conn:
             row["review_hints"] = review.review_hints(conn, row)
         print(json.dumps(row, ensure_ascii=False, indent=2, default=str))
-        choice = input("Check facts, translation, attribution and rights [approve/quarantine/skip]: ").strip()
+        choice = input("Check facts, intents, aliases, translation, attribution and rights [approve/quarantine/skip]: ").strip()
         if choice == "skip":
             continue
         if choice not in ("approve", "quarantine"):
@@ -44,8 +76,6 @@ def execute(conn, args):
         return ingest(conn, args.directory)
     if cmd == "grant":
         return review.grant(conn, args.source, args.evidence, args.expires)
-    if cmd == "revoke":
-        return review.revoke(conn, args.source)
     if cmd == "withdraw":
         return review.withdraw(conn, args.document, args.revision, args.reason)
     if cmd == "rollback":
@@ -72,6 +102,18 @@ def main():
     grant.add_argument("--evidence", required=True)
     grant.add_argument("--expires")
     commands.add_parser("revoke").add_argument("source")
+    commands.add_parser("retire").add_argument("source")
+    commands.add_parser("register-source").add_argument("file", type=Path)
+    collect = commands.add_parser("collect")
+    collect.add_argument("source")
+    collect.add_argument("--batch", required=True)
+    collect.add_argument("--rows", type=int, default=1000)
+    collect.add_argument("--max-parts", type=int)
+    collect.add_argument("--unseen", action="store_true", help="Lichess archive only. Skip known puzzle IDs.")
+    status = commands.add_parser("collection-status")
+    status.add_argument("--batch", required=True)
+    status.add_argument("--after", type=int, default=0)
+    commands.add_parser("game-stats").add_argument("--batch", required=True)
     commands.add_parser("rollback").add_argument("release")
     withdraw = commands.add_parser("withdraw")
     withdraw.add_argument("document")
@@ -95,8 +137,12 @@ def main():
             try:
                 if args.command == "review":
                     return interactive_review(engine, args.batch)
-                with engine.begin() as conn:
-                    result = execute(conn, args)
+                if args.command in {"register-source", "collect", "collection-status", "game-stats",
+                                    "retire", "revoke"}:
+                    result = collection_command(engine, args)
+                else:
+                    with engine.begin() as conn:
+                        result = execute(conn, args)
             finally:
                 engine.dispose()
         print(json.dumps(result, ensure_ascii=False, indent=2, default=str))

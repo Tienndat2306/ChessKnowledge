@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SenseiKnowledge</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/mark.svg">
+<script defer src="/i18n.js"></script>
+<script defer src="/intake.js"></script>
+<script defer src="/feeds.js"></script>
+<script defer src="/assist.js"></script>
+<script defer src="/app.js"></script>
+</head>
+<body>
+<section id="login" hidden>
+ <div class="welcome">
+  <div class="brand"><img src="/mark.svg" alt="">SenseiKnowledge</div>
+  <div class="art"><img src="/pieces/N.svg" alt=""></div>
+  <div><div class="eyebrow">SENSEIKNOWLEDGE</div><h1 data-i18n="adminTitle"></h1>
+   <p data-i18n="welcome"></p></div>
+ </div>
+ <form id="signin" method="post" action="/admin/login">
+  <div class="locale" role="group"></div>
+  <h2 data-i18n="login"></h2>
+  <p data-i18n="loginHint"></p>
+  <label><span data-i18n="reviewerName"></span><input name="name" value="Admin" readonly autocomplete="username"></label>
+  <label><span data-i18n="password"></span><input required name="password" type="password" maxlength="512" autocomplete="current-password"></label>
+  <div id="notice" role="alert"></div>
+  <button class="primary" data-i18n="login"></button>
+ </form>
+</section>
+<div id="workspace" hidden>
+ <button id="veil" data-aria-label="closeMenu" hidden></button>
+ <aside id="sidebar">
+  <div class="brand"><img src="/mark.svg" alt="">SenseiKnowledge</div>
+  <nav id="nav" data-aria-label="navigation"></nav>
+  <div id="account"></div>
+ </aside>
+ <div class="shell">
+  <header><button id="menu" data-aria-label="openMenu" aria-expanded="false"></button>
+   <div id="crumb"></div>
+   <div class="locale" role="group"></div>
+   <button id="refresh" data-title="refresh" data-aria-label="refresh"></button>
+   <span id="live"></span>
+  </header>
+  <main id="view" tabindex="-1"></main>
+ </div>
+</div>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<div role="status" id="toast" hidden></div>
+</body>
+</html>

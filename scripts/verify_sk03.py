@@ -28,6 +28,8 @@ def main():
                    SENSEI_KNOWLEDGE_BASE_URL=f"http://127.0.0.1:{port}")
         subprocess.run([interpreter, "tools/check-knowledge.py"], cwd=chess, env=env,
                        timeout=90, check=True)
+        subprocess.run([interpreter, ROOT / "scripts/check_ky_foundations.py"], cwd=chess, env=env,
+                       timeout=45, check=True)
 
     with tempfile.TemporaryDirectory(prefix="sk03-") as directory:
         verify(directory, cached=args.cached, corpus_check=partial(corpus_check, bridge=bridge))
