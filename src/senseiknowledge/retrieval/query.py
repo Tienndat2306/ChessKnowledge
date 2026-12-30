@@ -1,5 +1,6 @@
 """Interpret the optional Ky cues inside a v1 query, without importing the client."""
 import re
+import unicodedata
 
 from senseiknowledge.indexing import CONFIG, fold
 
@@ -51,7 +52,8 @@ STATS = re.compile(r"\b(?:often|popular|popularity|most common|how common|common
                    r"statistics|percentage|win rate|tan suat|thong ke|pho bien|(?:thuong|hay) (?:su )?dung|"
                    r"thuong choi|ty le|ti le|bao nhieu phan tram)\b")
 DEFENSE = re.compile(r"\b(?:defend(?:ing)? against|prevent|counter|stop|blockade|avoid|"
-                     r"ngan|chan|chong|doi pho|hoa giai)\b")
+                     r"doi pho|hoa giai)\b")
+VI_DEFENSE = {"ngan": "ngăn", "chan": "chặn", "chong": "chống"}
 UNSUPPORTED = re.compile(
     r"\b(?:chess ?960|fischer random|bronstein|tournament|trong tai|giai dau|"
     r"live game|ongoing game|van dang (?:choi|dau)|"
@@ -68,7 +70,22 @@ NATURAL = (
 )
 
 
-def subject(phrase):
+def has_defense(phrase, raw, family):
+    """Match defense cues without letting accented Vietnamese homographs collide."""
+    if DEFENSE.search(phrase):
+        return True
+    nfc = unicodedata.normalize("NFC", raw if raw is not None else phrase).casefold()
+    for word in re.findall(r"[^\W_]+", nfc):
+        folded = fold(word)
+        expected = VI_DEFENSE.get(folded)
+        if expected and word in (expected, folded):
+            if folded == "chan" and family in TACTICS:
+                continue
+            return True
+    return False
+
+
+def subject(phrase, raw=None):
     """Prefer a complete client label, then a known name in a longer question."""
     if phrase in NAMES:
         return NAMES[phrase], ""
@@ -82,8 +99,7 @@ def subject(phrase):
                 return NAMES[name], intent
     padded = f" {phrase} "
     family = next((group for name, group in NAMES.items() if f" {name} " in padded), ())
-    # In Vietnamese both "chắn" (interpose) and "chặn" (stop) fold to chan.
-    if DEFENSE.search(phrase) and not (family in TACTICS and " chan " in padded):
+    if has_defense(phrase, raw, family):
         return family, "defense"
     if family:
         for cue, intent in SUFFIXES.items():
@@ -102,7 +118,7 @@ def subject(phrase):
 
 def parameters(query):
     phrase = fold(query)
-    titles, intent = subject(phrase)
+    titles, intent = subject(phrase, query)
     coords = {word: m[1] for word in phrase.split() if (m := SQUARE.fullmatch(word))}
     squares = sorted(set(coords.values()))
     moves = sorted(word for word in coords if len(word) > 2)

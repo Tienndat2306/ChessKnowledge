@@ -52,3 +52,24 @@ def test_topic_terms_are_separate_from_intent_and_aliases():
 def test_named_pattern_follows_ky_explanation_cue():
     for query in ("What is Scholar’s Mate?", "Chiếu hết bốn nước là gì?"):
         assert parameters(query)["intent"] == "explanation"
+
+
+@pytest.mark.parametrize("query,expected_intent,expected_allowed", [
+    ("Thầy cho con một ví dụ ngắn về chiếu hết.", "example", True),
+    (unicodedata.normalize("NFD", "Thầy cho con một ví dụ ngắn về chiếu hết."), "example", True),
+    ("Nhập thành ngắn là gì?", "definition", True),
+    ("Thầy dạy con cách ngăn chiếu hết trong bốn nước.", "defense", True),
+    (unicodedata.normalize("NFD", "Thầy dạy con cách ngăn chiếu hết trong bốn nước."), "defense", True),
+    ("Thầy cho con một ví dụ ngắn về cách ngăn chiếu hết bốn nước.", "defense", True),
+    ("Làm sao để ngăn?", "defense", False),
+    ("Lam sao de ngan?", "defense", False),
+    ("Tốt chồng là gì?", "", True),
+    ("Đen nên chống chiếu hết bốn nước thế nào?", "defense", True),
+    ("Thầy chỉ con cách chặn tốt thông bằng vua.", "defense", True),
+    ("Vì sao tốt f6 chắn chiếu?", "", True),
+    ("Dùng tượng chắn đường chiếu", "", True),
+])
+def test_vietnamese_diacritics_distinguish_defense_from_homographs(query, expected_intent, expected_allowed):
+    plan = parameters(query)
+    assert plan["intent"] == expected_intent
+    assert plan["allowed"] is expected_allowed
