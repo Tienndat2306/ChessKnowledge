@@ -1,20 +1,151 @@
 # SenseiKnowledge
 
-[SK-06.8 · bilingual approval and release](docs/SK068.md) adds explicit paired approval and transactional publication from the dashboard. The [inventory](docs/SK068-results.csv) covers 112 lesson pairs. Human review of the 106 collected pairs is pending.
+> **Status: Active Development (Work in Progress)** — Core infrastructure, bilingual corpus tooling, automated chess collection, puzzle enrichment, evaluation harnesses, and the private reviewer dashboard are implemented through **SK-06.8**. Human bilingual review of the first 106 collected lesson pairs is pending, and the live **Master Ky** retrieval pilot in ChessSensei remains **disabled** until release quality gates are satisfied.
 
-[SK-06.7 · retrieval and cited previews](docs/SK067.md) adds EN/VI lesson excerpts and abstention to the private retrieval inspector. See the [70-question comparison](evaluations/results/sk067/questions.csv). The Ky pilot remains disabled.
+**SenseiKnowledge** is an independent, private bilingual (**English / Vietnamese**) chess knowledge base and retrieval service built for **ChessSensei**. It separates source-rights governance, document ingestion, chess move validation, human review, versioned releases, and evidence lookup from ChessSensei's gameplay engine, user accounts, and language model orchestration.
 
-[SK-06.6 · RAG evaluation](docs/SK066.md) compares the active release with isolated lexical and hybrid trials. Open the [EN/VI question explorer](evaluations/results/sk066/index.html) locally. Both candidates failed the release criteria.
+- **Stack:** Python 3.11 · FastAPI · SQLAlchemy 2 · psycopg 3 · PostgreSQL 16 · Alembic (`sk065_review`) · `python-chess` · DuckDB · Docker Compose
+- **Read API Contract:** Frozen [`v1.0`](contracts/v1/openapi.json) (stateless, read-only, lexical retrieval; no text generation)
+- **Scope:** Chess only (legacy `xiangqi` domain isolation is preserved in the frozen `v1` contract)
 
-[SK-06.5 · teaching quality and bilingual assessment](docs/SK065.md) describes the latest v3 lessons, the priority queue and the review workflow.
+---
 
-[SK-06.4I · bilingual chess enrichment and quality report](docs/SK064I.md) covers the first 100 puzzles, Wikimedia reference lessons and review priorities.
+## Table of Contents
 
-Independent private retrieval service for ChessSensei. [Progress](docs/PROGRESS.md) tracks the milestones in [IMPLEMENTATION.md](IMPLEMENTATION.md). See the [SK-02 operator guide](docs/CORPUS.md) for import, chess validation, permission records, review, publication and rollback. Both seed translations are drafts. No model, game server, embedding index or ChessSensei credentials are needed.
+- [Why SenseiKnowledge](#why-senseiknowledge)
+- [Architecture](#architecture)
+- [Development Roadmap and Status](#development-roadmap-and-status)
+- [Retrieval Contract (v1.0)](#retrieval-contract-v10)
+- [Local setup on Windows](#local-setup-on-windows)
+- [Core Workflows](#core-workflows)
+- [Testing and Verification](#testing-and-verification)
+- [Documentation Index](#documentation-index)
+
+---
+
+## Why SenseiKnowledge
+
+- **Strict isolation from ChessSensei:** Independent Git history, Compose project, PostgreSQL database, volumes, migrations, and credentials. Stopping SenseiKnowledge never prevents ChessSensei from starting or running games.
+- **No user data or gameplay writes:** Accepts only short, sanitized topic queries and an opaque correlation ID. Never receives user cookies, account IDs, chat transcripts, or live game states.
+- **Verified chess examples:** Every standard chess line is replayed and validated with `python-chess` (and optionally analyzed with Stockfish during enrichment/review) before entering a release.
+- **Rights-first publishing & instant revocation:** Storage, excerpt display, embedding, and transfer permissions are tracked per source. Withdrawn or revoked sources are suppressed immediately at query time—even after a release rollback.
+- **Human-in-the-loop bilingual approval:** Automated collection, OCR, translation drafts, and engine notes produce `draft` or `validated` revisions only. Explicit human assessment and paired EN/VI approval are required before atomic publication.
+
+---
+
+## Architecture
+
+```text
+Approved Sources (Local files, Lichess, Wikimedia, Authorized URLs)
+        │
+        ▼
+┌──────────────────────────────────────────────────────────────────────┐
+│ Offline Pipeline (knowledge-worker / knowledge-collector / scheduler)│
+│  Ingest ─▶ Normalize ─▶ Chess Replay ─▶ Enrich ─▶ Parquet/DuckDB     │
+└───────────────────────────────────┬──────────────────────────────────┘
+                                    │
+                                    ▼
+                     ┌─────────────────────────────┐
+                     │  PostgreSQL 16 (private)    │
+                     │  sources · revisions ·      │
+                     │  chunks · examples ·        │
+                     │  releases · review_events   │
+                     └──────┬───────────────┬──────┘
+                            │               │
+         ┌──────────────────▼───┐       ┌───▼──────────────────────────┐
+         │ knowledge-admin      │       │ knowledge-api (127.0.0.1:8091│
+         │ (127.0.0.1:8092/8093)│       │  read-only, bearer-protected)│
+         │ EN/VI Reviewer UI,   │       │  GET  /health/live           │
+         │ Import, Inspector,   │       │  GET  /health/ready          │
+         │ Paired Release       │       │  POST /v1/retrieve           │
+         └──────────────────────┘       └───────────────┬──────────────┘
+                                                        │ Optional private HTTP
+                                                        ▼ (feature-flagged, OFF by default)
+                                          ChessSensei FastAPI Backend
+```
+
+### Compose Services
+
+| Service | Profile | Binding | Role |
+|---|---|---|---|
+| `knowledge-db` | default | internal | Dedicated PostgreSQL 16.11 instance (`knowledge_pgdata` volume) |
+| `knowledge-api` | default | `127.0.0.1:8091` | Read-only private retrieval API (`v1.0`, lexical search) |
+| `knowledge-worker` | `tools` | none | On-demand CLI for Alembic migrations, ingestion, validation, review, and publication |
+| `knowledge-admin` | `admin` | `127.0.0.1:8092` | Private bilingual reviewer dashboard (isolated demo runs on `8093`) |
+| `knowledge-scheduler` | `schedule` | none | Opt-in recurring collection runner (web access off by default; never auto-approves) |
+| `knowledge-collector` | `collect` | outbound `collector` | Opt-in web acquisition worker for approved sources |
+
+### Repository Layout
+
+```text
+SenseiKnowledge/
+├── src/senseiknowledge/
+│   ├── api/            # Read-only v1 FastAPI service, auth, rate limiting
+│   ├── contracts/      # Frozen v1 Pydantic request/response/error schemas
+│   ├── ingest/         # Bounded UTF-8 Markdown/JSON ingestion and digests
+│   ├── validation/     # python-chess PGN/UCI replay and claim checks
+│   ├── indexing/       # Unicode folding, chunking, lexical search config
+│   ├── retrieval/      # Intent-aware query parsing, SQL ranker, cited previews
+│   ├── review/         # Approval workflow, teaching queue, atomic paired publication
+│   ├── collection/     # Approved connectors, document processing/OCR, feeds, Parquet/DuckDB
+│   ├── dashboard/      # Bilingual Admin web UI, intake, assistant tools, scheduler
+│   └── cli.py          # Operator CLI
+├── contracts/v1/       # Frozen OpenAPI snapshot and JSON request/response fixtures
+├── migrations/         # Alembic migrations (head: sk065_review)
+├── fixtures/           # Original seed, foundations, intake, coaching notes, Wikimedia summaries
+├── evaluations/        # Reproducible SK-04, SK-04.1F, SK-06.6, and SK-06.7 benchmarks
+├── scripts/            # Environment setup, smoke tests, and Docker acceptance verifiers
+├── tests/              # Unit, integration, dashboard, and opt-in PostgreSQL suites
+└── docs/               # Operator guides, milestone reports, and CSV audit inventories
+```
+
+Bulk datasets, snapshots, checkpoints, models, and generated indexes live outside Git under `SK_DATA_ROOT` (default: `D:/Data_Mining/SenseiKnowledgeData`).
+
+---
+
+## Development Roadmap and Status
+
+Detailed handoff logs are maintained in [`docs/PROGRESS.md`](docs/PROGRESS.md) against the design in [`IMPLEMENTATION.md`](IMPLEMENTATION.md).
+
+| Milestone | Status | Summary |
+|---|---|---|
+| **SK-01** | Completed | Frozen `v1.0` contract, PostgreSQL 16 schema, Alembic migrations, health probes, authenticated API. |
+| **SK-02** | Completed | Idempotent local Markdown/JSON import, PGN/UCI validation, rights grants, CLI review, lexical release & rollback. |
+| **SK-03** | Completed | Optional two-API bridge with ChessSensei Master Ky, outage resilience, and contract pin verification (flag defaults to OFF). |
+| **SK-04 / SK-04.1A–F** | Evaluated · Pilot Blocked | Compared retrieval-off, lexical, and E5/BGE-M3 hybrid; added intent-aware lexical ranking (`v2`) and 5 EN/VI foundation drafts. No LLM arm passed all gates. |
+| **SK-05** | Implemented (Synthetic) | Approved JSONL/PDF/HTML collectors, resumable byte/row checkpoints, quarantine, Parquet/DuckDB bulk games, and source revocation. |
+| **SK-06 / 06.2–06.4** | Implemented (Local Demo) | Bilingual EN/VI reviewer dashboard (`Admin` auth), multi-format import (DOC/DOCX/XLSX/CSV/PGN/OCR), local Argos/E5/Stockfish tools, and automated chess feeds. |
+| **SK-06.4I / SK-06.5** | Technical Checks Done · Review Pending | Enriched 100 Lichess puzzles to v3 + 6 Wikimedia reference pairs; built 4-criterion bilingual assessment queue (43 priority pairs). |
+| **SK-06.6 / SK-06.7** | Evaluated · Pilot Blocked | Benchmarked RAG quality and added tactic/position matching + source-bound cited previews (36/36 rank-1 and 12/12 gap refusals on the 112-lesson regression set). |
+| **SK-06.8** | Rehearsed · Human Review Pending | Added explicit paired approval and transactional release selection on the dashboard; verified atomic publication & rollback on a restored DB clone. |
+| **SK-07** | Planned | Independent evaluation for additional chess mentors (`co_linh`, `sensei_ma`, etc.). |
+
+### Remaining Work Before Production / Live Pilot
+
+1. **Human bilingual review & publication:** Review and approve the 106 collected pairs in [`docs/SK068-results.csv`](docs/SK068-results.csv) (prioritizing the 43 flagged Lichess pairs and 6 Wikimedia reference lessons), and record real display permissions for the 5 foundation pairs if they are to be released.
+2. **End-to-end Ky evaluation on approved content:** Re-evaluate real Master Ky generation using fresh, independently authored EN/VI questions against an approved live release before enabling the ChessSensei feature flag.
+3. **Production hardening:** Provision a dedicated read-only PostgreSQL `SELECT` role separate from the Alembic migration owner, replace the in-process rate limiter with a shared limiter before running multiple replicas, and place cross-host access behind private HTTPS.
+
+---
+
+## Retrieval Contract (v1.0)
+
+| Endpoint | Expected Behavior |
+|---|---|
+| `GET /health/live` | `200` while the API process responds (used by Docker Compose healthcheck). |
+| `GET /health/ready` | `503` until an active lexical release has at least one readable chunk; `200` when ready. |
+| `POST /v1/retrieve` | Authenticated lookup (`Authorization: Bearer <SK_READ_TOKEN>`). Returns `200` with ranked `ok` hits or `no_match`. |
+| Unauthenticated / Invalid / Over-limit / Unavailable | `401 unauthorized`, `422 invalid_request`, `429 rate_limited`, or `503 not_ready`. |
+
+- **Frozen contract & fixtures:** [`openapi.json`](contracts/v1/openapi.json) · [`request.json`](contracts/v1/request.json) · [`ok.json`](contracts/v1/ok.json) · [`no_match.json`](contracts/v1/no_match.json) · [`unauthorized.json`](contracts/v1/unauthorized.json) · [`invalid_request.json`](contracts/v1/invalid_request.json) · [`rate_limited.json`](contracts/v1/rate_limited.json) · [`not_ready.json`](contracts/v1/not_ready.json)
+- **Operational bounds:** 8 KiB max request body, 32 KiB max response body, 60 requests/min per process for the single service credential, `Cache-Control: no-store`, strict UTF-8 JSON. Never expose `SK_READ_TOKEN` to a browser.
+- **Ranking behavior:** Intent-aware lexical ranking ([`docs/CORPUS.md#lexical-ranking-v2`](docs/CORPUS.md#lexical-ranking-v2)) separates topic labels from intents (definition, explanation, defense, example, rules, strategy), preserves Vietnamese diacritics on homographs (e.g., *ngắn* vs. *ngăn*, *chắn* vs. *chặn*, *chồng* vs. *chống*), verifies square/move cues, and abstains (`no_match`) on unsupported requests such as frequency statistics or missing coverage.
+
+---
 
 ## Local setup on Windows
 
-Use PowerShell from the repository root with Docker Desktop running Linux containers and Python 3.11. Create a fresh virtual environment if needed. An existing 3.11 environment can be reused.
+Run from the repository root in **PowerShell** with **Docker Desktop** (Linux containers) and **Python 3.11**.
 
 ```powershell
 if (!(Test-Path .venv)) { py -3.11 -m venv .venv }
@@ -22,6 +153,7 @@ $py = '.\.venv\Scripts\python.exe'
 & $py -m pip install -r requirements.lock
 & $py -m pip check
 if (!(Test-Path .env)) { & $py scripts/init_env.py }
+
 docker compose --profile tools config --services
 docker compose build knowledge-api
 docker compose up -d --wait knowledge-db
@@ -31,97 +163,95 @@ docker compose up -d --wait knowledge-api
 & $py scripts/smoke.py
 ```
 
-The initializer generates separate random credentials and refuses to overwrite an existing file. Set the host data directory and port in `.env` before starting. Use only SK-specific environment variables. Shell values override the file. Keep the original DB credentials for a persistent volume. Editing the file alone cannot rotate an initialized Postgres password.
+**Configuration notes:**
+- `scripts/init_env.py` generates distinct random secrets in `.env` and refuses to overwrite an existing file. See [`.env.example`](.env.example) for supported `SK_*` variables.
+- Keep the original PostgreSQL credentials for an existing `knowledge_pgdata` volume (editing `.env` alone does not rotate an initialized Postgres password). Stop with `docker compose down` to retain the volume.
+- `scripts/smoke.py` expects an unpublished installation (`live` 200, `ready` 503, anonymous `retrieve` 401, authenticated `retrieve` 503). Verify `alembic current` (`sk065_review`) separately because an unavailable database also produces `503`.
 
-Only the API binds to the host at `127.0.0.1:8091`. The on-demand worker shares the API image and mounts `SK_DATA_ROOT` at `/data`. Store bulk inputs, checkpoints and generated indexes outside Git. The default data root is `D:/Data_Mining/SenseiKnowledgeData`. The private database uses project volume `knowledge_pgdata`. Stop with `docker compose down` to retain it.
+---
 
-## Expected behavior
+## Core Workflows
 
-| Request | Result |
-|---|---|
-| GET /health/live | 200 while the process responds. Compose uses this probe. |
-| GET /health/ready | 503 until a published active lexical release has a readable member chunk. |
-| POST /v1/retrieve without a valid bearer token | 401 unauthorized |
-| Valid authenticated request before publication or during DB outage | 503 not_ready |
-| Invalid authenticated input or excessive requests | 422 invalid_request or 429 rate_limited |
+### Reviewer Dashboard & Paired Publication (SK-06 · SK-06.5 · SK-06.8)
+- **Isolated local preview:** `http://127.0.0.1:8093/?lang=en` or `http://127.0.0.1:8093/?lang=vi` (main opt-in service binds to `127.0.0.1:8092`). Sign in as `Admin` with the password initialized via `scripts/init_admin.py`.
+- Supports concept-grouped EN/VI browsing, board move replay, side-by-side 4-criterion teaching quality assessment, explicit paired approval, transactional multi-pair publication, cited retrieval inspection, and release rollback.
+- Guides: [`docs/DASHBOARD.md`](docs/DASHBOARD.md) · [`docs/SK065.md`](docs/SK065.md) · [`docs/SK068.md`](docs/SK068.md) · [`docs/SK068-results.csv`](docs/SK068-results.csv)
 
-The smoke check expects an unpublished installation. Verify `alembic current` separately because an unavailable DB also produces 503. A readable release returns 200 with ranked lexical hits or `no_match`. A withdrawn source cannot contribute hits even after rollback.
+### Import, Document Processing & Automated Chess Collection (SK-05 · SK-06.2–06.4I)
+- **Dashboard intake:** Preview and confirm Markdown, PDF, HTML, SK-02 JSON, SK-05 JSONL, and approved URLs with duplicate detection and checkpoint recovery ([`docs/INTAKE.md`](docs/INTAKE.md)).
+- **Local processing tools:** Optional DOC/DOCX/TXT/XLS/XLSX/CSV/PGN conversion, EN/VI Tesseract OCR, chapter splitting, Argos translation drafts, multilingual E5 comparison, and Stockfish first-move checks ([`docs/PROCESSING.md`](docs/PROCESSING.md)).
+- **Automated feeds & bulk games:** Approved Lichess daily/archive puzzles, Wikipedia/Wikibooks adapters, authorized article lists, streaming JSONL, and partitioned Parquet/DuckDB storage ([`docs/COLLECTION.md`](docs/COLLECTION.md) · [`docs/FEEDS.md`](docs/FEEDS.md) · [`docs/SK064I.md`](docs/SK064I.md)). New registrations default to paused; use `scripts/demo_sk06.py --allow-feeds --allow-web` for an isolated demo.
 
-SK-04.1B adds [intent-aware lexical ranking](docs/CORPUS.md#lexical-ranking-v2) inside the existing v1 query field. With only the opening seed, a defensive request returns `no_match`. The [SK-04.1C review guide](docs/FOUNDATIONS.md) covers ten additional EN/VI drafts on defending against Scholar's Mate and identifying, stopping or supporting a passed pawn. They require separate review and publication.
+### Retrieval Inspector & RAG Evaluations (SK-04 · SK-06.6 · SK-06.7)
+- **Evaluation reports:** [`docs/SK04.md`](docs/SK04.md) · [`docs/SK041F.md`](docs/SK041F.md) · [`docs/SK066.md`](docs/SK066.md) · [`docs/SK067.md`](docs/SK067.md) · [`evaluations/README.md`](evaluations/README.md)
+- **Interactive & tabular artifacts:** Open [`evaluations/results/sk066/index.html`](evaluations/results/sk066/index.html) locally for the EN/VI RAG explorer and inspect [`evaluations/results/sk067/questions.csv`](evaluations/results/sk067/questions.csv) for the 70-question retrieval & excerpt comparison.
 
-See the [OpenAPI snapshot](contracts/v1/openapi.json), [request](contracts/v1/request.json), [illustrative evidence](contracts/v1/ok.json) and [empty response](contracts/v1/no_match.json). The browser must never receive the service token. Send UTF-8 JSON with a fresh opaque request ID and a short topic in English or Vietnamese. Resolve language, privacy and competition policy in the calling backend. Exclude raw messages, positions, identifiers and cookies. The server validates the request shape. It cannot determine whether arbitrary prose contains private information.
+---
 
-Local limits are 8 KiB per request, 32 KiB per response and 60 requests per minute for the single service credential per process. Use a shared limiter before adding replicas. The local API uses read-only sessions with the bootstrap DB account. Provision a restricted SELECT role separately from the migration owner before deployment. Keep network exposure private and use HTTPS across hosts.
+## Testing and Verification
 
-## Verification and contract maintenance
+### Unit, PostgreSQL, and Evaluation Suites
 
-### SK-06.4 automated chess collection
+```powershell
+$py = '.\.venv\Scripts\python.exe'
 
-Follow the [automated collection guide](docs/FEEDS.md) for Lichess, Wikipedia, Wikibooks, authorized article lists and large JSONL sources. New registrations default to paused. Use `scripts/demo_sk06.py --allow-feeds --allow-web` for the isolated demo with both opt-in features available. The project and SK-07 mentor roadmap focus on chess only.
+# Application unit tests (opt-in PostgreSQL/model tests are skipped on host)
+& $py -m pytest -q tests
 
-### SK-06.3 document processing and reviewer tools
+# Opt-in PostgreSQL 16 integration tests (creates and drops an ephemeral database)
+docker compose run --rm -e SK_TEST_POSTGRES=1 knowledge-worker python -m pytest -q -p no:cacheprovider tests/test_postgres.py
 
-Use the [processing guide](docs/PROCESSING.md) to install local models and try Word, TXT, Excel, CSV, PGN or OCR. Chapter splitting and bilingual metadata suggestions feed the SK-06.2 preview. Reviewers can request translation drafts, compare eligible lessons with multilingual E5 and inspect the first move of a chess example with Stockfish.
+# Evaluation protocol and scoring tests (requires evaluation/processing dependencies)
+$env:PYTHONPATH = 'src;.venv-check/eval'
+& .\.venv-check\Scripts\python.exe -m pytest -q evaluations
+```
 
-### SK-06.2 data import
+### Standalone Docker Acceptance Verifiers
 
-Open **Import data** in the dashboard to preview and confirm Markdown, PDF, HTML, JSON or JSONL inputs. See the [import guide](docs/INTAKE.md) for a bilingual example, approved URL imports, rights checks, duplicate detection, checkpoints and manual translation.
+Each verifier spins up a disposable Compose project with random credentials, an ephemeral PostgreSQL 16 volume, and automatic cleanup:
 
-### SK-06 reviewer dashboard
+```powershell
+$py = '.\.venv\Scripts\python.exe'
 
-Switch the local preview between [English](http://127.0.0.1:8093/?lang=en) and [Vietnamese](http://127.0.0.1:8093/?lang=vi). Follow the [translation workflow](docs/DASHBOARD.md#switch-languages-and-publish-a-translation-pair) to compare sibling lessons and publish an approved pair in one release.
+# SK-01 + SK-02 end-to-end build, migration, persistence, review, publish, and rollback
+& $py scripts/verify_sk02.py
 
-Use the [dashboard guide](docs/DASHBOARD.md) for the isolated preview on port 8093, the main private reviewer service on port 8092, scheduled collection and browser acceptance. Both the admin and schedule profiles are opt-in. Sign in as `Admin` with the password configured for that installation. The v1 read contract is unchanged.
+# SK-05 10,000-game collection, interruption/resume, DuckDB, and revocation check
+& $py scripts/verify_sk05.py --cached
 
-Run `& $py scripts/verify_sk06.py --cached` with Chrome and the optional Playwright package to test the review, publication and rollback flow against a disposable PostgreSQL database.
-
-### SK-05 collection
-
-Read the [collection guide](docs/COLLECTION.md) for source approval, JSONL datasets, text PDFs, individual HTML articles, checkpoints, rejected rows, game aggregates and revocation. The worker stores managed snapshots and partitioned Parquet in the external data root. Only the optional `knowledge-collector` service enables web acquisition by default. The current Alembic head is `sk065_review`. Back up existing data before migration.
-
-Run `& $py scripts/verify_sk05.py --cached` for an isolated 10,000-game Docker acceptance check. It uses generated inputs and simulated approvals. No external site or ChessSensei installation is needed.
-
-### SK-04 evaluation
-
-Read the [original results](docs/SK04.md), [SK-04.1F bilingual follow-up](docs/SK041F.md) and [reproduction and review instructions](evaluations/README.md). No tested arm passed all quality gates. Keep the Ky flag disabled. The hybrid experiment uses temporary pgvector storage and separate optional dependencies. The default API remains lexical.
+# SK-06 dashboard review, paired publication, rollback, and Playwright Chrome checks
+& $py scripts/verify_sk06.py --cached
+```
 
 ### Optional SK-03 bridge check
 
-This opt-in command runs code from a trusted local ChessSensei checkout. Prepare Python 3.11 environments in both projects and start Docker Desktop. The default service remains standalone. The verifier compares the v1 JSON fixtures, runs the SK-01 and SK-02 checks and starts two real HTTP APIs. A deterministic Ky stub replaces Ollama during this test. Use only the test script for simulated reviews.
+This opt-in verifier exercises a trusted local **ChessSensei** checkout alongside a disposable SenseiKnowledge instance using two real HTTP APIs and a deterministic Ky stub (no Ollama required):
 
 ```powershell
 & .\.venv\Scripts\python.exe scripts/verify_sk03.py --cached --chess-root D:\Game\ChessSensei --python D:\Game\ChessSensei\.venv311\Scripts\python.exe
 ```
 
-The temporary knowledge project uses a random loopback port, separate token and disposable PostgreSQL volume. ChessSensei uses a temporary account database. The test simulates an unreachable endpoint, plays a legal local move, restores retrieval and verifies saved reference deletion. Its release ID is not a production release.
+It validates matching `v1` JSON contract pins, outage fallback, legal local gameplay while disconnected, recovery, and saved citation deletion. For an approved deployment only, link both repositories via `compose.knowledge.yaml` on an internal Docker network while keeping both databases isolated and the retrieval flag off until ready.
 
-For an approved deployment only, use the optional network overrides in both repositories following ChessSensei's docs/KNOWLEDGE.md. Leave both database services on their own project networks. The retrieval flag defaults to 0 and Ollama's existing endpoint remains unchanged.
+### Contract & Migration Maintenance
 
-### Standalone checks
-
-For a self-contained SK-01 and SK-02 acceptance run from the project root, use the prepared Python 3.11 environment with Docker Desktop available.
-
-```powershell
-& .\.venv\Scripts\python.exe scripts/verify_sk02.py
-```
-
-This builds the local service image without the build cache, creates a random Compose project with its own PostgreSQL volume and temporary credentials, runs the full suite including the PostgreSQL test, migrates the database and verifies a stored marker after recreating the DB container. It then probes the API on a dynamic loopback port. Cleanup removes the disposable project's containers and volume. Only the final success message confirms all checks passed.
-
-For individual tests, use the following commands from the local setup environment.
-
-```powershell
-& $py -m pytest -q
-docker compose run --rm -e SK_TEST_POSTGRES=1 knowledge-worker python -m pytest -q -p no:cacheprovider tests/test_postgres.py
-```
-
-The opt-in tests require a dedicated PostgreSQL 16 instance and CREATEDB permission. Each creates a random test database, upgrades it, exercises the API, downgrades and drops only that database. The default suite skips these tests. The SK-02 verifier also drives interactive review with simulated answers in its disposable project and checks both languages over HTTP.
-
-To refresh the snapshot after a reviewed contract change, run the following from the root. No DB connection is needed. Review the changes against all JSON fixtures and rerun tests. Breaking changes require a new major route.
+To regenerate the OpenAPI snapshot or inspect migration SQL offline (no database connection required):
 
 ```powershell
 $env:PYTHONPATH = 'src'
-& $py -m senseiknowledge.cli openapi
-& $py -m alembic upgrade head --sql
+& .\.venv\Scripts\python.exe -m senseiknowledge.cli openapi
+& .\.venv\Scripts\python.exe -m alembic upgrade head --sql
 ```
 
-Before migrating an existing installation, back up PostgreSQL, permission records and manifests and verify a disposable restore. Downgrading this first revision removes all corpus tables. Keep ChessSensei disconnected through SK-02.
+Always back up PostgreSQL, source permission records, manifests, and `SK_DATA_ROOT` before migrating an existing installation, and verify restore in a disposable environment. Breaking changes to `/v1/retrieve` require a new major route.
+
+---
+
+## Documentation Index
+
+| Category | Documents |
+|---|---|
+| **Architecture & Tracking** | [`IMPLEMENTATION.md`](IMPLEMENTATION.md) · [`docs/PROGRESS.md`](docs/PROGRESS.md) |
+| **Corpus & Operations** | [`docs/CORPUS.md`](docs/CORPUS.md) · [`docs/FOUNDATIONS.md`](docs/FOUNDATIONS.md) · [`docs/COLLECTION.md`](docs/COLLECTION.md) · [`docs/INTAKE.md`](docs/INTAKE.md) · [`docs/PROCESSING.md`](docs/PROCESSING.md) · [`docs/FEEDS.md`](docs/FEEDS.md) |
+| **Dashboard & Review** | [`docs/DASHBOARD.md`](docs/DASHBOARD.md) · [`docs/SK064I.md`](docs/SK064I.md) · [`docs/SK065.md`](docs/SK065.md) · [`docs/SK068.md`](docs/SK068.md) |
+| **Evaluations & Audits** | [`evaluations/README.md`](evaluations/README.md) · [`docs/SK04.md`](docs/SK04.md) · [`docs/SK041F.md`](docs/SK041F.md) · [`docs/SK066.md`](docs/SK066.md) · [`docs/SK067.md`](docs/SK067.md) · [`docs/SK068-results.csv`](docs/SK068-results.csv) |
