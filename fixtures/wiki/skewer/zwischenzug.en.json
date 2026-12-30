@@ -1,0 +1,31 @@
+{
+  "source_id": "wikibooks.skewer",
+  "concept_id": "chess.wiki.zwischenzug",
+  "document_id": "chess.wiki.zwischenzug.en",
+  "revision": 1,
+  "language": "en",
+  "domain": "chess",
+  "topic": "tactics",
+  "difficulty": "beginner",
+  "title": "An intermediate move",
+  "text": "An intermediate move interrupts an expected sequence. Before taking the queen on d4, White can insert Re8+. Black must deal with the check. After Kh7, Qxd4 is still available. Compare the rook’s position with an immediate Qxd4. This example illustrates the move order without claiming that the check is necessary.",
+  "aliases": [
+    "zwischenzug",
+    "intermediate move"
+  ],
+  "intents": [
+    "definition",
+    "explanation",
+    "example"
+  ],
+  "example": {
+    "variant": "standard",
+    "start_fen": "6k1/8/8/8/3q4/8/8/3QR2K w - - 0 1",
+    "moves_uci": [
+      "e1e8",
+      "g8h7",
+      "d1d4"
+    ],
+    "claim": "legal"
+  }
+}

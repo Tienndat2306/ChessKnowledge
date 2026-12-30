@@ -1,0 +1,602 @@
+{
+  "00008": {
+    "en": "Before taking the rook on e7, find an answer to Qb1+. The knight can block on c1, where the white queen can recapture if Black takes it.",
+    "position": "af8d33f235db224552b88a2e70b822d05d4f64e6985b4f0a0145d3e515ce7677",
+    "theme": "defense",
+    "vi": "Trước khi bắt xe e7, hãy tìm cách đỡ Qb1+. Mã có thể chắn ở c1, nơi hậu trắng có thể bắt lại nếu Đen ăn mã."
+  },
+  "0000D": {
+    "en": "Rd8 offers the rook on a square covered by the bishop on f6. If the queen takes with check, the bishop removes the queen and stops the check in one move.",
+    "position": "5a8b361f9911d0e9c28ce47e8c532f2e4391860d30145a94a6991c17dd6fcc53",
+    "theme": "exchange",
+    "vi": "Rd8 đặt xe lên ô được tượng f6 bảo vệ. Nếu hậu bắt xe kèm chiếu, tượng có thể vừa bắt hậu vừa hóa giải nước chiếu."
+  },
+  "0000H": {
+    "en": "The queen slides from d5 through e4 and f3 to g2. The knight on e3 guards g2, so the king on g1 cannot take the queen.",
+    "position": "798a9d5f566595d590f6a8481eaa15195f494de31c43a626c63a5913eba47637",
+    "theme": "mate",
+    "vi": "Hậu từ d5 đi qua e4 và f3 đến g2. Mã e3 giữ g2 nên vua g1 không thể bắt hậu."
+  },
+  "0008Q": {
+    "en": "Re5+ attacks the advanced pawn on e6 while checking the king along the e-file. After Kf1 the rook takes the pawn before it can advance to e7.",
+    "position": "3703c96bded31b09cb8604e934231fe65488761aaf0956fe11ac37b642efab5c",
+    "theme": "tempo",
+    "vi": "Re5+ vừa chiếu dọc cột e vừa nhắm vào tốt đã tiến đến e6. Sau Kf1, xe bắt tốt trước khi nó kịp tiến lên e7."
+  },
+  "0009B": {
+    "en": "The bishop on e2 takes the knight on g4. If the bishop on h3 recaptures, the white queen has a clear diagonal from d1 through e2 and f3.",
+    "position": "7955ced885b54699967258620ca08f5501e641a0784b48d50e39670fab7160ba",
+    "theme": "exchange",
+    "vi": "Tượng e2 bắt mã g4. Nếu tượng h3 bắt lại, hậu trắng có đường chéo thông từ d1 qua e2 và f3."
+  },
+  "000Pw": {
+    "en": "From d4 the knight jumps to e2, checking g1 and attacking the queen on c3. Kf1 saves the king but leaves the queen exposed.",
+    "position": "9de18c0588c547ea5f07d92f2f45984634d5727c10b70a92840b7c6793a318e3",
+    "theme": "fork",
+    "vi": "Mã từ d4 nhảy đến e2 vừa chiếu vua g1 vừa tấn công hậu c3. Kf1 cứu được vua nhưng hậu vẫn nằm trong tầm bắt của mã."
+  },
+  "000Sa": {
+    "en": "The choice of capturer matters. After Bxc2 the bishop is one diagonal step from b1 and can block Qa1+. Taking with the king would expose it to Qc4+.",
+    "position": "75d8cb2702efcccdb81474798b5769a14a4a92bd54f271505b994ee230183523",
+    "theme": "defense",
+    "vi": "Phải chọn đúng quân bắt. Sau Bxc2, tượng chỉ cách b1 một bước chéo nên có thể chắn Qa1+. Nếu dùng vua bắt, Trắng phải đối mặt với Qc4+."
+  },
+  "000VW": {
+    "en": "Rc5 attacks the queen on c2 before White starts checking. After Qe4, Qg5+ leaves only Kh8. The rook is already on the fifth rank to support the attack against f5.",
+    "position": "681d2a13ed956119598f47cb638298df46c88f40393a289f123dea1271d27550",
+    "theme": "tempo",
+    "vi": "Rc5 đuổi hậu c2 trước khi Trắng bắt đầu chiếu. Sau Qe4, Qg5+ chỉ cho phép Kh8. Xe đã đứng trên hàng năm để tham gia tấn công f5."
+  },
+  "000Vc": {
+    "en": "Taking on h5 stops the outside pawn. When f5+ draws the king into action, it can pick up e5 and then catch the pawn on f6. Pushing to g5 instead leaves the h-pawn alive.",
+    "position": "1dce0aed1a2ac17a3e2f2c972d6e73df8da89bce8912208d4a2122acb078d81f",
+    "theme": "race",
+    "vi": "Bắt ở h5 loại bỏ tốt biên. Khi Trắng chiếu bằng f5+, vua đen có thể bắt tốt e5 rồi đuổi kịp tốt ở f6. Nếu đẩy g5 ngay, Đen vẫn phải lo tốt h."
+  },
+  "000Zo": {
+    "en": "The rook checks along the first rank, forcing the king to f2. For the second check the rook moves to f1, where the bishop on b5 protects it.",
+    "position": "dcf6fc15c3a706941225e6a89ddad2785f8f2c517ed4710fec9285ccab5a5e6e",
+    "theme": "mate",
+    "vi": "Xe chiếu ngang hàng một, buộc vua đến f2. Để chiếu lần thứ hai, xe đến f1, nơi tượng b5 yểm trợ theo đường chéo."
+  },
+  "000aY": {
+    "en": "Taking the queen on c3 invites the b-pawn to recapture. Even after the queens disappear the knight has another capture on e7. Include that bishop in the calculation.",
+    "position": "296668ca180bee28f02c2e866de0da9221a88e4951b830ffc2d7e82aa19b1e55",
+    "theme": "exchange",
+    "vi": "Bắt hậu ở c3 dẫn đến khả năng tốt b bắt lại. Khi cả hai hậu rời bàn, mã vẫn có thể bắt thêm tượng ở e7. Đừng dừng tính toán sau khi đổi hậu."
+  },
+  "000c8": {
+    "en": "The queen arrives on e1 with the rook behind it on c1. When the rooks and queens contest f1, count the attackers in order. The rook on c1 gets the last capture.",
+    "position": "93989e98bbb03a6b4f4974574b336995c4b8aa581018bb7cb10d802c689e3ae4",
+    "theme": "battery",
+    "vi": "Hậu đến e1 với xe c1 yểm trợ phía sau. Khi hai bên tranh ô f1, hãy đếm theo thứ tự bắt quân. Xe c1 là quân bắt cuối cùng."
+  },
+  "000h0": {
+    "en": "Rxf3 draws the g-pawn away from the king. The queen enters on h2 with check and then reaches h3, where it checks f1 and attacks the rook on e6.",
+    "position": "64290e37e6e7cf32f2ae85f29e28334517d5b1a091071e5d562ec2f6f5f1fa2e",
+    "theme": "clearance",
+    "vi": "Rxf3 kéo tốt g rời vị trí che vua. Hậu xâm nhập h2 kèm chiếu rồi đến h3, vừa chiếu vua f1 vừa nhắm vào xe e6."
+  },
+  "000hf": {
+    "en": "Qxe6+ drives the king off f7. After Kf8 the queen moves to f7. Vacating e6 opens the diagonal for the bishop on c4 to protect the queen.",
+    "position": "bd19bd6e71a5c4373ba5f00b2ba7b9119956758f077add22a3b6e115c48bd398",
+    "theme": "mate",
+    "vi": "Qxe6+ buộc vua rời f7. Trong biến Kf8, hậu đến f7 và được tượng c4 bảo vệ vì ô e6 trên đường chéo vừa được giải phóng."
+  },
+  "000jr": {
+    "en": "Bc5+ makes c5 the meeting point of both queens. If Black takes the bishop with the queen, White recaptures with check along c5–d6–e7–f8.",
+    "position": "36ef15294b230e1f18c187737ea9ed7c3dd84d0a7073a1145cdc647aa2b9a8e7",
+    "theme": "tempo",
+    "vi": "Bc5+ biến c5 thành điểm giao của hai hậu. Nếu hậu đen bắt tượng, hậu trắng bắt lại kèm chiếu trên đường c5–d6–e7–f8."
+  },
+  "000lC": {
+    "en": "The king can take the rook on d6 because the pawn on a7 covers b6. If the white queen takes its counterpart on b6, the pawn on a7 completes the exchange.",
+    "position": "1fb040fa93fb1494c9b4da5613693b6442a41d466149f7cca95c68aa414cf91d",
+    "theme": "exchange",
+    "vi": "Vua có thể bắt xe d6 vì tốt a7 đang bảo vệ b6. Nếu hậu trắng bắt hậu đen ở b6, tốt a7 sẽ bắt lại."
+  },
+  "000mr": {
+    "en": "The first rook takes the pawn on f4. If the bishop recaptures, a second rook can take that bishop. Look beyond the pawn to the piece that will replace it.",
+    "position": "71ac8cd6a468d86abcbd53e4e4b117efe889c58d054954e7299e7c31e3f52f9c",
+    "theme": "battery",
+    "vi": "Xe thứ nhất bắt tốt f4. Nếu tượng bắt lại, xe thứ hai có thể bắt tượng. Hãy nhìn xa hơn con tốt và tính xem quân nào sẽ thế chỗ nó."
+  },
+  "000o3": {
+    "en": "Kd4 guards d5 and keeps the pawn on f4 ready to take on g5. Pushing g4 first would let the black f-pawn capture on g4 and approach the white pawns.",
+    "position": "bde18950e2fa17936d3bb0b4113dce94e710d5582696d7149ca7ca2413e5722c",
+    "theme": "race",
+    "vi": "Kd4 bảo vệ d5 và giữ tốt f4 sẵn sàng bắt ở g5. Nếu đẩy g4 trước, tốt f của Đen có thể bắt ở g4 rồi áp sát các tốt trắng."
+  },
+  "000pA": {
+    "en": "The rook on a1 already cuts off the a-file. The other rook checks down the b-file from b8. The white pawn on c5 and the black knight guarding c3 restrict the king further.",
+    "position": "1aa6aef12b8f9bb26661833636753c8e0bf9dcbedbefcf1918fa403611b17b01",
+    "theme": "mate",
+    "vi": "Xe a1 đã chặn đường sang cột a. Xe còn lại đến b8 chiếu dọc cột b. Tốt trắng c5 và mã đen khống chế c3 thu hẹp đường chạy của vua."
+  },
+  "000qP": {
+    "en": "The king first goes to f3, controlling f2. This removes a possible flight square before Rc1+. In the given line only Kd2 remains, clearing the rook’s path to g1.",
+    "position": "d6aef6ebb7a18b611a2498c86345d6e5ae1c14cc87018e1f3a33ffd7390e932d",
+    "theme": "tempo",
+    "vi": "Vua đến f3 để khống chế f2 trước khi xe chiếu ở c1. Trong biến này Trắng chỉ còn Kd2, mở đường cho xe đen bắt ở g1."
+  },
+  "000rO": {
+    "en": "From c7 the bishop checks a5 along b6 while attacking the rook on d8 on its other diagonal. Even after the king takes the pawn on b4, the rook is still exposed.",
+    "position": "f4c201c3034a17e48f531f1d03c7c248b740c272cbc865e6d9d9fc452e123222",
+    "theme": "fork",
+    "vi": "Từ c7, tượng chiếu vua a5 qua b6, đồng thời nhắm vào xe d8 trên đường chéo khác. Dù vua bắt tốt b4, xe vẫn đang bị tấn công."
+  },
+  "000rZ": {
+    "en": "The queen travels from d6 to h2. The knight on g4 guards h2, so the white king on g1 cannot take the checking queen.",
+    "position": "91913832e2c0a4a1412cd6e28bae566391f62c73eff22fd5e833435343554033",
+    "theme": "mate",
+    "vi": "Hậu đi từ d6 đến h2. Mã g4 bảo vệ h2 nên vua trắng ở g1 không thể bắt hậu để thoát chiếu."
+  },
+  "00143": {
+    "en": "Qh5 puts pressure on the kingside while attacking the bishop on c5 across the rank. Once Black spends a move on h6, the queen can take the bishop.",
+    "position": "61da7b622be5f8d65f3c991f501332f9d8cb5b43a1e661aa8c35f392b6ffed4b",
+    "theme": "tempo",
+    "vi": "Qh5 vừa gây sức ép bên cánh vua vừa tấn công tượng c5 theo hàng ngang. Khi Đen dành một lượt đẩy h6, hậu có thể bắt tượng."
+  },
+  "0017R": {
+    "en": "Bxc4 draws the second knight onto c4. Now Qa4+ attacks both the king and that knight. The block on d7 stops the check but does not save the knight.",
+    "position": "d2a8f760f7e6d3a32f9e8c0e4f4cb605ca8a0f8122c01fc29fe0d663142a6d7a",
+    "theme": "tempo",
+    "vi": "Bxc4 kéo mã thứ hai đến c4. Qa4+ vừa chiếu vừa nhắm vào mã ấy. Chắn ở d7 đỡ được chiếu nhưng không cứu được mã."
+  },
+  "0018P": {
+    "en": "The two rook checks lead to a pawn ending in this line. Plan the king’s route before exchanging. From d3 the king takes on e3, reaches f4 and then captures on g4.",
+    "position": "24e65bece82cfa4638d80294cb4df7558eacc5ea1d60b500dbd42b261b79dc0c",
+    "theme": "race",
+    "vi": "Trong biến này, hai nước chiếu bằng xe dẫn đến tàn cuộc tốt. Hãy tính đường vua trước khi đổi xe. Từ d3, vua bắt ở e3, tiến đến f4 rồi bắt ở g4."
+  },
+  "0018S": {
+    "en": "Qa1 prepares Rc1 by guarding c1 along the first rank. The rook then attacks the queen on c2. If the queen takes on c1 with check, the white queen can recapture with check.",
+    "position": "1b2362765f0169abc08cf731df64eac031b7c3e49f5a6b6768218e1757e2eb2c",
+    "theme": "battery",
+    "vi": "Qa1 chuẩn bị Rc1 bằng cách bảo vệ c1 theo hàng một. Xe sau đó tấn công hậu c2. Nếu hậu đen bắt ở c1 kèm chiếu, hậu trắng có thể bắt lại kèm chiếu."
+  },
+  "001Fg": {
+    "en": "The knight’s check on g3 draws the f2-pawn off the f-file in this line. That opens the route from f4 to f1 for the queen to take the rook with check.",
+    "position": "19455b04aafb027e519257ebedaf4cfe00c24ed909a7e5b106ee4e4e21e66fec",
+    "theme": "clearance",
+    "vi": "Trong biến này, mã chiếu ở g3 kéo tốt f2 khỏi cột f. Hậu nhờ vậy có đường từ f4 đến f1 để bắt xe kèm chiếu."
+  },
+  "001Hi": {
+    "en": "After Qf6 the queen can return down the f-file to answer Qxf2+. Count the king as a defender of f2 too. It makes the final capture after the rook intervenes.",
+    "position": "193bf858ce186499bd06c6c495c9b0d5af72ff6e177e7d278ef2a7b9ed180f44",
+    "theme": "defense",
+    "vi": "Sau Qf6, hậu có thể quay về theo cột f để đỡ Qxf2+. Đừng quên vua cũng bảo vệ f2. Vua sẽ bắt quân cuối cùng sau khi xe đen tham chiến."
+  },
+  "001KR": {
+    "en": "Both rooks have an open route to the eighth rank. The knight on e6 guards f8 and d8. Either rook can deliver mate along the rank.",
+    "position": "1ad134f9bbf83a2aa13b5c52b702580ad796f79e519f1b85a280a4c5043f7d51",
+    "theme": "mate",
+    "vi": "Cả hai xe đều có đường lên hàng tám. Mã e6 bảo vệ cả f8 và d8. Xe nào lên hàng tám cũng có thể chiếu hết dọc hàng này."
+  },
+  "001Oo": {
+    "en": "The queen exchange draws the b5-pawn onto a4 and clears the b-file. The white pawn can now run from b4 to b6 while the black king is far away.",
+    "position": "742adaf4ed85c1fa8b29b3c955b652d6bdd48cb2fbcaaa2d5c50e6b35431172a",
+    "theme": "race",
+    "vi": "Đổi hậu kéo tốt b5 sang a4, mở đường trên cột b. Tốt trắng từ b4 có thể tiến hai bước đến b6 trong lúc vua đen còn ở xa."
+  },
+  "001Wz": {
+    "en": "The pawns on f7, g7 and h7 trap the black king. The only block against Rd8+ is Re8. The white rook can remove that blocker with checkmate.",
+    "position": "1a016581c627b8b117e0072e7b14ef6239bac78d7cdce9b39e080c7a2f807847",
+    "theme": "mate",
+    "vi": "Ba tốt đen f7, g7 và h7 chặn đường thoát của chính vua mình. Chỉ có Re8 chắn được Rd8+, nên xe trắng có thể bắt quân chắn và chiếu hết."
+  },
+  "001XA": {
+    "en": "The rook draws the queen to b7. Nf6+ then clears e4 with check, opening the diagonal from g2 to b7. After Bxf6 the bishop on g2 can take the queen.",
+    "position": "6646edd0ba6d26dbbedbeeaff66695a13be4b6019be69fa5ee93d96f2408bad5",
+    "theme": "clearance",
+    "vi": "Xe dụ hậu đến b7. Nf6+ vừa chiếu vừa giải phóng e4, mở đường chéo từ g2 đến b7. Sau Bxf6, tượng g2 có thể bắt hậu."
+  },
+  "001aK": {
+    "en": "Take the rook before playing e4. With the rook still on e2, the alternative e4 allows Rc2 and the threat of mate on g2. In the solution Kf2 brings the king beside the advanced pawn.",
+    "position": "9dffb744118d6194bbe99ca491e30cd46d46eca70e22d93cd8591427d3c6646b",
+    "theme": "defense",
+    "vi": "Hãy bắt xe trước khi đẩy e4. Nếu xe còn ở e2, phương án e4 cho phép Rc2 và tạo nguy cơ chiếu hết ở g2. Trong lời giải, Kf2 đưa vua đến bên tốt đen đã tiến sâu."
+  },
+  "001cr": {
+    "en": "The pawn on g5 covers f6 and h6. Be8 checks along f7–g6 and cuts off h5 behind the king. White’s king on f4 denies the escape through f5.",
+    "position": "1c32fd287c29f26d135ec781920790a3b7603d500554f5b7d6222ff3e846c35b",
+    "theme": "mate",
+    "vi": "Tốt g5 khống chế f6 và h6. Be8 chiếu theo đường f7–g6, đồng thời chặn cả h5 phía sau vua. Vua trắng f4 không cho vua đen thoát qua f5."
+  },
+  "001gi": {
+    "en": "The bishop on a5 takes the queen on c3 and checks along d2 to e1. The white pawn on f2 blocks one escape and the bishop on g4 covers d1.",
+    "position": "4d1437c7e08f9771932de85cccea904ee386fdd571321837cd4ed36fa1b309de",
+    "theme": "mate",
+    "vi": "Tượng a5 bắt hậu c3 rồi chiếu qua d2 đến e1. Tốt trắng f2 chặn một đường thoát, còn tượng g4 kiểm soát d1."
+  },
+  "001h8": {
+    "en": "Qxh7+ draws the rook away from c7. The c-file opens for Rxc8+. Once the king moves to g7, Rc7+ puts the other black rook on h7 behind the king.",
+    "position": "0a4532281bd644a57196245cd9c928963e7cf2a814fa578892cd88bd4db17737",
+    "theme": "clearance",
+    "vi": "Qxh7+ kéo xe đen khỏi c7, mở cột c cho Rxc8+. Khi vua đến g7, Rc7+ tạo thế xiên vì xe đen h7 nằm phía sau vua."
+  },
+  "001kG": {
+    "en": "From h5 the queen checks along the diagonal to f7 while looking across the fifth rank at the bishop on c5. The king move gives time to take that bishop.",
+    "position": "b96fa6cfc3736ee014acc2bb2e83efd47d94db758f2093a2ab9ec93d1e56e360",
+    "theme": "tempo",
+    "vi": "Từ h5, hậu vừa chiếu theo đường chéo đến f7 vừa nhắm vào tượng c5 trên hàng năm. Khi vua di chuyển, Trắng có thời gian bắt tượng."
+  },
+  "001m3": {
+    "en": "Rh1+ puts the king on f1 between the rook and the queen on a1. After Ke2 the first rank is open and the rook can reach a1.",
+    "position": "b1aed78ef82a9fc7cf8e9c859f90506fdef0a09c6b45a1eff62e612a5e5039ba",
+    "theme": "tempo",
+    "vi": "Rh1+ khiến vua f1 nằm giữa xe đen và hậu a1. Khi vua đến e2, hàng một thông thoáng và xe có thể bắt hậu ở a1."
+  },
+  "001om": {
+    "en": "Bf2+ checks along f2–g3–h4. The pawn block on g3 only puts a target next to the king. After the bishop takes it, the rook on g5 guards g3.",
+    "position": "3f199f5d5a0d65e71fae546f43bb8cd8766913f3ea8cfbc67d065c9f71b3b2ce",
+    "theme": "mate",
+    "vi": "Bf2+ chiếu trên đường chéo f2–g3–h4. Tốt chắn ở g3 trở thành mục tiêu ngay cạnh vua. Khi tượng bắt tốt, xe g5 bảo vệ g3."
+  },
+  "001pC": {
+    "en": "The rook on g1 and pawns on g2 and h2 hem in their own king. A knight arriving on f2 checks h1 without needing an open line through those pieces.",
+    "position": "969ce9c140220eb89a71b6404f158e5973ee3559719b297f713d1ad65023d174",
+    "theme": "mate",
+    "vi": "Xe g1 cùng hai tốt g2 và h2 vây kín vua của mình. Mã đến f2 chiếu h1 mà không cần mở đường qua những quân ấy."
+  },
+  "001u3": {
+    "en": "Taking on c8 comes with check. After Kh7, Qb7 attacks the queen on b6. Compare this move order with moving the king first, when the queen on a6 is still exposed.",
+    "position": "4555039839f4b6f9469f219a603be3e580e428d4b1ddbc405018f3251b8bb8ac",
+    "theme": "defense",
+    "vi": "Bắt ở c8 kèm chiếu giúp Trắng giành một nhịp. Sau Kh7, Qb7 tấn công hậu b6. Hãy so sánh với phương án đi vua trước khi hậu a6 vẫn đang bị đe dọa."
+  },
+  "001uD": {
+    "en": "The knight on f3 takes on d2. The other knight stays on e2, ready to answer the rook check on c1. Count that final recapture before judging the exchanges.",
+    "position": "edaf97551e21f50ced86bbcd9dec952e5050f9129d9a9abd44965a1c04a402ca",
+    "theme": "defense",
+    "vi": "Mã f3 bắt ở d2. Mã còn lại đứng ở e2 để sẵn sàng đỡ nước chiếu bằng xe ở c1. Cần tính cả lần bắt lại cuối cùng trước khi đánh giá loạt đổi quân."
+  },
+  "001w5": {
+    "en": "The king occupies the pawn’s promotion square. Qh7+ forces it to capture on h7, clearing g8. The pawn immediately becomes a queen with mate.",
+    "position": "0961df09cede70b84effd027d27b43d41f38fa91435e20ee21c6feb0211b2048",
+    "theme": "mate",
+    "vi": "Vua đen đang đứng trên ô phong cấp của tốt. Qh7+ buộc vua bắt hậu ở h7 và rời g8. Tốt lập tức phong hậu kèm chiếu hết."
+  },
+  "001wR": {
+    "en": "Qa5+ drives the king to b7. The knight then checks from d6 and covers b7. Once the king moves to b8 the queen reaches d8 along the diagonal from a5.",
+    "position": "6c5df13abb7c9d6a80e8bdf049a750833c6407c0d55a93573819fdae6b166e63",
+    "theme": "mate",
+    "vi": "Qa5+ đẩy vua đến b7. Mã chiếu từ d6 và khống chế b7. Khi vua đến b8, hậu đi theo đường chéo từ a5 đến d8 để chiếu hết."
+  },
+  "001wb": {
+    "en": "The h-file is open from h5 to h1. The bishop on b6 covers g1 through c5, d4, e3 and f2. The king cannot step sideways to escape the queen.",
+    "position": "7eea2aa22706d3bdf219427ed6addb2874c477f1d737dbaa7011291591c53a9e",
+    "theme": "mate",
+    "vi": "Cột h thông từ h5 đến h1. Tượng b6 khống chế g1 qua c5, d4, e3 và f2. Vua không thể bước ngang để tránh hậu."
+  },
+  "001wr": {
+    "en": "Qc5+ checks the king on g1 along the diagonal and attacks the bishop directly below the queen on c4. After Kh1 the bishop falls.",
+    "position": "735ac85baf2ea6dd6a1e3369e3cb2022726daa5cacee2111a347ef52bd8fb3f2",
+    "theme": "tempo",
+    "vi": "Qc5+ chiếu vua g1 theo đường chéo và nhắm vào tượng ngay bên dưới ở c4. Sau Kh1, Đen bắt được tượng."
+  },
+  "001xO": {
+    "en": "The b-pawn takes the knight on c5. After the bishop takes the rook on c8, the same pawn advances to c4 with an attack on the queen on b3. This buys time to target the bishop.",
+    "position": "ad93f508604547217e6410e263a081478cf3177c321ad671fa60e9699660a738",
+    "theme": "tempo",
+    "vi": "Tốt b bắt mã ở c5. Khi tượng trắng bắt xe c8, chính tốt đó tiến đến c4 tấn công hậu b3. Đen nhờ vậy có thêm thời gian để nhắm vào tượng."
+  },
+  "001xl": {
+    "en": "The king on f6 stands between the checking rook on f7 and the queen on f4. After Ke5 the rook can pass through f6 to take the queen.",
+    "position": "7cd2b4415e6cd1df374324a869913937acac29897e4c4e96cf07a1c066d28f2b",
+    "theme": "tempo",
+    "vi": "Vua f6 nằm giữa xe đang chiếu ở f7 và hậu f4. Sau Ke5, xe có thể đi qua f6 để bắt hậu."
+  },
+  "002CP": {
+    "en": "The queen lands next to the king on c1. The knight on d4 guards c2, which rules out taking the queen. No piece can interpose against a check from the adjacent square.",
+    "position": "fd369d6fbdd265428581d1080fa8d3efb3286497cce9284f9b0f808fdcbd079d",
+    "theme": "mate",
+    "vi": "Hậu đến sát vua c1. Mã d4 bảo vệ c2 nên vua không thể bắt hậu. Vì hậu chiếu từ ô liền kề, Trắng cũng không thể chen quân vào chắn."
+  },
+  "002Ds": {
+    "en": "The advance b5 offers a pawn to pull the black a-pawn off its file. After answering the knight check, White can play a6 once the black pawn captures on b5.",
+    "position": "f0c2054139a61bfbf099383b8c5d2856ad6ac844575749542c8c665074393f87",
+    "theme": "race",
+    "vi": "Đẩy b5 thí tốt để kéo tốt a của Đen sang cột khác. Sau khi đỡ nước chiếu của mã, Trắng có thể tiến a6 khi tốt đen đã bắt ở b5."
+  },
+  "002GQ": {
+    "en": "The knight moves from c3 to e2, checking the king on g1. The same jump puts the rook on c1 under attack. After Kf1 the knight takes the rook.",
+    "position": "c6bbd7666fb19b7711a7635cb828bbc0e299a3d60e7cc301551c64d7f372b57c",
+    "theme": "fork",
+    "vi": "Mã từ c3 đến e2 chiếu vua g1. Cũng với nước nhảy đó, mã tấn công xe c1. Sau Kf1, mã có thể nhảy xuống hàng một bắt xe."
+  },
+  "002HE": {
+    "en": "The queen comes down the b8–g3 diagonal. The bishop on h2 and knight on h5 both cover g3. The king on f2 cannot capture the queen.",
+    "position": "bd34c926f1c0fca15ca5e75d490d3794fcd5936597462ae766023dc54cc24d0a",
+    "theme": "mate",
+    "vi": "Hậu đi theo đường chéo b8–g3. Tượng h2 và mã h5 cùng khống chế g3 nên vua f2 không thể bắt hậu."
+  },
+  "002Hv": {
+    "en": "Taking the knight creates a runner on f4. The king removes the g2-pawn and covers f1. At the end the f2-pawn is one step from promotion while the white pawn on h5 still needs three advances.",
+    "position": "dd10b114eee6d7000cc0bc478231f35e41bfbe30d2139e413987e48e31ac5a65",
+    "theme": "race",
+    "vi": "Bắt mã tạo một tốt có đường tiến từ f4. Vua đen loại tốt g2 và bảo vệ f1. Cuối biến, tốt f2 chỉ còn một bước để phong cấp trong khi tốt trắng h5 còn phải tiến ba bước."
+  },
+  "002IE": {
+    "en": "The d-pawn takes a knight on e5 and attacks both d6 and f6. After the queen moves to e7 the same pawn can take the other knight on f6.",
+    "position": "3ca94b86efe0b4d7bf23f6cfe3e5ae00e2fb90b4a7dfa22d05838504ad0105ae",
+    "theme": "fork",
+    "vi": "Tốt d bắt mã ở e5 rồi cùng lúc tấn công d6 và f6. Sau khi hậu đến e7, chính tốt này có thể bắt mã còn lại ở f6."
+  },
+  "002KJ": {
+    "en": "The knight on f3 blocks the bishop on e2. Nxe5 clears the diagonal to g4 while capturing a knight. After Qxe5 the bishop can take on g4.",
+    "position": "4e9f45a9e194fa2865442f0c8593fcc5a98d5bbd505a39a5857eeed8c4668f06",
+    "theme": "clearance",
+    "vi": "Mã f3 đang chắn đường tượng e2. Nxe5 vừa bắt mã vừa mở đường chéo đến g4. Sau Qxe5, tượng có thể bắt ở g4."
+  },
+  "002LF": {
+    "en": "The first check attacks h2 along e5–f4–g3–h2. The block on f6 stops the check. Qc7+ renews it along the seventh rank while keeping the diagonal to the rook open.",
+    "position": "8865fb4aac328418148d980cfe164a8aeb09f26e84241e9369470aa3925c9f13",
+    "theme": "tempo",
+    "vi": "Nước chiếu đầu nhắm vào xe theo đường e5–f4–g3–h2. Tốt f6 chắn đường chiếu. Qc7+ chuyển sang chiếu ngang hàng bảy mà vẫn giữ đường chéo đến xe h2."
+  },
+  "002LW": {
+    "en": "The pawn reaches f6 and attacks g7. Black can interrupt with a knight check on f3. Taking that knight with the rook attacks the queen on d3 along the third rank.",
+    "position": "9806f40ac4a12210e8692a94787a0c3c631d3852b66b94323e27080c08817b5d",
+    "theme": "tempo",
+    "vi": "Tốt tiến đến f6, nhắm vào g7. Đen có thể xen vào nước chiếu bằng mã ở f3. Dùng xe bắt mã sẽ tấn công hậu d3 theo hàng ba."
+  },
+  "002Mm": {
+    "en": "Qh8+ forces the king to e7. The pawn on g7 now stands on the same rank as the king. Taking it lets the queen check straight across f7.",
+    "position": "cf1fc10340359a89e251eea37e9943a1e4f1f6a8c25c7e1e02901fde80b4979c",
+    "theme": "mate",
+    "vi": "Qh8+ buộc vua đến e7. Tốt g7 lúc này nằm cùng hàng với vua. Bắt tốt đó giúp hậu chiếu ngang qua f7."
+  },
+  "002O7": {
+    "en": "The knight on e5 takes the bishop on g4. The black knight on f6 can recapture, but then the queen travels from d1 through e2 and f3 to take it.",
+    "position": "e945a1486a7ff5b9a2f55b67f770c1f0b9fdf854fd83369a80978e067480c5ea",
+    "theme": "exchange",
+    "vi": "Mã e5 bắt tượng g4. Mã đen f6 có thể bắt lại nhưng khi đó hậu từ d1 sẽ đi qua e2 và f3 để bắt mã."
+  },
+  "002Q2": {
+    "en": "The knight on g3 checks the corner king on h1. The bishop on d4 controls g1 along the diagonal. A knight check cannot be blocked.",
+    "position": "3fbdf2718cc6004c80c186a0b760ed340e173a0467593fbd714afc68811e0c22",
+    "theme": "mate",
+    "vi": "Mã ở g3 chiếu vua trong góc h1. Tượng d4 khống chế g1 theo đường chéo. Trắng không thể chắn đường chiếu của mã."
+  },
+  "002Tf": {
+    "en": "Qb4+ invites Nc3 to block the diagonal to e1. From b2 the queen then attacks the rook on a1 and the knight on c3. Check White’s counterchecks before counting either as won.",
+    "position": "cf7eae36f4a721b9c9577b4cc0ceeb00becc762f120bb58ae3732c9b7dbb84de",
+    "theme": "tempo",
+    "vi": "Qb4+ khiến Trắng phải xét cách chắn đường chéo đến e1 bằng Nc3. Từ b2, hậu tấn công xe a1 và mã c3. Hãy xét các nước chiếu ngược của Trắng trước khi kết luận có thể thắng một trong hai quân."
+  },
+  "002Ua": {
+    "en": "From f4 the queen backs the knight on f3. If White takes that knight with the queen, the recapture checks the king along f3–g2–h1.",
+    "position": "8cf3b89ba3e15288441462fd167dcfd805f0e8da2187eb9cc4a29b9efe60d1b3",
+    "theme": "defense",
+    "vi": "Từ f4, hậu bảo vệ mã f3. Nếu Trắng dùng hậu bắt mã, Đen có thể bắt lại kèm chiếu theo đường f3–g2–h1."
+  },
+  "002Uy": {
+    "en": "Taking the rook on c3 with check brings the white king to c3 in this line. The black king then takes on a4 and reaches b4. Calculate that king route before trading rooks.",
+    "position": "1f3cc6634503b7660d01bfdb90ae586ed4d7d9f697a3c4c13641c9662f07509f",
+    "theme": "race",
+    "vi": "Trong biến này, bắt xe c3 kèm chiếu kéo vua trắng đến c3. Vua đen sau đó bắt ở a4 rồi đến b4. Hãy tính đường vua đi trước khi đổi xe."
+  },
+  "002VP": {
+    "en": "The knight on f6 defends d5. The bishop on d4 removes that defender with check, giving the bishop on c6 a chance to take on d5 after the king moves.",
+    "position": "4bede98f24ba90872b9cdd8f58f2b449509a42215bac015c2c354157b90d998e",
+    "theme": "tempo",
+    "vi": "Mã f6 bảo vệ d5. Tượng d4 loại quân phòng thủ ấy kèm chiếu để tượng c6 có thể bắt ở d5 sau khi vua di chuyển."
+  },
+  "002X3": {
+    "en": "Qa8+ attacks across the eighth rank. Capturing the blocking queen on b8 renews the check. The white pawn on f6 covers g7 and the black pawn on h7 blocks another exit.",
+    "position": "7582c62759fca0c7f69f9cfc163fa77a3d5807b2fd7b0a89d697adddf7f31c92",
+    "theme": "mate",
+    "vi": "Qa8+ chiếu ngang hàng tám. Bắt hậu đen vừa chắn ở b8 sẽ tái lập đường chiếu. Tốt trắng f6 giữ g7 và tốt đen h7 chắn một lối thoát khác."
+  },
+  "002Z9": {
+    "en": "The rook on e8 is the barrier between the white rook and the black king on g8. Capturing it opens the eighth rank with no time for Black to make an escape square.",
+    "position": "231991d8a70e5fbfd320a6c6337dce6e769c8dd1ac774f19ac3ede43d8688d54",
+    "theme": "mate",
+    "vi": "Xe đen e8 là vật cản giữa xe trắng và vua g8. Bắt xe này mở đường chiếu trên hàng tám, khiến Đen không kịp tạo ô thoát cho vua."
+  },
+  "002bK": {
+    "en": "The knight takes the bishop on b5, but the immediate danger is the pawn on c2. Kd2 puts the king next to c1, the promotion square. Check who controls c1 before chasing another pawn.",
+    "position": "315fe180014e05cc279d3e1eacd3e9f4d3b381a32a409af6265042da1cbef329",
+    "theme": "defense",
+    "vi": "Mã bắt tượng b5 nhưng mối nguy trước mắt là tốt c2. Kd2 đưa vua đến sát ô phong cấp c1. Hãy kiểm tra ai khống chế c1 trước khi đuổi bắt tốt khác."
+  },
+  "002e5": {
+    "en": "The rook check on h7 forces the bishop to capture. The knight then jumps to f7 with check, attacking the piece on d8 at the same time.",
+    "position": "08eb002a849a4cc6d3162bf7ab0b9f7eae4d52e3b6992006127dffb5d0c8a5b0",
+    "theme": "clearance",
+    "vi": "Xe chiếu ở h7 buộc tượng bắt lại. Mã sau đó nhảy đến f7 vừa chiếu vừa tấn công quân ở d8."
+  },
+  "002e8": {
+    "en": "The queen reaches h6 before the rook joins the attack. After g6 the rook comes across from g3 to h3, backing the queen on the h-file. Moving the rook first allows Rxd4.",
+    "position": "730e586dced0a0546ae9feccf4c99d3dd768bef71afb19586beb2a731afbe57e",
+    "theme": "battery",
+    "vi": "Hậu đến h6 trước khi xe tham gia tấn công. Sau g6, xe từ g3 sang h3 tiếp sức cho hậu trên cột h. Đi xe trước cho phép Đen bắt ở d4 bằng xe."
+  },
+  "002mG": {
+    "en": "The key to Re8 is that the black queen on e5 protects e8 and can answer Qxe8+ by taking the checking queen.",
+    "position": "a47a6fc99ff8793d6512129e7881b09067ae1cce51ae44b344de971b452d69c7",
+    "theme": "exchange",
+    "vi": "Điểm mấu chốt của Re8 nằm ở hậu đen e5 đang bảo vệ e8. Sau Qxe8+, Đen có thể dùng hậu bắt lại ngay quân đang chiếu."
+  },
+  "002p5": {
+    "en": "The rook on h1 supports the queen up the open h-file. Qh7+ forces Kf8 and the queen steps to h8 to give the final check along the eighth rank.",
+    "position": "0820ec0d36ff9ca64e29529ac1a3346cd5d2b5294ac2e3c9d2032db4fbc0a35c",
+    "theme": "mate",
+    "vi": "Xe h1 yểm trợ hậu dọc cột h đang mở. Qh7+ buộc vua đi Kf8 rồi hậu bước đến h8 để chiếu hết trên hàng tám."
+  },
+  "002rd": {
+    "en": "Nf4 attacks e6 and g6. The knight can then take the rook on g6 with check. When the f-pawn captures back, Qh6 places the queen close to the king on h8.",
+    "position": "6b7bc3241aa3a239aae86a936c57410f6bda7657c50688ff445c7a501e23037a",
+    "theme": "clearance",
+    "vi": "Nf4 tấn công e6 và g6. Mã sau đó có thể bắt xe g6 kèm chiếu. Khi tốt f bắt lại, Qh6 đưa hậu đến gần vua h8."
+  },
+  "002uV": {
+    "en": "The pawn takes the queen on f5 first. When White captures on e7, the knight can take the invading rook. Follow both captures before counting the result.",
+    "position": "135c51f38da104ccc14be20aa68c16367b774b0d3e70884aedd6fd68b0d9e465",
+    "theme": "exchange",
+    "vi": "Tốt bắt hậu f5 trước. Khi Trắng bắt quân ở e7, mã có thể bắt lại xe vừa xâm nhập. Cần theo dõi cả hai lần bắt quân trước khi tính kết quả."
+  },
+  "002vV": {
+    "en": "The pawns on f5 and h6 cover g4 and g5. White’s own pawn occupies g3. The rook can check up the h-file from h1 without letting the king cross to the g-file.",
+    "position": "76ccfdffb78f7dddc73a0fb45df0de977ac652ba2e8089a2c5b664d6987785e5",
+    "theme": "mate",
+    "vi": "Hai tốt f5 và h6 lần lượt giữ g4 và g5. Tốt trắng chiếm g3. Xe vì thế có thể chiếu dọc cột h từ h1 mà không cho vua chạy sang cột g."
+  },
+  "002xh": {
+    "en": "The king uses b5 and a6 to reach b7. From b7 it attacks the knight on c8 and supports the pawn on c6. Identify the piece blocking the promotion square before advancing.",
+    "position": "1afa09a676a53b1957e4dd75acd04b38ee4bf7fa2a165c346ca2f06a22e5da9a",
+    "theme": "race",
+    "vi": "Vua qua b5 và a6 để đến b7. Từ b7 vua tấn công mã c8 và bảo vệ tốt c6. Hãy xác định quân đang chặn ô phong cấp trước khi đẩy tốt."
+  },
+  "0030b": {
+    "en": "The knight on f6 reaches e8 to block the rook check. The white rook takes it on e8 and the pawns on f7, g7 and h7 leave no flight square.",
+    "position": "105d388cb8300b9d197a8c10e9c8bcf10842ee1dd086bb0e8d6a8e7f9eac0536",
+    "theme": "mate",
+    "vi": "Mã f6 đến e8 chắn đường chiếu của xe. Xe trắng bắt luôn mã ở e8, trong khi ba tốt f7, g7 và h7 không để lại ô thoát cho vua."
+  },
+  "00347": {
+    "en": "The pawn on h4 stops h3 from advancing and attacks g3. Taking on d5 immediately would allow g3 without that pawn attack. After Kc4, Kd6 guards c5 and keeps d5 under attack.",
+    "position": "c8003b5e3692ad6731cba836067f1deb945f8790f945f2a94a2b8b367338ae87",
+    "theme": "race",
+    "vi": "Tốt đen ở h4 chặn tốt h3 và khống chế g3. Nếu vua bắt d5 ngay, Trắng có thể đẩy g3 khi ô này chưa bị tốt h tấn công. Sau Kc4, Kd6 vừa giữ tốt c5 vừa tiếp tục nhắm vào d5."
+  },
+  "0039T": {
+    "en": "Rb1+ forces White to deal with the check before saving the rook on h1. After Rxh1, White has a countercheck on a7. Finding Kf8 is part of the calculation.",
+    "position": "7575c80d83b2740895c7a183446998e674fceb0046abf10a266d93a85c441a6e",
+    "theme": "tempo",
+    "vi": "Rb1+ buộc Trắng đỡ chiếu trước khi cứu xe h1. Sau Rxh1, Trắng còn nước chiếu ngược ở a7. Cần tính đến cách thoát chiếu bằng Kf8."
+  },
+  "003AX": {
+    "en": "Follow the queen’s diagonal from c2 through d3, e4, f5 and g6. The knight on g5 guards h7, so the king on g8 cannot recapture after Qxh7#.",
+    "position": "8921854ed0338da379be9acf1e4f70ab12710c361ddaf328c58feaf9c8f87bec",
+    "theme": "mate",
+    "vi": "Hãy lần theo đường chéo của hậu từ c2 qua d3, e4, f5 và g6. Mã g5 bảo vệ h7 nên vua g8 không thể bắt lại sau Qxh7#."
+  },
+  "003Ec": {
+    "en": "After Qf4 blocks the diagonal from e3 to g5, h4+ attacks the king with a pawn. Once the king reaches f5, Qh3+ finds a new diagonal through g4.",
+    "position": "5e657dc05002de9c65be1e4ae897d6fc3f018f87b30c2eabb1dc4b53e7779d08",
+    "theme": "tempo",
+    "vi": "Khi Qf4 chắn đường chéo e3–g5, h4+ dùng tốt chiếu vua. Lúc vua đến f5, Qh3+ mở hướng chiếu mới qua g4."
+  },
+  "003IM": {
+    "en": "Qe1+ attacks h1 along the first rank and d2 on the diagonal. Moving the white queen to g1 blocks the check but leaves the rook on d2 available.",
+    "position": "562ab6dec953f42af517d870d8a4f71d168125e69703d5ad63ff599542fa0913",
+    "theme": "tempo",
+    "vi": "Qe1+ chiếu vua h1 dọc hàng một và nhắm vào d2 theo đường chéo. Hậu trắng đến g1 chắn chiếu nhưng xe d2 vẫn bị bắt."
+  },
+  "003IX": {
+    "en": "The knight jumps from e4 to g3, checking f5. Leaving e4 also opens the rook’s line from g4 through f4 to e4, so the king cannot escape there.",
+    "position": "14a2e2a7a472e28cd8ba8f88075bc9b9bb6d621d5b09b6c5f81d61769102a78a",
+    "theme": "mate",
+    "vi": "Mã từ e4 nhảy đến g3 chiếu vua f5. Khi mã rời e4, xe g4 khống chế ô này qua f4 nên vua không thể chạy về e4."
+  },
+  "003Jb": {
+    "en": "Qg5+ checks along g5–f4–e3–d2–c1. On the other diagonal the queen attacks the rook on h6. Moving the king to b1 leaves that rook exposed.",
+    "position": "0b76c1be18f612e01ac8e61c4d68f0102e88b04a7400abf435f191dc563763d4",
+    "theme": "tempo",
+    "vi": "Qg5+ chiếu trên đường g5–f4–e3–d2–c1. Trên đường chéo khác, hậu nhắm vào xe h6. Khi vua đến b1, xe này vẫn bị tấn công."
+  },
+  "003S3": {
+    "en": "Ne6+ attacks three pieces at once. The king on f8 must escape the check. The knight then has a choice between the queen on c7 and the bishop on g7.",
+    "position": "46e2a9a0c195769cc1194ff0441c6013fbde0974b97be3ef941f78c5abfc5195",
+    "theme": "fork",
+    "vi": "Ne6+ tấn công ba quân cùng lúc. Vua f8 phải thoát chiếu. Sau đó mã có thể chọn giữa hậu c7 và tượng g7."
+  },
+  "003Tx": {
+    "en": "Nd2+ forces the king into the corner on a1 and keeps b1 under control. The rook descends from c8 to c1. The pawns on a2 and b2 close the king’s remaining exits.",
+    "position": "6c4d86b6a575d473dbeb21d650c4c48c1b3bc4f3839181276772e7f2fa74d314",
+    "theme": "mate",
+    "vi": "Nd2+ buộc vua vào góc a1 và tiếp tục khống chế b1. Xe từ c8 xuống c1. Hai tốt a2 và b2 lấp những đường chạy còn lại của vua."
+  },
+  "003UW": {
+    "en": "Qe4+ invites a queen exchange on a square the f3-pawn controls. After fxe4, count the moves needed to stop the connected black pawns on c5 and d4.",
+    "position": "bc363d0591da94c2981e7c6a7d21812a31a89d146eb36ce6812f5431573971f1",
+    "theme": "race",
+    "vi": "Qe4+ đề nghị đổi hậu trên ô được tốt f3 bảo vệ. Sau fxe4, hãy đếm số nước cần để ngăn cặp tốt đen liên kết ở c5 và d4."
+  },
+  "003YF": {
+    "en": "The black bishop on c5 covers f2 along the diagonal. The queen can take on f2 with check because the king on e1 cannot recapture on that protected square.",
+    "position": "66d1483a9b95a509d6b3b8e44a4eaa70049a42b81fedd8d1be0eaca236779b29",
+    "theme": "mate",
+    "vi": "Tượng đen c5 bảo vệ f2 theo đường chéo. Hậu có thể bắt ở f2 kèm chiếu vì vua e1 không thể bắt lại trên ô được bảo vệ."
+  },
+  "003aS": {
+    "en": "The b-pawn reaches the second rank, but its own rook blocks b1. After the checks, gxf4+ gains a tempo. Look for a chance to move the rook away and clear the promotion square.",
+    "position": "96ac4b8203973b673cb7068974c094584e386171ec5466847d39c9e64e9d71ac",
+    "theme": "race",
+    "vi": "Tốt b đã đến hàng hai nhưng chính xe đen đang chặn b1. Sau các nước chiếu, gxf4+ giành lại một nhịp. Hãy tìm thời điểm dời xe để giải phóng ô phong cấp."
+  },
+  "003cs": {
+    "en": "The rook draws the king to f8. Bc5+ then draws a rook to c5 in this line, allowing the queen capture on e5. Check the reply Rc1+ before ending the calculation.",
+    "position": "c4e3d4b744b51e506bc539c8fddcd1c6494e4f3a8714ad2b188577b365718c5a",
+    "theme": "clearance",
+    "vi": "Xe kéo vua đến f8. Trong biến này, Bc5+ tiếp tục kéo xe đến c5, cho phép Trắng bắt hậu ở e5. Hãy tính cả nước đáp Rc1+ trước khi kết thúc biến."
+  },
+  "003eP": {
+    "en": "Rh8+ forces the king to f7. Rh7+ then puts that king between the rook and the queen on e7. After Ke8 the rook takes the queen with another check.",
+    "position": "bae026354097a94d7f8faa4c1b2bc91aaced2ada0de991c8058e1fea394f504d",
+    "theme": "tempo",
+    "vi": "Rh8+ buộc vua đến f7. Rh7+ tiếp tục đặt vua giữa xe và hậu e7. Sau Ke8, xe bắt hậu kèm một nước chiếu nữa."
+  },
+  "003if": {
+    "en": "Qh5+ brings the king to e7 in this line. Bc5+ draws the rook onto the fifth rank, where the queen can take it and check along the same diagonal.",
+    "position": "33938f16c1170cc31ae9aecf9372e9b4ad2fcab1d08d828efc50f0cad86e42d9",
+    "theme": "tempo",
+    "vi": "Trong biến này, Qh5+ kéo vua đến e7. Bc5+ dụ xe lên hàng năm để hậu có thể bắt xe và tiếp tục chiếu trên cùng đường chéo."
+  },
+  "003jH": {
+    "en": "Nd3+ targets the queen on f4 as well as the king. After the knight takes the queen, it also covers h5. That matters when White plays Rxh5.",
+    "position": "b791ceb6e8d2df26960042fd471823063b2a424fc6e292bb62ff8e4dabcac96e",
+    "theme": "fork",
+    "vi": "Nd3+ vừa chiếu vừa nhắm vào hậu f4. Sau khi bắt hậu, mã còn khống chế h5. Điều này đặc biệt quan trọng khi Trắng đi Rxh5."
+  },
+  "003jb": {
+    "en": "Qa4+ looks along the diagonal to e8. If Black interposes the bishop on b5, the queen captures it without breaking the sequence of checks.",
+    "position": "ffcb3e86a76048862bc3f09b04a70692885914c655e2a52bc3d54a10a271764a",
+    "theme": "tempo",
+    "vi": "Qa4+ chiếu dọc đường chéo đến e8. Nếu Đen dùng tượng chắn ở b5, hậu có thể bắt tượng mà vẫn tiếp tục chiếu."
+  },
+  "003jv": {
+    "en": "The knight on f7 attacks the king on e5 and the rook on h8. After Ke4 it can take the rook. Before choosing the jump, check whether the knight itself can be captured.",
+    "position": "4db733da95d0156f00b88ec43aaae909bc39a94a36b1dbd42d2a154e1162fd21",
+    "theme": "fork",
+    "vi": "Mã ở f7 cùng lúc chiếu vua e5 và tấn công xe h8. Sau Ke4, mã bắt xe. Trước khi nhảy mã, hãy kiểm tra xem đối phương có thể bắt luôn mã không."
+  },
+  "003md": {
+    "en": "Ne4 places the knight on a square guarded by the d5-pawn. After Rxe4+ the pawn captures the checking rook. The black queen can then answer checks on h5 and f7 by capturing each attacker.",
+    "position": "213b6a0c6d441bbebecbcb5d8f4b4ada907fb5af2381b40151ba47b6a935d427",
+    "theme": "defense",
+    "vi": "Ne4 đặt mã trên ô được tốt d5 bảo vệ. Sau Rxe4+, tốt bắt xe đang chiếu. Hậu đen sau đó có thể hóa giải hai nước chiếu ở h5 và f7 bằng cách bắt từng quân chiếu."
+  },
+  "003mh": {
+    "en": "Qxe8+ draws the king to e8 in this line. Now Nf6+ attacks e8 and g4 at once. After the king moves, the knight takes the queen and completes the combination.",
+    "position": "fb4631a156e3d175367662651a41a72b19d9020a1a4642a4f562035f5b4e5ba7",
+    "theme": "fork",
+    "vi": "Trong biến này, Qxe8+ kéo vua đến e8. Nf6+ lập tức nhắm vào cả e8 và g4. Khi vua di chuyển, mã bắt hậu để hoàn tất đòn phối hợp."
+  },
+  "003nQ": {
+    "en": "Ng3+ places the knight on the g-file in front of the black rook. When White uses the queen to remove the knight, that queen becomes the rook’s target.",
+    "position": "927f84cb222161513a063245de07252b724c7a9d52937a5016ceb1b61d6b2dd3",
+    "theme": "clearance",
+    "vi": "Ng3+ đặt mã trên cột g ngay trước xe đen. Khi Trắng dùng hậu bắt mã, chính hậu trở thành mục tiêu của xe."
+  },
+  "003o0": {
+    "en": "The queen checks from a5 along b4, c3 and d2. Blocking with Qd2 stops the check, but the bishop on b5 is still next to the black queen and can be taken.",
+    "position": "925c767a52bb606f0bdaad4473ad156018a6fcb0cebe0679977b8711463c2c62",
+    "theme": "tempo",
+    "vi": "Hậu từ a5 chiếu qua b4, c3 và d2. Qd2 chắn được đường chiếu nhưng tượng b5 vẫn đứng cạnh hậu đen và có thể bị bắt."
+  },
+  "003r5": {
+    "en": "The knight on b4 can reach d3, where it checks the king on f2 and attacks the queen on f4. Moving the king to g1 leaves the queen behind.",
+    "position": "dd111b6c05ddd12fca2488a410116d05870a28413256833a021f9af51d59e925",
+    "theme": "fork",
+    "vi": "Mã b4 có thể đến d3, vừa chiếu vua f2 vừa tấn công hậu f4. Khi vua chạy đến g1, hậu vẫn nằm trong tầm bắt của mã."
+  },
+  "003wQ": {
+    "en": "The queen leaves f6 to take on d6, opening the f-file for the rook. When the bishop moves from f4 to d6 to recapture, it clears the remaining obstacle on the way to f1.",
+    "position": "c27ae851c7e1462b358728ba77e80929b4068ff41411d020be6ae5fd53857ae0",
+    "theme": "clearance",
+    "vi": "Hậu rời f6 để bắt ở d6, mở cột f cho xe. Khi tượng trắng từ f4 đến d6 bắt lại, nó cũng dọn nốt vật cản trên đường xe đến f1."
+  }
+}

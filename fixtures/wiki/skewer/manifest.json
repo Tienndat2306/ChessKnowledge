@@ -1,0 +1,18 @@
+{
+  "batch_id": "wiki-skewer-v1",
+  "source_id": "wikibooks.skewer",
+  "owner": "Wikibooks contributors",
+  "locator": "https://en.wikibooks.org/w/index.php?title=Chess/Tactics&oldid=4638049#lesson",
+  "attribution": "Wikibooks contributors, Chess/Tactics. https://en.wikibooks.org/w/index.php?title=Chess/Tactics&oldid=4638049 · EN/VI adaptation with new examples · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+  "storage": true,
+  "files": [
+    "skewer.en.json",
+    "skewer.vi.json",
+    "discovery.en.json",
+    "discovery.vi.json",
+    "smothered.en.json",
+    "smothered.vi.json",
+    "zwischenzug.en.json",
+    "zwischenzug.vi.json"
+  ]
+}

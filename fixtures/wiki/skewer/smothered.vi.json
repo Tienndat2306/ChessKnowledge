@@ -1,0 +1,28 @@
+{
+  "source_id": "wikibooks.skewer",
+  "concept_id": "chess.wiki.smothered",
+  "document_id": "chess.wiki.smothered.vi",
+  "revision": 1,
+  "language": "vi",
+  "domain": "chess",
+  "topic": "tactics",
+  "difficulty": "beginner",
+  "title": "Chiếu hết ngạt",
+  "text": "Trong thế chiếu hết ngạt, vua bị chính quân mình chặn các đường thoát. Xe g8 cùng hai tốt g7 và h7 chiếm cả ba ô cạnh vua. Nf7# chiếu vua h8. Không thể chắn đường chiếu của mã và không quân đen nào bắt được mã.",
+  "aliases": [
+    "chiếu ngạt"
+  ],
+  "intents": [
+    "definition",
+    "explanation",
+    "example"
+  ],
+  "example": {
+    "variant": "standard",
+    "start_fen": "6rk/6pp/7N/8/8/8/8/7K w - - 0 1",
+    "moves_uci": [
+      "h6f7"
+    ],
+    "claim": "checkmate"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "source_id": "wikipedia.fork",
+  "concept_id": "chess.wiki.fork",
+  "document_id": "chess.wiki.fork.en",
+  "revision": 1,
+  "language": "en",
+  "domain": "chess",
+  "topic": "tactics",
+  "difficulty": "beginner",
+  "title": "Knight fork",
+  "text": "A fork attacks several targets with one piece. Look for a square the knight can reach that attacks both the king and the queen. Here Nc7+ checks the king on e8 and attacks the queen on b5. After Kd7, the knight takes the queen. Before relying on a fork, check whether the defender can take the attacking piece.",
+  "aliases": [
+    "fork",
+    "double attack"
+  ],
+  "intents": [
+    "definition",
+    "explanation",
+    "example"
+  ],
+  "example": {
+    "variant": "standard",
+    "start_fen": "4k3/8/8/1q1N4/8/8/8/7K w - - 0 1",
+    "moves_uci": [
+      "d5c7",
+      "e8d7",
+      "c7b5"
+    ],
+    "claim": "legal"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "source_id": "wikibooks.skewer",
+  "concept_id": "chess.wiki.skewer",
+  "document_id": "chess.wiki.skewer.en",
+  "revision": 1,
+  "language": "en",
+  "domain": "chess",
+  "topic": "tactics",
+  "difficulty": "beginner",
+  "title": "Skewering the king and queen",
+  "text": "In a skewer, the front target comes under attack first. Imagine removing the black king on e5. Which piece lies behind it on the same file? Re1+ forces Black to answer the check. In the line Kd5, the rook can reach e8 and take the queen. Always check for blocks and countercaptures.",
+  "aliases": [
+    "skewer"
+  ],
+  "intents": [
+    "definition",
+    "explanation",
+    "example"
+  ],
+  "example": {
+    "variant": "standard",
+    "start_fen": "4q3/8/8/4k3/8/8/8/R6K w - - 0 1",
+    "moves_uci": [
+      "a1e1",
+      "e5d5",
+      "e1e8"
+    ],
+    "claim": "legal"
+  }
+}

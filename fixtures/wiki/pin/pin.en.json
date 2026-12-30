@@ -1,0 +1,29 @@
+{
+  "source_id": "wikipedia.pin",
+  "concept_id": "chess.wiki.pin",
+  "document_id": "chess.wiki.pin.en",
+  "revision": 1,
+  "language": "en",
+  "domain": "chess",
+  "topic": "tactics",
+  "difficulty": "beginner",
+  "title": "Absolute and relative pins",
+  "text": "Trace the e-file after Re1. The black knight on e7 shields its king on e8 from the rook. Every knight move would expose the king to check, so none is legal. This is an absolute pin. If a queen were behind the knight instead of the king, moving the knight could cost the queen but might be legal. That is a relative pin.",
+  "aliases": [
+    "pin",
+    "absolute pin"
+  ],
+  "intents": [
+    "definition",
+    "explanation",
+    "example"
+  ],
+  "example": {
+    "variant": "standard",
+    "start_fen": "4k3/4n3/8/8/8/8/8/R6K w - - 0 1",
+    "moves_uci": [
+      "a1e1"
+    ],
+    "claim": "legal"
+  }
+}

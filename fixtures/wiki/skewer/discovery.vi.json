@@ -1,0 +1,31 @@
+{
+  "source_id": "wikibooks.skewer",
+  "concept_id": "chess.wiki.discovery",
+  "document_id": "chess.wiki.discovery.vi",
+  "revision": 1,
+  "language": "vi",
+  "domain": "chess",
+  "topic": "tactics",
+  "difficulty": "beginner",
+  "title": "Chiếu mở",
+  "text": "Chiếu mở xảy ra khi một quân di chuyển, mở đường cho quân khác chiếu vua. Tượng rời e2 đến c4. Quân nào chiếu vua? Đó là xe ở e1. Cùng lúc, tượng tấn công hậu f7. Sau Kd8, tượng có thể bắt hậu.",
+  "aliases": [
+    "tấn công mở",
+    "chiếu mở"
+  ],
+  "intents": [
+    "definition",
+    "explanation",
+    "example"
+  ],
+  "example": {
+    "variant": "standard",
+    "start_fen": "4k3/5q2/8/8/8/8/4B3/4R2K w - - 0 1",
+    "moves_uci": [
+      "e2c4",
+      "e8d8",
+      "c4f7"
+    ],
+    "claim": "legal"
+  }
+}

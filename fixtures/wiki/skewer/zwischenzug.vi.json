@@ -1,0 +1,31 @@
+{
+  "source_id": "wikibooks.skewer",
+  "concept_id": "chess.wiki.zwischenzug",
+  "document_id": "chess.wiki.zwischenzug.vi",
+  "revision": 1,
+  "language": "vi",
+  "domain": "chess",
+  "topic": "tactics",
+  "difficulty": "beginner",
+  "title": "Nước đi trung gian",
+  "text": "Nước trung gian làm thay đổi thứ tự nước đi dự kiến. Trước khi bắt hậu d4, Trắng có thể xen vào Re8+. Đen phải giải quyết nước chiếu. Sau Kh7, Trắng vẫn có thể đi Qxd4. Hãy so sánh vị trí của xe với phương án bắt hậu ngay. Ví dụ này minh họa thứ tự nước đi, chưa khẳng định cần phải chiếu trước.",
+  "aliases": [
+    "nước xen giữa",
+    "nước trung gian"
+  ],
+  "intents": [
+    "definition",
+    "explanation",
+    "example"
+  ],
+  "example": {
+    "variant": "standard",
+    "start_fen": "6k1/8/8/8/3q4/8/8/3QR2K w - - 0 1",
+    "moves_uci": [
+      "e1e8",
+      "g8h7",
+      "d1d4"
+    ],
+    "claim": "legal"
+  }
+}

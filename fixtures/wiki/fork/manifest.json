@@ -1,0 +1,12 @@
+{
+  "batch_id": "wiki-fork-v1",
+  "source_id": "wikipedia.fork",
+  "owner": "Wikipedia contributors",
+  "locator": "https://en.wikipedia.org/w/index.php?title=Fork_(chess)&oldid=1393693804#lesson",
+  "attribution": "Wikipedia contributors, Fork_(chess). https://en.wikipedia.org/w/index.php?title=Fork_(chess)&oldid=1393693804 · EN/VI adaptation with new examples · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+  "storage": true,
+  "files": [
+    "fork.en.json",
+    "fork.vi.json"
+  ]
+}

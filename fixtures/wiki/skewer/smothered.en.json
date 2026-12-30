@@ -1,0 +1,28 @@
+{
+  "source_id": "wikibooks.skewer",
+  "concept_id": "chess.wiki.smothered",
+  "document_id": "chess.wiki.smothered.en",
+  "revision": 1,
+  "language": "en",
+  "domain": "chess",
+  "topic": "tactics",
+  "difficulty": "beginner",
+  "title": "Smothered mate",
+  "text": "In a smothered mate, the defending king is boxed in by its own pieces. Here the rook on g8 and pawns on g7 and h7 occupy all three neighboring squares. Nf7# attacks h8. A knight check cannot be blocked, and no black piece can capture the knight.",
+  "aliases": [
+    "smothered mate"
+  ],
+  "intents": [
+    "definition",
+    "explanation",
+    "example"
+  ],
+  "example": {
+    "variant": "standard",
+    "start_fen": "6rk/6pp/7N/8/8/8/8/7K w - - 0 1",
+    "moves_uci": [
+      "h6f7"
+    ],
+    "claim": "checkmate"
+  }
+}

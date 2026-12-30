@@ -8,6 +8,7 @@ from sqlalchemy import text
 from senseiknowledge.indexing import CONFIG, chunks, fold
 from senseiknowledge.ingest import Lesson
 from senseiknowledge.validation import replay
+from .quality import require_ready
 
 
 def grant(conn, source, evidence, expires=None):
@@ -25,15 +26,51 @@ def grant(conn, source, evidence, expires=None):
 
 
 def revoke(conn, source):
+    conn.execute(text("SELECT pg_advisory_xact_lock(2002)"))
     if not conn.scalar(text("""
         UPDATE sources SET revoked_at=now() WHERE source_id=:source AND revoked_at IS NULL
         RETURNING source_id
     """), dict(source=source)):
         raise ValueError("Unknown or revoked source")
+    params = dict(source=source)
+    # Preserve the audit identifiers and a readable empty release (v1 no_match).
+    conn.execute(text("""
+        UPDATE chunks c SET search_vector=''::tsvector, keywords='{}'
+        FROM revisions r WHERE (c.document_id,c.revision)=(r.document_id,r.revision)
+        AND r.source_id=:source
+    """), params)
+    if conn.scalar(text("SELECT to_regclass('public.eval_embeddings') IS NOT NULL")):
+        conn.execute(text("""
+            DELETE FROM public.eval_embeddings v USING chunks c, revisions r
+            WHERE v.chunk_id=c.chunk_id AND (c.document_id,c.revision)=(r.document_id,r.revision)
+            AND r.source_id=:source
+        """), params)
+    conn.execute(text("""
+        UPDATE imports i SET stage='retired' FROM collections c
+        WHERE c.run_id=i.run_id AND c.source_id=:source
+    """), params)
+    conn.execute(text("DELETE FROM game_keys WHERE source_id=:source"), params)
+    conn.execute(text("DELETE FROM teaching_cases WHERE source_id=:source"), params)
+    conn.execute(text("""
+        DELETE FROM puzzle_evidence p USING collections c
+        WHERE p.batch_id=c.batch_id AND c.source_id=:source
+    """), params)
+    conn.execute(text("""
+        DELETE FROM game_parts p USING collections c
+        WHERE p.batch_id=c.batch_id AND c.source_id=:source
+    """), params)
+    if conn.scalar(text("""
+        SELECT 1 FROM releases JOIN release_members USING(release_id)
+        JOIN revisions USING(document_id,revision) WHERE active AND source_id=:source LIMIT 1
+    """), params):
+        remaining = active_members(conn)
+        if remaining:
+            snapshot(conn, "revoke:" + source, remaining)
     return source
 
 
-def batch_rows(conn, batch):
+def batch_rows(conn, batch, *, only=None):
+    require_complete(conn, batch)
     rows = conn.execute(text("""
         SELECT b.filename,b.document_id,b.revision,i.rejection_reason,
                coalesce(r.status,i.stage) AS status,r.reason,i.source_id,i.raw_digest,
@@ -44,8 +81,10 @@ def batch_rows(conn, batch):
         JOIN sources s ON s.source_id=i.source_id
         LEFT JOIN revisions r ON (r.document_id,r.revision)=(b.document_id,b.revision)
         LEFT JOIN examples e ON (e.document_id,e.revision)=(b.document_id,b.revision)
-        WHERE b.batch_id=:batch ORDER BY b.filename
-    """), dict(batch=batch)).mappings().all()
+        WHERE b.batch_id=:batch AND (:all_rows OR (b.document_id=:doc AND b.revision=:revision))
+        ORDER BY b.filename
+    """), dict(batch=batch, all_rows=only is None, doc=only and only[0],
+               revision=only and only[1])).mappings().all()
     if not rows:
         raise ValueError("Unknown batch")
     return [dict(row) for row in rows]
@@ -106,9 +145,9 @@ def check(conn, lesson, attribution):
                    record=json.dumps(record), id=f"{lesson.document_id}.r{lesson.revision}.e01"))
 
 
-def validate(conn, batch):
+def validate(conn, batch, *, only=None):
     conn.execute(text("SELECT pg_advisory_xact_lock(2002)"))
-    for row in batch_rows(conn, batch):
+    for row in batch_rows(conn, batch, only=only):
         if row["status"] != "draft" and not (
                 row["status"] == "quarantined" and row["reason"] == "missing_rights"):
             continue
@@ -125,10 +164,13 @@ def validate(conn, batch):
         """), dict(doc=lesson.document_id, rev=lesson.revision,
                    state="quarantined" if reason else "validated", reason=reason))
     return {r["filename"]: r["rejection_reason"] or (r["reason"] if r["status"] == "quarantined" else r["status"])
-            for r in batch_rows(conn, batch)}
+            for r in batch_rows(conn, batch, only=only)}
 
 
 def decide(conn, document, revision, reviewer, decision, reason):
+    if decision == "approved":
+        conn.execute(text("SELECT pg_advisory_xact_lock(2002)"))
+        require_ready(conn, document, revision)
     if not reviewer.strip() or not reason.strip() or decision not in ("approved", "quarantined"):
         raise ValueError("Reviewer, decision and reason required")
     if not conn.scalar(text("""
@@ -175,21 +217,55 @@ def activate(conn, release):
     return release
 
 
-def publish(conn, batch):
-    conn.execute(text("SELECT pg_advisory_xact_lock(2002)"))
-    members = dict(conn.execute(text("""
+def require_complete(conn, batch):
+    if conn.scalar(text("""
+        SELECT 1 FROM collections JOIN imports USING(run_id) WHERE batch_id=:batch AND stage<>'complete'
+    """), dict(batch=batch)):
+        raise ValueError("Collection incomplete or retired")
+
+
+def active_members(conn):
+    return dict(conn.execute(text("""
         SELECT m.document_id,m.revision FROM releases l JOIN release_members m USING(release_id)
         JOIN revisions r USING(document_id,revision) JOIN eligible_sources s USING(source_id)
         WHERE l.active AND r.status='published'
     """)).all())
+
+
+def publish(conn, batch, *, only=None):
+    conn.execute(text("SELECT pg_advisory_xact_lock(2002)"))
+    require_complete(conn, batch)
     approved = conn.execute(text("""
         SELECT r.payload FROM revisions r JOIN batch_items b USING(document_id,revision)
-        WHERE b.batch_id=:batch AND r.status='approved' ORDER BY r.document_id FOR UPDATE OF r
-    """), dict(batch=batch)).scalars().all()
+        WHERE b.batch_id=:batch AND r.status='approved'
+        AND (:all_rows OR (r.document_id=:doc AND r.revision=:revision))
+        ORDER BY r.document_id FOR UPDATE OF r
+    """), dict(batch=batch, all_rows=only is None, doc=only and only[0],
+               revision=only and only[1])).scalars().all()
+    return _publish_approved(conn, batch, approved)
+
+
+def publish_pair(conn, pair, concept):
+    conn.execute(text("SELECT pg_advisory_xact_lock(2002)"))
+    approved = conn.execute(text("""
+        SELECT r.payload FROM revisions r JOIN documents d USING(document_id)
+        WHERE d.concept_id=:concept AND r.status='approved'
+          AND (r.document_id,r.revision) IN ((:doc1,:rev1),(:doc2,:rev2))
+        ORDER BY r.document_id FOR UPDATE OF r
+    """), dict(concept=concept, doc1=pair[0][0], rev1=pair[0][1],
+               doc2=pair[1][0], rev2=pair[1][1])).scalars().all()
+    if len(approved) != 2 or {p["language"] for p in approved} != {"en", "vi"}:
+        raise ValueError("stale_revision")
+    return _publish_approved(conn, "pair:" + concept, approved)
+
+
+def _publish_approved(conn, batch, approved):
+    members = active_members(conn)
     if not approved:
         raise ValueError("No newly approved revisions in this batch")
     for payload in approved:
         lesson = Lesson.model_validate(payload)
+        require_ready(conn, lesson.document_id, lesson.revision)
         require_rights(conn, lesson.source_id)
         if lesson.revision < members.get(lesson.document_id, 0):
             raise ValueError("Older revision cannot replace an active revision")
@@ -198,6 +274,10 @@ def publish(conn, batch):
             UPDATE revisions SET status='published' WHERE document_id=:doc AND revision=:rev
         """), dict(doc=lesson.document_id, rev=lesson.revision))
         members[lesson.document_id] = lesson.revision
+    return snapshot(conn, batch, members)
+
+
+def snapshot(conn, batch, members):
     release = "lex-" + uuid4().hex
     conn.execute(text("""
         INSERT INTO releases(release_id,search_config,manifest,published_at)

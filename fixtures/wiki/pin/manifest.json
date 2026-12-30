@@ -1,0 +1,12 @@
+{
+  "batch_id": "wiki-pin-v1",
+  "source_id": "wikipedia.pin",
+  "owner": "Wikipedia contributors",
+  "locator": "https://en.wikipedia.org/w/index.php?title=Pin_(chess)&oldid=1356335559#lesson",
+  "attribution": "Wikipedia contributors, Pin_(chess). https://en.wikipedia.org/w/index.php?title=Pin_(chess)&oldid=1356335559 · EN/VI adaptation with new examples · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+  "storage": true,
+  "files": [
+    "pin.en.json",
+    "pin.vi.json"
+  ]
+}

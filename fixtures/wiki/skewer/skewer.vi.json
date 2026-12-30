@@ -1,0 +1,31 @@
+{
+  "source_id": "wikibooks.skewer",
+  "concept_id": "chess.wiki.skewer",
+  "document_id": "chess.wiki.skewer.vi",
+  "revision": 1,
+  "language": "vi",
+  "domain": "chess",
+  "topic": "tactics",
+  "difficulty": "beginner",
+  "title": "Đòn xiên vua và hậu",
+  "text": "Trong đòn xiên, quân đứng trước bị tấn công trước. Thử hình dung vua đen rời e5. Quân nào nằm phía sau trên cùng cột? Re1+ buộc Đen phải đỡ chiếu. Trong biến Kd5, xe có thể tiến đến e8 bắt hậu. Khi tính toán, hãy xét cả khả năng đối thủ chắn đường hay bắt lại.",
+  "aliases": [
+    "đòn xiên",
+    "xiên quân"
+  ],
+  "intents": [
+    "definition",
+    "explanation",
+    "example"
+  ],
+  "example": {
+    "variant": "standard",
+    "start_fen": "4q3/8/8/4k3/8/8/8/R6K w - - 0 1",
+    "moves_uci": [
+      "a1e1",
+      "e5d5",
+      "e1e8"
+    ],
+    "claim": "legal"
+  }
+}

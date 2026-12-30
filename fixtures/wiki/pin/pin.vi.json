@@ -1,0 +1,29 @@
+{
+  "source_id": "wikipedia.pin",
+  "concept_id": "chess.wiki.pin",
+  "document_id": "chess.wiki.pin.vi",
+  "revision": 1,
+  "language": "vi",
+  "domain": "chess",
+  "topic": "tactics",
+  "difficulty": "beginner",
+  "title": "Ghim tuyệt đối và ghim tương đối",
+  "text": "Sau Re1, hãy nhìn dọc cột e. Mã đen ở e7 che cho vua e8 trước xe trắng. Mọi nước nhảy mã đều khiến vua bị chiếu nên đều trái luật. Đó là ghim tuyệt đối. Nếu phía sau mã là hậu thay vì vua, việc di chuyển mã có thể làm mất hậu nhưng vẫn có thể hợp lệ. Đó là ghim tương đối.",
+  "aliases": [
+    "ghim quân",
+    "ghim tuyệt đối"
+  ],
+  "intents": [
+    "definition",
+    "explanation",
+    "example"
+  ],
+  "example": {
+    "variant": "standard",
+    "start_fen": "4k3/4n3/8/8/8/8/8/R6K w - - 0 1",
+    "moves_uci": [
+      "a1e1"
+    ],
+    "claim": "legal"
+  }
+}

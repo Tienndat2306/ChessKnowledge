@@ -1,0 +1,31 @@
+{
+  "source_id": "wikipedia.fork",
+  "concept_id": "chess.wiki.fork",
+  "document_id": "chess.wiki.fork.vi",
+  "revision": 1,
+  "language": "vi",
+  "domain": "chess",
+  "topic": "tactics",
+  "difficulty": "beginner",
+  "title": "Đòn chĩa mã",
+  "text": "Trong đòn chĩa, một quân cùng lúc tấn công nhiều mục tiêu. Hãy tìm ô mà mã có thể nhảy đến để vừa chiếu vua vừa bắt hậu. Ở đây Nc7+ chiếu vua e8 và nhắm vào hậu b5. Sau Kd7, mã bắt hậu. Khi tính đòn chĩa, hãy kiểm tra xem đối thủ có thể bắt luôn quân đang tấn công hay không.",
+  "aliases": [
+    "chĩa đôi",
+    "đòn đôi"
+  ],
+  "intents": [
+    "definition",
+    "explanation",
+    "example"
+  ],
+  "example": {
+    "variant": "standard",
+    "start_fen": "4k3/8/8/1q1N4/8/8/8/7K w - - 0 1",
+    "moves_uci": [
+      "d5c7",
+      "e8d7",
+      "c7b5"
+    ],
+    "claim": "legal"
+  }
+}
