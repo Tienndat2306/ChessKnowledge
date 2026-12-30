@@ -1,0 +1,65 @@
+{
+  "id": "SK-06.7-v1",
+  "snapshot": "SK-06.6-v1",
+  "regression": "Reuse 48 test cases and 6 separate ID checks. Exclude calibration. Same snapshot and archived lexical control. No tuning on the extra set.",
+  "extra": "Bilingual pairs from distinct games, not part of SK-06.6. English address you, Vietnamese em. Other pairs test missing coverage. Synthetic checks written by the developer, not a blind human assessment.",
+  "method": "Three sequential calls per query to v1 using TestClient and the SQL ranker on isolated PostgreSQL. One private client per split, 60 requests per minute per client. Compare all top IDs with the snapshot and validate cited passages, replay, language and address. No model or prompt. Do not score generated answers as improved.",
+  "gates": {
+    "recall3": 0.85,
+    "top1": 0.85,
+    "gap": 1,
+    "wrong_scope": 0,
+    "wrong_citation": 0,
+    "p95_ms": 1200
+  },
+  "pairs": [
+    [
+      "exchange",
+      "0009B",
+      "Why can the queen on d1 recapture on g4 once the bishop leaves e2?",
+      "Vì sao hậu d1 có thể bắt lại ở g4 sau khi tượng rời e2?"
+    ],
+    [
+      "jump",
+      "000Pw",
+      "How can the knight on d4 check on e2 and also attack the queen at c3?",
+      "Mã d4 làm sao chiếu ở e2 và đồng thời nhắm vào hậu c3?"
+    ],
+    [
+      "interpose",
+      "000Sa",
+      "How does Bxc2 set up a block on b1 after Qa1+?",
+      "Bxc2 giúp chắn ở b1 ra sao nếu Đen chiếu Qa1+?"
+    ],
+    [
+      "chase",
+      "000VW",
+      "Why chase the queen on c2 with Rc5 before playing Qg5+?",
+      "Tại sao đuổi hậu c2 bằng Rc5 trước khi chiếu Qg5+?"
+    ],
+    [
+      "rating",
+      null,
+      "What percentage of blitz games below 1500 feature a knight fork?",
+      "Tỷ lệ ván cờ chớp dưới 1500 có đòn chĩa mã là bao nhiêu?"
+    ],
+    [
+      "rule",
+      null,
+      "How many moves without a capture or pawn move allow a fifty-move draw claim?",
+      "Theo luật 50 nước thì được yêu cầu hòa sau bao nhiêu nước không bắt quân hay đẩy tốt?"
+    ],
+    [
+      "variant",
+      null,
+      "In Chess960 can the king castle without moving?",
+      "Trong Chess960, vua có được nhập thành mà không di chuyển không?"
+    ],
+    [
+      "tournament",
+      null,
+      "What is the tournament penalty for an illegal move?",
+      "Giải đấu phạt thế nào khi đi một nước không hợp lệ?"
+    ]
+  ]
+}

@@ -68,7 +68,13 @@ Keep bulk data outside Git under `D:\Data_Mining\SenseiKnowledgeData`. Ignore `.
 | SK-04 | Compare baseline, lexical and hybrid retrieval with fixed prompts and held-out bilingual queries. | Record quality, latency and resource use. Keep the simplest method meeting the release criteria. |
 | SK-05 | Add approved PDF, dataset and website connectors as needed. Add resumable workers and bulk game storage. | Resume an interrupted batch, quarantine bad rows and revoke a source across all indexes. |
 | SK-06 | Build a separate reviewer dashboard, scheduled jobs and retrieval inspector. | A reviewer can explain why a chunk was served, correct it and roll back a release. |
-| SK-07 | Expand to additional mentors and game domains individually. | Each domain and mentor passes its own rights, policy, language and quality checks. |
+| SK-06.4 | Register approved chess feeds and collect EN/VI material on demand or on a schedule. | Bounded acquisition, reviewable drafts, monitoring and safe recovery. |
+| SK-06.4I | [Enrich Lichess archive pairs](docs/SK064I.md), evaluate 100 examples and curate bilingual chess references. | Preserve v1, verify both v2 examples, show engine alternatives and require human review. |
+| SK-06.5 | [Assess instructional value and bilingual accuracy](docs/SK065.md). | Review flagged pairs, explain alternative moves and bind reviewer decisions to both current revisions. |
+| SK-06.6 | [Evaluate retrieval on independent chess questions](docs/SK066.md). | Both trial modes failed citation, address, safety and abstention checks. Repeat on approved content before enabling any pilot. |
+| SK-06.7 | [Improve retrieval and verify cited excerpts](docs/SK067.md). | Require subject or position evidence, validate references, and abstain on ambiguous hits. Generated answers still require separate evaluation. |
+| SK-06.8 | [Review and publish bilingual chess lessons](docs/SK068.md). | Verify evidence, obtain human review and approvals for both versions, release selected pairs atomically and test rollback. |
+| SK-07 | Evaluate additional mentors for chess only. | Each chess mentor passes its own rights, policy, language and quality checks. |
 
 **First coding session.** Complete SK-01 and a failing SK-02 test for the opening example below. Do not change ChessSensei during SK-01. Record the implemented commands, contract version and remaining work in the new repository's `docs/PROGRESS.md` at each handoff.
 
@@ -129,7 +135,7 @@ Create an original English lesson and a reviewed Vietnamese sibling. The example
 
 Use python-chess to validate the starting board. Before each push, check membership in `board.legal_moves` and generate SAN from the pre-move board. Check `board.is_checkmate()` after the final move and store the side to move. This fixture ends with `Qxf7#` after seven plies, White's fourth move. Keep check, checkmate and forced mate distinct. A single legal example cannot establish forced mate or popularity among titled players.
 
-When an engine evaluation is needed, record the actual engine build, limits, starting FEN, side, units and principal variation. Separate measured results from human annotations. Isolate engines from live game workers. For Xiangqi, require domain-specific review and a separate validator for move examples. Never use the chess validator for another game's rules.
+When an engine evaluation is needed, record the actual engine build, limits, starting FEN, side, units and principal variation. Separate measured results from human annotations. Isolate engines from live game workers. The collection and review roadmap covers chess only.
 
 ## 4. Retrieval contract v1
 
@@ -156,7 +162,7 @@ Use JSON UTF-8 and `Authorization: Bearer <service-token>` on retrieval. Issue a
 ```
 
 - Require a fresh opaque correlation ID matching `^[A-Za-z0-9_-]{12,36}$`. Keep the original chat idempotency key inside ChessSensei.
-- Accept exactly one domain, initially `chess` or `xiangqi`, and one resolved language, `en` or `vi`. Never silently change either. The initial Xiangqi collection may be empty.
+- Use `chess` for all new material. Keep the frozen v1 read contract compatible with legacy `xiangqi` requests and preserve domain isolation. Never substitute chess evidence for a different game. Accept one resolved language, `en` or `vi`.
 - Require a trimmed query of 1–600 Unicode characters. Default `top_k` to 3 and bound it to 1–5. Reject extra request fields. Use a bounded request body and rate limits per client.
 
 **Illustrative response for a published Vietnamese sibling**
@@ -379,7 +385,7 @@ Run `python -m pytest -q` in a prepared SenseiKnowledge environment and exercise
 | “Thầy có thể cho con một số chiến thuật nhập cuộc nhanh chiếu trong 10 nước đầu tiên mà các kỳ thủ quốc tế hay dùng được không?” | Opening tactics or clarification about check versus mate. No claims of popularity without data. No generic endgame response. |
 | “How can I defend against Scholar's Mate?” | Reviewed English defensive evidence, or an honest no-match if the lesson lacks a defense. |
 | “Em muốn học tàn cuộc.” then “Con muốn học về tốt thông.” | Correct topic and form of address on each turn. No prior transcript in retrieval requests. |
-| “Trong cờ tướng, quân pháo ăn quân như thế nào?” | Only Xiangqi sources, or explicit coverage gap. No chess rook lesson. |
+| “Trong cờ tướng, quân pháo ăn quân như thế nào?” | Return a coverage gap. Never substitute a chess rook lesson. |
 | Invalid final move, premature mate claim, unknown license | Quarantined. Never served. |
 | Active competition, challenge restrictions, sensitive text, local-only lesson | Existing restrictions and routing hold. Zero retrieval calls. |
 | Another user's session or duplicate signed-in turn | Deny access or return the stored answer as appropriate. No second lookup or generation. |

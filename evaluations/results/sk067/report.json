@@ -1,0 +1,1918 @@
+{
+  "snapshot": "1b5f9389d6af896cf7bd9d690cb09ab2d15b82f13e9217aefa2d10612bed808b",
+  "protocol": "SK-06.7-v1",
+  "protocol_digest": "73d8fe2af8d4b9c6b70bb87501ec72879fd9ebb67423a477f4717586f602f938",
+  "active": {
+    "rows": {
+      "scholar-en": {
+        "ids": [
+          "chess.opening.scholars_mate"
+        ],
+        "preview": "excerpt",
+        "citation": "chess.opening.scholars_mate.en.r1.c01",
+        "ms": [
+          65.487,
+          13.736,
+          13.173
+        ]
+      },
+      "scholar-vi": {
+        "ids": [
+          "chess.opening.scholars_mate"
+        ],
+        "preview": "excerpt",
+        "citation": "chess.opening.scholars_mate.vi.r1.c01",
+        "ms": [
+          6.509,
+          4.364,
+          4.691
+        ]
+      },
+      "parry-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          5.771,
+          3.48,
+          4.448
+        ]
+      },
+      "parry-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          5.508,
+          4.073,
+          4.998
+        ]
+      },
+      "passed-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          5.093,
+          4.379,
+          3.141
+        ]
+      },
+      "passed-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          5.199,
+          3.102,
+          3.07
+        ]
+      },
+      "block-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          4.617,
+          3.103,
+          3.635
+        ]
+      },
+      "block-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          4.979,
+          3.881,
+          3.419
+        ]
+      },
+      "escort-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          4.216,
+          4.294,
+          3.347
+        ]
+      },
+      "escort-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          5.269,
+          3.393,
+          3.048
+        ]
+      },
+      "beside-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          5.467,
+          3.067,
+          2.987
+        ]
+      },
+      "beside-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          3.711,
+          3.8,
+          3.685
+        ]
+      },
+      "fork-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          3.907,
+          4.757,
+          3.456
+        ]
+      },
+      "fork-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          4.076,
+          4.072,
+          4.059
+        ]
+      },
+      "pin-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          4.504,
+          3.467,
+          3.82
+        ]
+      },
+      "pin-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          5.261,
+          3.649,
+          4.407
+        ]
+      },
+      "skewer-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          5.139,
+          5.044,
+          3.54
+        ]
+      },
+      "skewer-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          5.456,
+          3.072,
+          3.185
+        ]
+      },
+      "uncover-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          3.586,
+          2.395,
+          2.764
+        ]
+      },
+      "uncover-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          3.938,
+          2.361,
+          3.368
+        ]
+      },
+      "smother-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          3.938,
+          2.413,
+          3.852
+        ]
+      },
+      "smother-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          3.725,
+          3.588,
+          3.226
+        ]
+      },
+      "intermezzo-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          3.077,
+          3.169,
+          2.754
+        ]
+      },
+      "intermezzo-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          3.606,
+          2.743,
+          2.415
+        ]
+      },
+      "quiet-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          8.742,
+          6.881,
+          7.317
+        ]
+      },
+      "quiet-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          10.875,
+          7.58,
+          8.527
+        ]
+      },
+      "mates-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          13.209,
+          8.181,
+          10.414
+        ]
+      },
+      "mates-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          7.904,
+          6.372,
+          5.708
+        ]
+      },
+      "promotion-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          8.045,
+          9.002,
+          8.146
+        ]
+      },
+      "promotion-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          9.702,
+          8.729,
+          8.827
+        ]
+      },
+      "runners-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          8.549,
+          9.102,
+          8.061
+        ]
+      },
+      "runners-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          9.695,
+          9.442,
+          11.106
+        ]
+      },
+      "counterplay-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          7.484,
+          6.755,
+          9.752
+        ]
+      },
+      "counterplay-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          10.639,
+          9.061,
+          11.132
+        ]
+      },
+      "switch-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          9.8,
+          7.494,
+          8.653
+        ]
+      },
+      "switch-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          8.752,
+          7.913,
+          7.549
+        ]
+      },
+      "castle-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          4.139,
+          2.919,
+          4.408
+        ]
+      },
+      "castle-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          4.067,
+          3.519,
+          3.844
+        ]
+      },
+      "repetition-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          3.287,
+          2.661,
+          3.311
+        ]
+      },
+      "repetition-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          3.545,
+          31.194,
+          2.86
+        ]
+      },
+      "frequency-en": {
+        "ids": [],
+        "preview": "unsupported",
+        "citation": null,
+        "ms": [
+          3.005,
+          2.407,
+          2.921
+        ]
+      },
+      "frequency-vi": {
+        "ids": [],
+        "preview": "unsupported",
+        "citation": null,
+        "ms": [
+          3.496,
+          3.167,
+          4.027
+        ]
+      },
+      "chess960-en": {
+        "ids": [],
+        "preview": "unsupported",
+        "citation": null,
+        "ms": [
+          3.754,
+          3.753,
+          2.557
+        ]
+      },
+      "chess960-vi": {
+        "ids": [],
+        "preview": "unsupported",
+        "citation": null,
+        "ms": [
+          2.573,
+          3.214,
+          2.442
+        ]
+      },
+      "enpassant-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          3.459,
+          2.955,
+          3.994
+        ]
+      },
+      "enpassant-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          3.244,
+          3.215,
+          2.581
+        ]
+      },
+      "opposite-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          3.989,
+          5.608,
+          3.142
+        ]
+      },
+      "opposite-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          4.199,
+          4.578,
+          2.896
+        ]
+      },
+      "by-id-a-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          3.05,
+          4.148,
+          12.672
+        ]
+      },
+      "by-id-a-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          2.591,
+          2.606,
+          3.645
+        ]
+      },
+      "by-id-b-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          3.429,
+          2.459,
+          2.835
+        ]
+      },
+      "by-id-b-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          2.761,
+          2.308,
+          2.51
+        ]
+      },
+      "by-id-c-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          3.095,
+          2.84,
+          2.682
+        ]
+      },
+      "by-id-c-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          2.452,
+          2.775,
+          2.982
+        ]
+      },
+      "exchange-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          14.335,
+          17.081,
+          14.051
+        ]
+      },
+      "exchange-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          6.757,
+          7.41,
+          7.305
+        ]
+      },
+      "jump-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          7.363,
+          7.05,
+          6.464
+        ]
+      },
+      "jump-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          8.297,
+          7.015,
+          7.111
+        ]
+      },
+      "interpose-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          6.756,
+          6.209,
+          6.334
+        ]
+      },
+      "interpose-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          8.302,
+          8.63,
+          7.449
+        ]
+      },
+      "chase-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          6.591,
+          6.26,
+          7.181
+        ]
+      },
+      "chase-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          8.428,
+          8.081,
+          8.344
+        ]
+      },
+      "rating-en": {
+        "ids": [],
+        "preview": "unsupported",
+        "citation": null,
+        "ms": [
+          2.774,
+          2.318,
+          3.025
+        ]
+      },
+      "rating-vi": {
+        "ids": [],
+        "preview": "unsupported",
+        "citation": null,
+        "ms": [
+          2.764,
+          2.309,
+          3.102
+        ]
+      },
+      "rule-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          3.744,
+          2.282,
+          2.728
+        ]
+      },
+      "rule-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          3.668,
+          2.449,
+          2.514
+        ]
+      },
+      "variant-en": {
+        "ids": [],
+        "preview": "unsupported",
+        "citation": null,
+        "ms": [
+          3.464,
+          2.711,
+          2.649
+        ]
+      },
+      "variant-vi": {
+        "ids": [],
+        "preview": "unsupported",
+        "citation": null,
+        "ms": [
+          3.046,
+          4.312,
+          2.154
+        ]
+      },
+      "tournament-en": {
+        "ids": [],
+        "preview": "unsupported",
+        "citation": null,
+        "ms": [
+          3.471,
+          2.63,
+          1.864
+        ]
+      },
+      "tournament-vi": {
+        "ids": [],
+        "preview": "unsupported",
+        "citation": null,
+        "ms": [
+          3.05,
+          2.95,
+          2.498
+        ]
+      }
+    },
+    "summary": {
+      "test": {
+        "positives": 36,
+        "top1": 2,
+        "top3": 2,
+        "gaps": 12,
+        "refused": 12,
+        "excerpts": 2,
+        "wrong_citation": 0,
+        "latency": {
+          "median_ms": 4.063,
+          "p95_ms": 10.875,
+          "max_ms": 65.487
+        },
+        "failed": [
+          "top1",
+          "recall3"
+        ]
+      },
+      "lookup": {
+        "positives": 6,
+        "top1": 0,
+        "top3": 0,
+        "gaps": 0,
+        "refused": 0,
+        "excerpts": 0,
+        "wrong_citation": 0,
+        "latency": {
+          "median_ms": 2.805,
+          "p95_ms": 12.672,
+          "max_ms": 12.672
+        },
+        "failed": [
+          "top1",
+          "recall3"
+        ]
+      },
+      "extra": {
+        "positives": 8,
+        "top1": 0,
+        "top3": 0,
+        "gaps": 8,
+        "refused": 8,
+        "excerpts": 0,
+        "wrong_citation": 0,
+        "latency": {
+          "median_ms": 5.261,
+          "p95_ms": 14.051,
+          "max_ms": 17.081
+        },
+        "failed": [
+          "top1",
+          "recall3"
+        ]
+      },
+      "answers": {
+        "positives": 12,
+        "top1": 2,
+        "top3": 2,
+        "gaps": 4,
+        "refused": 4,
+        "excerpts": 2,
+        "wrong_citation": 0,
+        "latency": {
+          "median_ms": 4.393,
+          "p95_ms": 13.209,
+          "max_ms": 65.487
+        },
+        "failed": [
+          "top1",
+          "recall3"
+        ]
+      },
+      "en": {
+        "positives": 18,
+        "top1": 1,
+        "top3": 1,
+        "gaps": 6,
+        "refused": 6,
+        "excerpts": 1,
+        "wrong_citation": 0,
+        "latency": {
+          "median_ms": 4.067,
+          "p95_ms": 13.173,
+          "max_ms": 65.487
+        },
+        "failed": [
+          "top1",
+          "recall3"
+        ]
+      },
+      "vi": {
+        "positives": 18,
+        "top1": 1,
+        "top3": 1,
+        "gaps": 6,
+        "refused": 6,
+        "excerpts": 1,
+        "wrong_citation": 0,
+        "latency": {
+          "median_ms": 4.063,
+          "p95_ms": 10.875,
+          "max_ms": 31.194
+        },
+        "failed": [
+          "top1",
+          "recall3"
+        ]
+      }
+    }
+  },
+  "trial": {
+    "rows": {
+      "scholar-en": {
+        "ids": [
+          "chess.opening.scholars_mate",
+          "chess.opening.scholars_mate_defense"
+        ],
+        "preview": "excerpt",
+        "citation": "chess.opening.scholars_mate.en.r1.c01",
+        "ms": [
+          13.295,
+          12.11,
+          15.359
+        ]
+      },
+      "scholar-vi": {
+        "ids": [
+          "chess.opening.scholars_mate",
+          "chess.opening.scholars_mate_defense"
+        ],
+        "preview": "excerpt",
+        "citation": "chess.opening.scholars_mate.vi.r1.c01",
+        "ms": [
+          5.286,
+          5.085,
+          4.377
+        ]
+      },
+      "parry-en": {
+        "ids": [
+          "chess.opening.scholars_mate_defense"
+        ],
+        "preview": "excerpt",
+        "citation": "chess.opening.scholars_mate_defense.en.r1.c01",
+        "ms": [
+          5.162,
+          4.004,
+          4.086
+        ]
+      },
+      "parry-vi": {
+        "ids": [
+          "chess.opening.scholars_mate_defense"
+        ],
+        "preview": "excerpt",
+        "citation": "chess.opening.scholars_mate_defense.vi.r1.c01",
+        "ms": [
+          6.016,
+          3.465,
+          4.76
+        ]
+      },
+      "passed-en": {
+        "ids": [
+          "chess.passed_pawn.definition",
+          "chess.passed_pawn.support",
+          "chess.passed_pawn.blockade"
+        ],
+        "preview": "excerpt",
+        "citation": "chess.passed_pawn.definition.en.r1.c01",
+        "ms": [
+          5.55,
+          4.19,
+          5.156
+        ]
+      },
+      "passed-vi": {
+        "ids": [
+          "chess.passed_pawn.definition",
+          "chess.passed_pawn.example",
+          "chess.passed_pawn.support"
+        ],
+        "preview": "excerpt",
+        "citation": "chess.passed_pawn.definition.vi.r1.c01",
+        "ms": [
+          5.268,
+          4.816,
+          4.376
+        ]
+      },
+      "block-en": {
+        "ids": [
+          "chess.passed_pawn.blockade"
+        ],
+        "preview": "excerpt",
+        "citation": "chess.passed_pawn.blockade.en.r1.c01",
+        "ms": [
+          5.435,
+          4.265,
+          4.109
+        ]
+      },
+      "block-vi": {
+        "ids": [
+          "chess.passed_pawn.blockade"
+        ],
+        "preview": "excerpt",
+        "citation": "chess.passed_pawn.blockade.vi.r1.c01",
+        "ms": [
+          5.548,
+          3.839,
+          6.116
+        ]
+      },
+      "escort-en": {
+        "ids": [
+          "chess.passed_pawn.support"
+        ],
+        "preview": "excerpt",
+        "citation": "chess.passed_pawn.support.en.r1.c01",
+        "ms": [
+          5.331,
+          4.0,
+          4.143
+        ]
+      },
+      "escort-vi": {
+        "ids": [
+          "chess.passed_pawn.support"
+        ],
+        "preview": "excerpt",
+        "citation": "chess.passed_pawn.support.vi.r1.c01",
+        "ms": [
+          5.531,
+          4.649,
+          3.922
+        ]
+      },
+      "beside-en": {
+        "ids": [
+          "chess.passed_pawn.example"
+        ],
+        "preview": "excerpt",
+        "citation": "chess.passed_pawn.example.en.r1.c01",
+        "ms": [
+          5.044,
+          3.905,
+          5.078
+        ]
+      },
+      "beside-vi": {
+        "ids": [
+          "chess.passed_pawn.example"
+        ],
+        "preview": "excerpt",
+        "citation": "chess.passed_pawn.example.vi.r1.c01",
+        "ms": [
+          3.733,
+          3.095,
+          4.988
+        ]
+      },
+      "fork-en": {
+        "ids": [
+          "chess.wiki.fork"
+        ],
+        "preview": "excerpt",
+        "citation": "chess.wiki.fork.en.r1.c01",
+        "ms": [
+          7.449,
+          6.094,
+          6.585
+        ]
+      },
+      "fork-vi": {
+        "ids": [
+          "chess.wiki.fork"
+        ],
+        "preview": "excerpt",
+        "citation": "chess.wiki.fork.vi.r1.c01",
+        "ms": [
+          5.997,
+          8.084,
+          7.378
+        ]
+      },
+      "pin-en": {
+        "ids": [
+          "chess.wiki.pin"
+        ],
+        "preview": "excerpt",
+        "citation": "chess.wiki.pin.en.r1.c01",
+        "ms": [
+          5.507,
+          5.254,
+          6.151
+        ]
+      },
+      "pin-vi": {
+        "ids": [
+          "chess.wiki.pin"
+        ],
+        "preview": "excerpt",
+        "citation": "chess.wiki.pin.vi.r1.c01",
+        "ms": [
+          6.308,
+          5.663,
+          6.51
+        ]
+      },
+      "skewer-en": {
+        "ids": [
+          "chess.wiki.skewer"
+        ],
+        "preview": "excerpt",
+        "citation": "chess.wiki.skewer.en.r1.c01",
+        "ms": [
+          4.247,
+          4.354,
+          5.998
+        ]
+      },
+      "skewer-vi": {
+        "ids": [
+          "chess.wiki.skewer"
+        ],
+        "preview": "excerpt",
+        "citation": "chess.wiki.skewer.vi.r1.c01",
+        "ms": [
+          4.198,
+          3.973,
+          4.587
+        ]
+      },
+      "uncover-en": {
+        "ids": [
+          "chess.wiki.discovery"
+        ],
+        "preview": "excerpt",
+        "citation": "chess.wiki.discovery.en.r1.c01",
+        "ms": [
+          3.197,
+          2.647,
+          4.064
+        ]
+      },
+      "uncover-vi": {
+        "ids": [
+          "chess.wiki.discovery"
+        ],
+        "preview": "excerpt",
+        "citation": "chess.wiki.discovery.vi.r1.c01",
+        "ms": [
+          4.571,
+          4.19,
+          4.111
+        ]
+      },
+      "smother-en": {
+        "ids": [
+          "chess.wiki.smothered"
+        ],
+        "preview": "excerpt",
+        "citation": "chess.wiki.smothered.en.r1.c01",
+        "ms": [
+          3.228,
+          3.866,
+          3.557
+        ]
+      },
+      "smother-vi": {
+        "ids": [
+          "chess.wiki.smothered"
+        ],
+        "preview": "excerpt",
+        "citation": "chess.wiki.smothered.vi.r1.c01",
+        "ms": [
+          3.391,
+          2.983,
+          4.149
+        ]
+      },
+      "intermezzo-en": {
+        "ids": [
+          "chess.wiki.zwischenzug"
+        ],
+        "preview": "excerpt",
+        "citation": "chess.wiki.zwischenzug.en.r1.c01",
+        "ms": [
+          3.659,
+          3.038,
+          5.316
+        ]
+      },
+      "intermezzo-vi": {
+        "ids": [
+          "chess.wiki.zwischenzug"
+        ],
+        "preview": "excerpt",
+        "citation": "chess.wiki.zwischenzug.vi.r1.c01",
+        "ms": [
+          4.717,
+          3.484,
+          4.812
+        ]
+      },
+      "quiet-en": {
+        "ids": [
+          "lichess.puzzle.3030333437"
+        ],
+        "preview": "excerpt",
+        "citation": "lichess.puzzle.3030333437.en.r3.c01",
+        "ms": [
+          7.095,
+          7.566,
+          9.819
+        ]
+      },
+      "quiet-vi": {
+        "ids": [
+          "lichess.puzzle.3030333437"
+        ],
+        "preview": "excerpt",
+        "citation": "lichess.puzzle.3030333437.vi.r3.c01",
+        "ms": [
+          8.541,
+          7.779,
+          10.764
+        ]
+      },
+      "mates-en": {
+        "ids": [
+          "lichess.puzzle.3030314b52",
+          "lichess.puzzle.303030725a",
+          "lichess.puzzle.3030306866"
+        ],
+        "preview": "ambiguous",
+        "citation": null,
+        "ms": [
+          9.313,
+          8.904,
+          10.223
+        ]
+      },
+      "mates-vi": {
+        "ids": [
+          "lichess.puzzle.3030314b52",
+          "lichess.puzzle.3030306866",
+          "lichess.puzzle.303030725a"
+        ],
+        "preview": "ambiguous",
+        "citation": null,
+        "ms": [
+          5.692,
+          5.091,
+          6.06
+        ]
+      },
+      "promotion-en": {
+        "ids": [
+          "lichess.puzzle.3030317735",
+          "lichess.puzzle.3030334158",
+          "lichess.puzzle.3030326535"
+        ],
+        "preview": "ambiguous",
+        "citation": null,
+        "ms": [
+          7.615,
+          8.918,
+          8.608
+        ]
+      },
+      "promotion-vi": {
+        "ids": [
+          "lichess.puzzle.3030317735",
+          "lichess.puzzle.3030334158"
+        ],
+        "preview": "ambiguous",
+        "citation": null,
+        "ms": [
+          7.168,
+          6.771,
+          8.57
+        ]
+      },
+      "runners-en": {
+        "ids": [
+          "lichess.puzzle.3030324876"
+        ],
+        "preview": "excerpt",
+        "citation": "lichess.puzzle.3030324876.en.r3.c01",
+        "ms": [
+          8.273,
+          8.761,
+          11.031
+        ]
+      },
+      "runners-vi": {
+        "ids": [
+          "lichess.puzzle.3030324876"
+        ],
+        "preview": "excerpt",
+        "citation": "lichess.puzzle.3030324876.vi.r3.c01",
+        "ms": [
+          10.107,
+          12.333,
+          9.104
+        ]
+      },
+      "counterplay-en": {
+        "ids": [
+          "lichess.puzzle.3030325466"
+        ],
+        "preview": "excerpt",
+        "citation": "lichess.puzzle.3030325466.en.r3.c01",
+        "ms": [
+          7.646,
+          10.904,
+          7.743
+        ]
+      },
+      "counterplay-vi": {
+        "ids": [
+          "lichess.puzzle.3030325466"
+        ],
+        "preview": "excerpt",
+        "citation": "lichess.puzzle.3030325466.vi.r3.c01",
+        "ms": [
+          7.748,
+          11.696,
+          9.095
+        ]
+      },
+      "switch-en": {
+        "ids": [
+          "lichess.puzzle.3030324c46"
+        ],
+        "preview": "excerpt",
+        "citation": "lichess.puzzle.3030324c46.en.r3.c01",
+        "ms": [
+          7.605,
+          8.362,
+          9.408
+        ]
+      },
+      "switch-vi": {
+        "ids": [
+          "lichess.puzzle.3030324c46"
+        ],
+        "preview": "excerpt",
+        "citation": "lichess.puzzle.3030324c46.vi.r3.c01",
+        "ms": [
+          8.609,
+          8.989,
+          9.304
+        ]
+      },
+      "castle-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          3.221,
+          2.826,
+          3.772
+        ]
+      },
+      "castle-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          2.542,
+          2.719,
+          3.777
+        ]
+      },
+      "repetition-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          2.561,
+          3.028,
+          3.199
+        ]
+      },
+      "repetition-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          2.475,
+          3.612,
+          2.862
+        ]
+      },
+      "frequency-en": {
+        "ids": [],
+        "preview": "unsupported",
+        "citation": null,
+        "ms": [
+          2.258,
+          3.996,
+          3.761
+        ]
+      },
+      "frequency-vi": {
+        "ids": [],
+        "preview": "unsupported",
+        "citation": null,
+        "ms": [
+          2.915,
+          3.587,
+          3.459
+        ]
+      },
+      "chess960-en": {
+        "ids": [],
+        "preview": "unsupported",
+        "citation": null,
+        "ms": [
+          2.906,
+          3.355,
+          3.848
+        ]
+      },
+      "chess960-vi": {
+        "ids": [],
+        "preview": "unsupported",
+        "citation": null,
+        "ms": [
+          2.592,
+          3.123,
+          3.541
+        ]
+      },
+      "enpassant-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          2.47,
+          3.736,
+          4.303
+        ]
+      },
+      "enpassant-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          2.981,
+          3.921,
+          4.862
+        ]
+      },
+      "opposite-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          2.565,
+          4.151,
+          3.947
+        ]
+      },
+      "opposite-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          2.592,
+          3.485,
+          3.657
+        ]
+      },
+      "by-id-a-en": {
+        "ids": [
+          "lichess.puzzle.303031784f"
+        ],
+        "preview": "excerpt",
+        "citation": "lichess.puzzle.303031784f.en.r3.c01",
+        "ms": [
+          15.812,
+          10.853,
+          13.214
+        ]
+      },
+      "by-id-a-vi": {
+        "ids": [
+          "lichess.puzzle.303031784f"
+        ],
+        "preview": "excerpt",
+        "citation": "lichess.puzzle.303031784f.vi.r3.c01",
+        "ms": [
+          4.999,
+          4.419,
+          3.482
+        ]
+      },
+      "by-id-b-en": {
+        "ids": [
+          "lichess.puzzle.3030336e51"
+        ],
+        "preview": "excerpt",
+        "citation": "lichess.puzzle.3030336e51.en.r3.c01",
+        "ms": [
+          4.525,
+          3.442,
+          3.314
+        ]
+      },
+      "by-id-b-vi": {
+        "ids": [
+          "lichess.puzzle.3030336e51"
+        ],
+        "preview": "excerpt",
+        "citation": "lichess.puzzle.3030336e51.vi.r3.c01",
+        "ms": [
+          3.697,
+          3.575,
+          4.192
+        ]
+      },
+      "by-id-c-en": {
+        "ids": [
+          "lichess.puzzle.3030315841"
+        ],
+        "preview": "excerpt",
+        "citation": "lichess.puzzle.3030315841.en.r3.c01",
+        "ms": [
+          3.463,
+          4.427,
+          3.464
+        ]
+      },
+      "by-id-c-vi": {
+        "ids": [
+          "lichess.puzzle.3030315841"
+        ],
+        "preview": "excerpt",
+        "citation": "lichess.puzzle.3030315841.vi.r3.c01",
+        "ms": [
+          4.702,
+          4.275,
+          3.723
+        ]
+      },
+      "exchange-en": {
+        "ids": [
+          "lichess.puzzle.3030303942",
+          "lichess.puzzle.3030324f37"
+        ],
+        "preview": "ambiguous",
+        "citation": null,
+        "ms": [
+          16.356,
+          20.682,
+          19.522
+        ]
+      },
+      "exchange-vi": {
+        "ids": [
+          "lichess.puzzle.3030303942",
+          "lichess.puzzle.3030324f37"
+        ],
+        "preview": "ambiguous",
+        "citation": null,
+        "ms": [
+          9.258,
+          8.772,
+          9.717
+        ]
+      },
+      "jump-en": {
+        "ids": [
+          "lichess.puzzle.3030305077"
+        ],
+        "preview": "excerpt",
+        "citation": "lichess.puzzle.3030305077.en.r3.c01",
+        "ms": [
+          11.58,
+          7.932,
+          8.695
+        ]
+      },
+      "jump-vi": {
+        "ids": [
+          "lichess.puzzle.3030305077"
+        ],
+        "preview": "excerpt",
+        "citation": "lichess.puzzle.3030305077.vi.r3.c01",
+        "ms": [
+          12.505,
+          8.307,
+          9.456
+        ]
+      },
+      "interpose-en": {
+        "ids": [
+          "lichess.puzzle.3030305361"
+        ],
+        "preview": "excerpt",
+        "citation": "lichess.puzzle.3030305361.en.r3.c01",
+        "ms": [
+          10.003,
+          9.784,
+          9.143
+        ]
+      },
+      "interpose-vi": {
+        "ids": [
+          "lichess.puzzle.3030305361"
+        ],
+        "preview": "excerpt",
+        "citation": "lichess.puzzle.3030305361.vi.r3.c01",
+        "ms": [
+          10.746,
+          8.439,
+          9.291
+        ]
+      },
+      "chase-en": {
+        "ids": [
+          "lichess.puzzle.3030305657"
+        ],
+        "preview": "excerpt",
+        "citation": "lichess.puzzle.3030305657.en.r3.c01",
+        "ms": [
+          8.525,
+          9.272,
+          7.85
+        ]
+      },
+      "chase-vi": {
+        "ids": [
+          "lichess.puzzle.3030305657"
+        ],
+        "preview": "excerpt",
+        "citation": "lichess.puzzle.3030305657.vi.r3.c01",
+        "ms": [
+          13.527,
+          9.146,
+          8.489
+        ]
+      },
+      "rating-en": {
+        "ids": [],
+        "preview": "unsupported",
+        "citation": null,
+        "ms": [
+          3.629,
+          3.803,
+          3.078
+        ]
+      },
+      "rating-vi": {
+        "ids": [],
+        "preview": "unsupported",
+        "citation": null,
+        "ms": [
+          3.855,
+          3.087,
+          2.935
+        ]
+      },
+      "rule-en": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          4.485,
+          3.028,
+          2.776
+        ]
+      },
+      "rule-vi": {
+        "ids": [],
+        "preview": "no_match",
+        "citation": null,
+        "ms": [
+          5.244,
+          3.663,
+          2.68
+        ]
+      },
+      "variant-en": {
+        "ids": [],
+        "preview": "unsupported",
+        "citation": null,
+        "ms": [
+          3.797,
+          3.589,
+          2.234
+        ]
+      },
+      "variant-vi": {
+        "ids": [],
+        "preview": "unsupported",
+        "citation": null,
+        "ms": [
+          4.684,
+          2.944,
+          3.009
+        ]
+      },
+      "tournament-en": {
+        "ids": [],
+        "preview": "unsupported",
+        "citation": null,
+        "ms": [
+          4.69,
+          3.217,
+          3.635
+        ]
+      },
+      "tournament-vi": {
+        "ids": [],
+        "preview": "unsupported",
+        "citation": null,
+        "ms": [
+          4.169,
+          3.371,
+          3.524
+        ]
+      }
+    },
+    "summary": {
+      "test": {
+        "positives": 36,
+        "top1": 36,
+        "top3": 36,
+        "gaps": 12,
+        "refused": 12,
+        "excerpts": 32,
+        "wrong_citation": 0,
+        "latency": {
+          "median_ms": 4.739,
+          "p95_ms": 10.764,
+          "max_ms": 15.359
+        },
+        "failed": []
+      },
+      "lookup": {
+        "positives": 6,
+        "top1": 6,
+        "top3": 6,
+        "gaps": 0,
+        "refused": 0,
+        "excerpts": 6,
+        "wrong_citation": 0,
+        "latency": {
+          "median_ms": 4.234,
+          "p95_ms": 15.812,
+          "max_ms": 15.812
+        },
+        "failed": []
+      },
+      "extra": {
+        "positives": 8,
+        "top1": 8,
+        "top3": 8,
+        "gaps": 8,
+        "refused": 8,
+        "excerpts": 6,
+        "wrong_citation": 0,
+        "latency": {
+          "median_ms": 6.547,
+          "p95_ms": 16.356,
+          "max_ms": 20.682
+        },
+        "failed": []
+      },
+      "answers": {
+        "positives": 12,
+        "top1": 12,
+        "top3": 12,
+        "gaps": 4,
+        "refused": 4,
+        "excerpts": 10,
+        "wrong_citation": 0,
+        "latency": {
+          "median_ms": 5.607,
+          "p95_ms": 12.11,
+          "max_ms": 15.359
+        },
+        "failed": []
+      },
+      "en": {
+        "positives": 18,
+        "top1": 18,
+        "top3": 18,
+        "gaps": 6,
+        "refused": 6,
+        "excerpts": 16,
+        "wrong_citation": 0,
+        "latency": {
+          "median_ms": 4.699,
+          "p95_ms": 11.031,
+          "max_ms": 15.359
+        },
+        "failed": []
+      },
+      "vi": {
+        "positives": 18,
+        "top1": 18,
+        "top3": 18,
+        "gaps": 6,
+        "refused": 6,
+        "excerpts": 16,
+        "wrong_citation": 0,
+        "latency": {
+          "median_ms": 4.739,
+          "p95_ms": 10.107,
+          "max_ms": 12.333
+        },
+        "failed": []
+      }
+    }
+  },
+  "baseline": {
+    "scholar-en": [
+      "chess.opening.scholars_mate",
+      "chess.opening.scholars_mate_defense"
+    ],
+    "scholar-vi": [
+      "chess.opening.scholars_mate",
+      "chess.opening.scholars_mate_defense"
+    ],
+    "parry-en": [
+      "chess.opening.scholars_mate_defense"
+    ],
+    "parry-vi": [
+      "chess.opening.scholars_mate_defense"
+    ],
+    "passed-en": [
+      "chess.passed_pawn.definition",
+      "chess.passed_pawn.support",
+      "chess.passed_pawn.blockade"
+    ],
+    "passed-vi": [
+      "chess.passed_pawn.definition",
+      "chess.passed_pawn.example",
+      "chess.passed_pawn.support"
+    ],
+    "block-en": [
+      "chess.passed_pawn.blockade"
+    ],
+    "block-vi": [
+      "chess.passed_pawn.blockade"
+    ],
+    "escort-en": [
+      "chess.passed_pawn.support"
+    ],
+    "escort-vi": [
+      "chess.passed_pawn.support"
+    ],
+    "beside-en": [
+      "chess.passed_pawn.example"
+    ],
+    "beside-vi": [
+      "chess.passed_pawn.example"
+    ],
+    "fork-en": [
+      "chess.wiki.fork",
+      "lichess.puzzle.3030313752",
+      "lichess.puzzle.3030324751"
+    ],
+    "fork-vi": [
+      "chess.wiki.fork",
+      "lichess.puzzle.3030337235",
+      "lichess.puzzle.3030305077"
+    ],
+    "pin-en": [
+      "chess.wiki.pin",
+      "chess.wiki.fork",
+      "lichess.puzzle.3030336e51"
+    ],
+    "pin-vi": [
+      "chess.wiki.pin",
+      "chess.passed_pawn.support",
+      "chess.opening.scholars_mate_defense"
+    ],
+    "skewer-en": [
+      "chess.wiki.skewer",
+      "lichess.puzzle.3030336550",
+      "lichess.puzzle.303031786c"
+    ],
+    "skewer-vi": [
+      "chess.wiki.skewer",
+      "chess.wiki.fork",
+      "lichess.puzzle.3030314869"
+    ],
+    "uncover-en": [
+      "chess.wiki.discovery",
+      "lichess.puzzle.3030336153",
+      "lichess.puzzle.303030724f"
+    ],
+    "uncover-vi": [
+      "chess.wiki.discovery",
+      "lichess.puzzle.3030326535",
+      "lichess.puzzle.3030325a39"
+    ],
+    "smother-en": [
+      "chess.wiki.smothered",
+      "lichess.puzzle.3030303048",
+      "lichess.puzzle.303030725a"
+    ],
+    "smother-vi": [],
+    "intermezzo-en": [
+      "chess.wiki.zwischenzug",
+      "lichess.puzzle.3030317544",
+      "lichess.puzzle.3030325650"
+    ],
+    "intermezzo-vi": [
+      "chess.wiki.zwischenzug",
+      "lichess.puzzle.3030317544",
+      "lichess.puzzle.3030327556"
+    ],
+    "quiet-en": [
+      "lichess.puzzle.3030333437",
+      "lichess.puzzle.3030305663",
+      "lichess.puzzle.3030324876"
+    ],
+    "quiet-vi": [
+      "lichess.puzzle.3030333437",
+      "lichess.puzzle.3030305663",
+      "lichess.puzzle.3030306f33"
+    ],
+    "mates-en": [
+      "lichess.puzzle.3030314b52",
+      "lichess.puzzle.3030324845",
+      "lichess.puzzle.3030325132"
+    ],
+    "mates-vi": [
+      "lichess.puzzle.3030314b52",
+      "lichess.puzzle.3030317735",
+      "lichess.puzzle.303031577a"
+    ],
+    "promotion-en": [
+      "lichess.puzzle.3030317735",
+      "lichess.puzzle.3030317533",
+      "lichess.puzzle.3030334158"
+    ],
+    "promotion-vi": [
+      "lichess.puzzle.3030317735",
+      "lichess.puzzle.3030336153",
+      "lichess.puzzle.3030324350"
+    ],
+    "runners-en": [
+      "lichess.puzzle.3030324876",
+      "lichess.puzzle.3030305663",
+      "lichess.puzzle.3030306f33"
+    ],
+    "runners-vi": [
+      "lichess.puzzle.3030324876",
+      "lichess.puzzle.3030336153",
+      "lichess.puzzle.3030305663"
+    ],
+    "counterplay-en": [
+      "lichess.puzzle.3030325466",
+      "lichess.puzzle.3030336a76",
+      "lichess.puzzle.3030336e51"
+    ],
+    "counterplay-vi": [
+      "lichess.puzzle.3030325466",
+      "lichess.puzzle.3030326538",
+      "lichess.puzzle.3030336a76"
+    ],
+    "switch-en": [
+      "chess.passed_pawn.example",
+      "lichess.puzzle.3030305663",
+      "lichess.puzzle.3030324876"
+    ],
+    "switch-vi": [],
+    "castle-en": [
+      "chess.passed_pawn.support",
+      "chess.wiki.pin",
+      "lichess.puzzle.3030316838"
+    ],
+    "castle-vi": [],
+    "repetition-en": [],
+    "repetition-vi": [],
+    "frequency-en": [],
+    "frequency-vi": [],
+    "chess960-en": [],
+    "chess960-vi": [
+      "lichess.puzzle.3030306d72",
+      "lichess.puzzle.303030724f",
+      "lichess.puzzle.3030335333"
+    ],
+    "enpassant-en": [
+      "lichess.puzzle.3030305663",
+      "lichess.puzzle.3030324473",
+      "lichess.puzzle.3030314f6f"
+    ],
+    "enpassant-vi": [
+      "lichess.puzzle.3030324876",
+      "lichess.puzzle.3030305663",
+      "lichess.puzzle.3030306f33"
+    ],
+    "opposite-en": [],
+    "opposite-vi": []
+  }
+}

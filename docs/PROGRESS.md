@@ -1,6 +1,6 @@
 # SenseiKnowledge progress
 
-Updated 2026-12-29. [Setup and verification commands](../README.md) · [Design](../IMPLEMENTATION.md) · [Contract v1.0](../contracts/v1/openapi.json)
+Updated 2026-12-30. [Setup and verification commands](../README.md) · [Design](../IMPLEMENTATION.md) · [Contract v1.0](../contracts/v1/openapi.json)
 
 | Phase | State | Exit criteria and next work |
 |---|---|---|
@@ -8,9 +8,206 @@ Updated 2026-12-29. [Setup and verification commands](../README.md) · [Design](
 | SK-02 | Complete | Repeatable local imports, review, rights checks, lexical retrieval and withdrawal passed in disposable PostgreSQL. Real publication requires a permission record and human decisions. |
 | SK-03 | Complete | V1 contract pin, optional Ky integration and two-API outage checks passed. The pilot remains disabled by default. |
 | SK-04 | Evaluation complete, release blocked | [Measured results](SK04.md). Keep lexical for experiments and the Ky pilot off. No arm passed all gates. |
-| SK-05 | Planned | Approved collectors, resumable batches, quarantine, partitioned bulk storage and revocation. |
-| SK-06 | Planned | Reviewer dashboard, schedules, evidence inspection and rollback. |
-| SK-07 | Planned | Evaluate each new mentor and domain independently. |
+| SK-04.1A | Implemented in ChessSensei | Bilingual intent detection and fixed v1 query cues. See [verification](#sk-041a-lesson-intent). |
+| SK-04.1B | Complete | [Lexical ranking v2](CORPUS.md#lexical-ranking-v2) checks subject and intent coverage. The Ky pilot stays off. |
+| SK-04.1C | Drafts and automated checks complete | [Five EN/VI lesson pairs](FOUNDATIONS.md) await display permission and human review before publication. |
+| SK-04.1D | Implemented in ChessSensei | Intent-specific EN/VI prompts and constrained passage selection. The pilot stays off. |
+| SK-04.1E | Implemented in ChessSensei | [Answer checks](#sk-041e-ky-answer-checks) before generation and citation. The pilot stays off. |
+| SK-04.1F | Measurements and first pass complete, independent review pending | [Follow-up results](SK041F.md). No mode qualified. Keep Ky off. |
+| SK-05 | Implemented and tested on synthetic data | [Approved collection](COLLECTION.md), resumable batches, quarantine, Parquet, DuckDB and revocation. Real sources require verified permission records. |
+| SK-06 | Complete on isolated data | [Bilingual reviewer dashboard](DASHBOARD.md), scheduled collection, retrieval evidence, correction and release rollback. Local access only. |
+| SK-06.2 | Implemented on isolated data | [Dashboard import](INTAKE.md) with permission checks, previews, duplicate detection, checkpoint recovery and EN/VI review. |
+| SK-06.3 | Implemented on isolated data | [Local processing and reviewer tools](PROCESSING.md) for document conversion, OCR, metadata, translation, semantic review and Stockfish. |
+| SK-06.4 | Implemented and verified on isolated data | [Automated chess collection](FEEDS.md), source authorization, scheduling, draft validation and monitoring. |
+| SK-06.4I | Implemented and measured on the local demo | [100 enriched puzzle pairs and 6 bilingual references](SK064I.md). Human review pending. |
+| SK-06.5 | Implemented and evaluated, human review pending | [Teaching quality](SK065.md) covers 100 Lichess pairs and 6 references. Review 43 priority pairs first. |
+| SK-06.6 | Local evaluation complete, pilot blocked | [RAG results](SK066.md) and [EN/VI explorer](../evaluations/results/sk066/index.html). Repeat on approved lessons after review. |
+| SK-06.7 | Implemented, pilot blocked | [Retrieval and cited previews](SK067.md). Human review and end-to-end Ky testing remain open. |
+| SK-06.8 | Technical checks and rehearsal complete, human decisions pending | [Review and release guide](SK068.md). No new live release. |
+| SK-07 | Planned | Evaluate additional chess mentors independently. The project scope stays chess only. |
+
+## SK-06.8 · Review and release
+
+2026-12-30. Verified [112 current bilingual pairs](SK068-results.csv), including 100 Lichess v3 pairs and six Wikimedia references. Stockfish 15.1 checked 225 solver moves at 450,000 nodes per position. The sole difference was 001KR with two valid immediate mates. Five unpublished foundation pairs carry demo-only evidence. All 106 collected pairs still require human assessment, including 43 priority cases.
+
+The private dashboard now supports explicit paired approval and a separate release selection. Rechecked rights, source details, review identity, revisions, digests and legal lines before atomic publication. Tested two simulated releases of 100 and six pairs on a restored isolated database, checked 200 puzzle citations, restored the prior release and rolled back the transaction. No simulated decision was copied to the local demo. Its active release remains `lex-4b019ccf7ec348409346b336431876c9`. ChessSensei and the disabled collection schedule remain unchanged.
+
+SK-01 and SK-06 acceptance passed with 177 application tests and Chrome checks. All 44 evaluation tests passed separately. Starlette emitted one deprecation warning.
+
+## SK-06.7 · Retrieval and cited previews
+
+2026-12-30. Added bilingual tactic and rules matching, position and move checks, and a source-bound excerpt or abstention in the private inspector. Kept v1 and ChessSensei unchanged. On the isolated 112-lesson corpus the expected lesson ranked first for 36/36 regression questions, up from 33/36. Unsupported questions returned no hits for 12/12, up from 8/12. The preview cited 32/36 and declined four ambiguous positions. Additional questions produced 8/8 first hits, 8/8 correct no-match responses and six excerpts. All six separate ID lookups matched. See [question-level results](../evaluations/results/sk067/questions.csv).
+
+The active release still covers only 2/36 positive questions. All 70 read-only checks matched the updated local dashboard and the source snapshot stayed unchanged. No approvals, publications, model generation or pilot activation. The SK-01 and SK-06 acceptance run passed with 171 application tests, PostgreSQL and Chrome. All 44 evaluation tests passed separately. Starlette emitted a deprecation warning.
+
+## SK-06.6 · RAG evaluation
+
+2026-12-30. Verified the active release against 62 read-only queries. On 36 positive test questions it retrieved the designated lesson twice. A separate test index contained 112 bilingual lessons, including pending revisions. Lexical and hybrid each reached 33/36 recall at three. Lexical ranked 33 first and refused 8/12 unsupported requests. Hybrid ranked 30 first and refused 6/12. Six ID lookups and eight calibration questions are excluded.
+
+The local Qwen2.5 0.5B experiment produced 48 responses including deterministic refusals. Neither candidate met the grounded-answer, citation, address, abstention or critical-error criteria. The first pass was graded by the assistant. Keep Ky disabled. Require human review, an approved release and fresh questions for a later end-to-end evaluation. No approval, publication or ChessSensei change.
+
+Verification passed all 192 application and evaluation tests in Docker with disposable PostgreSQL 16.11 and the pinned evaluation dependency psutil 7.0.0. Starlette emitted one deprecation warning. The 41 evaluation tests also passed on Windows. Chrome checks covered EN/VI, filters and split selection at 390 and 1366 pixels. The demo remained available and temporary services were removed.
+
+## SK-06.5 · Teaching quality and bilingual assessment
+
+2026-12-30. The demo was backed up and restored into disposable PostgreSQL for a trial before the migration to `sk065_review`. The trial and demo produced identical [per-puzzle results](SK065-results.csv). All 100 puzzles have position-specific EN/VI v3 notes, replayable original lines, alternatives or multiple mating moves, and a reusable principle. All 200 v3 editions fit in one excerpt and replay correctly. The original v1 and v2 pairs remain available.
+
+Full-text E5 matching ranked the correct translation first in both directions for 80 pairs, up from 69. Of the 31 previously flagged pairs, 22 improved and 9 remain flagged. Another 11 pairs were flagged for the first time. The priority queue contains these 42 distinct pairs plus 001KR with two immediate mates. These are development diagnostics. They cannot measure teaching effectiveness or independent RAG performance.
+
+The private dashboard has bilingual filters, side-by-side assessment, reviewer notes and four criteria. Editing either side requires a fresh assessment before approval or publication. Six existing wiki pairs were enrolled without changing their content or rights. No human assessment, approval or release was created in the demo. No ChessSensei changes. See the [review procedure](SK065.md).
+
+Verification passed with 151 application and PostgreSQL tests, 25 evaluation tests and Chrome acceptance including the mobile form, repeated filter changes, revision requests and the approval gate. One upstream Starlette deprecation warning remains. Rerunning the upgrade found 100 existing pairs and wrote no extra revisions.
+
+## SK-06.4I · Lichess enrichment and first review sample
+
+2026-12-30. Backed up PostgreSQL and the managed data directory before migrating the isolated demo to `sk064i_puzzles`. Retained all 200 original Lichess revisions. The [Vietnamese report](SK064I.md) includes commands, methodology and source links.
+
+| Step | Result |
+|---|---|
+| I.1–I.2 | Verified the archived CSV digest, recovered metadata, reconstructed the opponent move and matched both originals. Computed material balance, king location and legal replies. |
+| I.3–I.4 | Stockfish 15.1 MultiPV at each solver turn. Replay identifies captures, new absolute pins, multiple targets, checks, promotions and mates. Lichess labels remain separate. |
+| I.5–I.7 | Local Qwen2.5 0.5B chooses an allowed teaching focus. Shared facts produce bounded EN/VI text, SAN and a comparison line. Transactional v2 pairs retain provenance and pass one-excerpt checks. |
+| I.8 | Dashboard displays bilingual solutions, metadata, engine comparisons, alternative mate warnings and correct move numbers for Black. |
+| I.9 | [100-pair audit](SK064I-results.csv). 224 of 225 solver moves agree with the first engine choice. Both choices in 001KR mate immediately. 31 pairs warrant comparison after E5 matching. Material counting dominates 61 prompts. |
+| I.10 | Opt-in CLI `collect --unseen` skips known IDs within acquisition limits. Controlled archive tests passed. No additional live Lichess batch was requested. |
+
+Imported six EN/VI summaries based on two Wikipedia pages and one Wikibooks chapter with source revisions, attribution and original replay examples. No automated Wikimedia requests or contact disclosure. The demo contains 112 concepts and 224 current editions. All 212 new revisions await review. No new release, active schedule, ChessSensei change or production activation.
+
+The cached Docker run passed 148 tests on PostgreSQL 16, migration and persistence checks, HTTP smoke tests and Chrome including the enriched bilingual view. One upstream Starlette deprecation warning remains. The separate evaluation suite passed 25 tests.
+
+## SK-06.4 automated chess collection
+
+2026-12-30. The project now focuses exclusively on chess. SK-07 covers additional chess mentors. The frozen v1 compatibility contract remains unchanged and no new material is accepted for other games.
+
+| Step | Result |
+|---|---|
+| A | Authenticated registration for a single source or atomic groups. Access, storage, quotation and embedding permissions are recorded separately. |
+| B | Lichess daily puzzle API and bounded Zstandard database samples. Legal solutions become paired EN/VI exercises. |
+| C | EN/VI Wikipedia and Wikibooks page adapters using an explicit public operator contact. |
+| D | Up to 25 explicit, same-site HTTPS article URLs in one registration. |
+| E | Streaming JSONL up to 16 GiB and a configurable prefix of up to 10,000 Lichess puzzles. |
+| F | Cleaning, classification, per-record validation, digest checks and new revisions for changed passages. |
+| G | One-shot and recurring jobs, pauses, rate limits, continuation and revocation checks. Alembic head `sk064_feeds`. |
+| H | Bilingual source monitor with job outcome, timing, counts and links to batch details and lessons. |
+
+The isolated Docker suite passed 143 application and PostgreSQL tests. The archived evaluation suite passed 25 tests. Chrome verified EN/VI switching, small screens, grouped registration and a disabled network switch. Live temporary checks exercised the Lichess daily API and two rows from the compressed database. Wikipedia, Wikibooks, generic articles and JSONL used controlled responses. No automatic approval, release or production activation.
+
+## SK-06.3 document processing
+
+2026-12-30. Added the [processing guide](PROCESSING.md) and original chapter, game and bilingual spreadsheet fixtures. Authorizations for display and embedding are separate. Model suggestions require human review. No changes to the v1 contract, migration head, serving index or ChessSensei.
+
+| Step | Implementation and boundary |
+|---|---|
+| A | Local DOC, DOCX, TXT, CSV, XLS, XLSX and standard mainline PGN conversion. The original and prepared records have separate checksums. |
+| B | English and Vietnamese Tesseract OCR for images and textless PDF pages. Chess diagrams still need manual transcription. |
+| C | Chapter and heading detection with bounded lesson lengths. Read a sample before committing. |
+| D | Rule-based language, topic and level detection with manual overrides. |
+| E | Stable derived IDs, keyword aliases and intent suggestions. |
+| F | Local Argos EN–VI and VI–EN drafts with a chess glossary and explicit translation consent. |
+| G | On-demand multilingual E5 comparison with a bounded candidate set. Negation and conflicting example claims flag potential disagreements for review. |
+| H | Stockfish first-move comparison on validated standard examples. The reviewer remains responsible for the teaching claim. |
+
+Verification passed 135 application and PostgreSQL tests and 25 archived evaluation tests. The isolated Chrome run with `SK_TEST_MODELS=1` exercised local translation, E5 comparison, Stockfish, chapter preview and confirmation on mobile. Separate conversion checks processed DOC, DOCX, XLS and XLSX generated from the fixtures in a disposable LibreOffice container. OCR checks covered printed text in an image and a scan-only PDF. The live model tests establish that inference runs and returns reviewable suggestions. Translation quality and the similarity threshold still require human evaluation on representative material.
+
+## SK-06.2 dashboard import
+
+2026-12-30. Added **Import data** in English and Vietnamese. The dashboard accepts PDF, Markdown, HTML, SK-02 JSON and SK-05 JSONL. Approved URL imports use the same snapshot for preview and confirmation. Manual URL access and scheduled web access have separate switches. The [example lesson](../fixtures/intake/rook-file.jsonl) is opt-in.
+
+Confirmed imports use the existing SK-05 storage and PostgreSQL schema. The progress view shows counts and rejected rows and can resume after an interruption. Display permissions enable validation. Approval, translation and publication stay with the reviewer. The v1 API, ChessSensei and the pilot configuration are unchanged.
+
+The isolated Docker run of `scripts/verify_sk06.py --cached` passed 123 application and PostgreSQL tests and the SK-01 and SK-06 acceptance checks. Chrome covered language switching during entry, mobile layout, Markdown preview, confirmation, translation, validation, reopening a batch and blocking a duplicate. PostgreSQL tests covered the bilingual fixture, storage-only drafts, row errors and resuming a failed job. Web checks used simulated responses. No external source was collected.
+
+## SK-06 reviewer dashboard
+
+### Personal administrator sign-in
+
+2026-12-30. The local dashboard now uses one server-enforced account named `Admin`. A password replaces the shared reviewer key. The application stores salted password verifiers in ignored local settings and rejects inactive legacy credentials. The EN/VI form supports browser autofill. Sessions still expire after eight hours. See the [dashboard guide](DASHBOARD.md) for setup and rotation.
+
+The application and PostgreSQL suite passed 117 tests. Chrome acceptance verified the read-only account name, password field, signed-in identity, review workflow and logout in a disposable project. The existing preview was upgraded and sign-in and sign-out were verified on port 8093. The main service stayed offline.
+
+### One library row per lesson
+
+2026-12-30. The [lesson list](DASHBOARD.md#browse-lessons-by-concept) now groups translations and revisions by concept before pagination. It displays the preferred title, marks missing translations, and searches both latest titles. The reader's EN/VI buttons preserve the list selection and filters. The demo contains 6 lessons, 12 language versions, 6 bilingual lessons and 0 incomplete pairs.
+
+The PostgreSQL and application suite passed 116 tests. Coverage includes pagination, asymmetric review states, cross-language search, missing translations and revision history. Chrome checks on the preview confirmed that the English list keeps **Passed pawn** selected while the reader shows **Tốt thông**. No corpus migration or change to the ChessSensei retrieval contract was needed.
+
+### EN/VI interface and translation workflow
+
+2026-12-30. Added [language switching and paired releases](DASHBOARD.md#switch-languages-and-publish-a-translation-pair). The sign-in page and all seven dashboard sections support English and Vietnamese. The header follows the open concept across languages. The reader can switch documents independently, compare translations and create a missing sibling as a draft. Each sibling retains its own review and publication state. Reviewers can release two approved revisions together in a single transaction.
+
+The browser saves a local preference and accepts explicit language links. ChessSensei continues to select a language for each request. No account settings are shared. The v1 contract, database schema and ChessSensei implementation are unchanged. No automatic translation or production rollout.
+
+Verification on isolated data passed 115 PostgreSQL and application tests, 25 evaluation tests and the SK-03 ChessSensei bridge including bilingual Ky topics and replay. SK-06 Chrome acceptance verified language persistence, comparison, paired publication and matching EN/VI hits from one release. Checks also covered VI → EN → VI retrieval, a missing sibling, stale pair rejection and withdrawal without cross-language fallback.
+
+### Initial dashboard
+
+2026-12-30. Added the [dashboard guide](DASHBOARD.md), Alembic head `sk06_dashboard`, optional Compose profiles `admin` and `schedule`, and an isolated [local preview](DASHBOARD.md#try-the-isolated-preview). The Vietnamese interface supports EN/VI lessons, source and batch inspection, checked chess move playback, revision history, display grants, review decisions and release management. The inspector shares the v1 lexical ranking query and adds private provenance. The public contract is unchanged.
+
+- Corrections create new drafts. Validation and publication target one revision. Stale state and release checks protect against conflicting changes. Rollback preserves current withdrawal and source restrictions.
+- PostgreSQL schedules use row locking and SK-05 checkpoints. Only registered sources can run. The separate scheduler never approves lessons, and web access defaults to off. Dashboard actions and scheduled outcomes are recorded in `review_events`.
+- Verification used PostgreSQL 16.11 and local Chrome with synthetic grants. The Docker suite passed 114 tests. The evaluation suite passed 25 tests. Browser checks covered login, replay, retrieval inspection, correction, approval, publication and rollback. The separate v1 API served revision 1 before publication, revision 2 afterward and revision 1 after rollback. Mobile checks included scheduling, the audit log and logout.
+- The initial preview used a separate database and a shared reviewer key. Personal administrator sign-in superseded that login flow. No production database upgrade, live grant, live release, ChessSensei change or Ky rollout. Independent SK-04.1F review remains open.
+
+## SK-05 collection and bulk games
+
+2026-12-29. Added the [operator guide](COLLECTION.md), Alembic head `sk05_collection`, worker commands and a separate opt-in Compose collector. The registration policy binds one locator to its owner, attribution, evidence, limits and permitted uses. Local and HTTPS inputs support UTF-8 JSONL, a single HTML article and text-layer PDF documents. The importer snapshots approved originals, commits byte and row checkpoints, quarantines bad rows, and sends EN/VI lesson drafts to the existing human review workflow.
+
+- [Docker acceptance](../scripts/verify_sk05.py) stopped at row 2,000, removed the generated inbox file and resumed in another worker. DuckDB counted 10,000 distinct legal game records. One duplicate was skipped, two bad rows quarantined and two drafts reviewed in the disposable environment. Test releases were `games-ee234a964b124b9795da6ea88c847b0e` and `lex-67cf66940f0a412fa32559aec576817c`.
+- Verified failure after writing a partition but before committing the checkpoint, snapshot and partition integrity checks, source expiry, single-source retirement and rollback across mixed sources. Revocation suppressed API results, removed search terms, experimental vector rows and bulk listings, and cleaned managed files through the CLI.
+- 110 service tests passed on Windows and in Docker against isolated PostgreSQL 16.11. All 25 evaluation tests passed. The v1.0 two-API bridge and Ky regressions passed on disposable release `lex-92e9e59019224cd584173621b6aa2829`. The existing Starlette/AnyIO deprecation warning remains.
+- No real source registration, external crawl, production migration, publication or ChessSensei edits. HTTPS checks used simulated responses. The sample size demonstrates recovery and correctness, not sustained throughput. PDF OCR, general crawling and automatic scheduling are outside this implementation. The SK-04.1F review and release block remain open.
+
+## SK-04.1F bilingual follow-up
+
+2026-12-29. Completed the [v2 comparison](SK041F.md) on 34 synthetic EN/VI passages. The frozen v1 questions, measurements and grades are unchanged. A temporary Qwen3 1.7B instance handled 84 turns across off, lexical and E5 hybrid. Two disposable v1.0 API snapshots served 276 direct queries, lexical `lex-e754d035102d4427840770eeb7ed8bbb` and hybrid `lex-1ea9dace33ec4d658f45b997a98ae641`.
+
+- Lexical retrieved 23/24 positive cases and rejected all four gaps. It supported 13/16 new teacher turns including four correct refusals. Seven fallbacks exceeded the 25% limit. All 12 regression answers passed. Hybrid supported 12/16 new turns, missed two direct coverage gaps and passed 10/12 regressions. Off supported 0/16 new turns under the full rubric.
+- The E5 and BGE-M3 retrieval diagnostics passed outage and rights checks. All 25 evaluation tests and 89 service tests passed. The cached SK-01 Docker acceptance check passed with the existing AnyIO warning. Chrome keyboard, draft save and resume checks passed for the offline review form at 390 and 1440 px.
+- [Independent bilingual review](../evaluations/README.md#independent-bilingual-review) remains open. The first-pass grades are assistant assessments. Address the Vietnamese short-example ambiguity and secondary topic matches before a new held-out run. Keep the pilot disabled. No production promotion, permission changes, ChessSensei edits or SK-05 collection.
+
+## SK-04.1E Ky answer checks
+
+2026-12-29. ChessSensei now filters unsupported choices before calling Ky and checks the final answer against the current evidence before attaching a citation. The checks cover intent, required conditions and selected board relationships. A request to stop a passed pawn with a rook is declined when the library only offers a king blockade. See `backend/app/coach/ky_support.py` and `docs/KNOWLEDGE.md` in ChessSensei.
+
+- ChessSensei passed 244 backend tests with temporary PostgreSQL 16.11, including 27 focused support checks, and 19 frontend tests. The production build with REQUIRE_CHESSBOARD=1 and Chrome keyboard checks at 1440 px EN and 390 px VI passed. Existing AnyIO deprecation and JS bundle size warnings remain.
+- The cached Docker run passed 89 service tests, twelve foundation queries, the v1.0 two-API bridge and ten adapter replay checks on disposable release `lex-c81cc3238bad434da8e5df43c6ce21c5`. The bridge used a deterministic teacher. It checked the citations on ten EN/VI answers and verified a fallback without citations for the unsupported rook question.
+- A separate local Qwen3 1.7B run with fixed excerpts returned one matching citation per turn on all six SK-04.1D development questions. Final turn times were 10.6–16.1 seconds during concurrent tests. The Scholar's Mate answers now restore the shared target of the queen and bishop from the replay.
+- The rules cover a limited set of EN/VI lessons and can miss misleading wording or reject valid paraphrases. Independent review and fresh SK-04.1F evaluation are still required. No v1.0 change, lesson publication, deployment or change to the frozen SK-04 scores.
+
+## SK-04.1D Ky prompts
+
+2026-12-29. The optional ChessSensei pilot now asks Ky to select one passage from the current evidence. The server verifies the passage and ID together, preserves short examples in order and supplies the resolved form of address. See `backend/app/coach/ky_prompt.py` and `docs/KNOWLEDGE.md` in ChessSensei. No v1, corpus, database or retrieval changes were required.
+
+- The cached Docker run passed 89 service tests, twelve bilingual foundation queries, the two-API bridge and ten Ky adapter checks on disposable release `lex-bcb956b0dfb64b67bb6f83db85420fdc`. This bridge used a deterministic teacher.
+- ChessSensei passed 216 backend tests with temporary PostgreSQL 16.11, 19 frontend tests, the production build and keyboard checks at 1440 px EN and 390 px VI.
+- A separate development run used a local Qwen3 1.7B instance with fixed SK-04.1C excerpts. Six synthetic EN/VI questions returned matching citations in 9.6–14.3 seconds without fallback. These examples were used while tuning. The frozen SK-04 scores and release decision remain unchanged.
+- The handoff to SK-04.1E identified the need to check whether a quotation answers the question and preserves the conditions. No live deployment or lesson publication.
+
+## SK-04.1C bilingual foundations
+
+2026-12-29. Added ten original drafts in [foundations-v1](../fixtures/foundations/manifest.json) under source `original.foundations`. The [review guide](FOUNDATIONS.md) links the five pairs and lists the checks for each position. The lessons cover defending against Scholar's Mate, the passed-pawn definition, an example of a pawn becoming passed, blockading it and supporting it with the king.
+
+- All ten move sequences passed replay. Position tests also checked both queen attacks, absence of immediate mate after the defenses, pawn status, capture alternatives, king support and the temporary blockade.
+- Passed 89 service tests with PostgreSQL 16.11 and nine SK-04 protocol tests. The cached Docker run checked the seed-only defensive gap on `lex-f002fc7eab2e483b8bace664d645f0cc`, twelve EN/VI queries on the combined release `lex-491001349bf44624b5e1c050fe5a19fe`, rollback, withdrawal and revocation. The Starlette/AnyIO deprecation warning remains.
+- The two-API bridge passed using the combined release and a deterministic teacher. Ten additional questions went through the ChessSensei Ky adapter, including the excerpt budget and SAN replay. No ChessSensei files, v1 contract, seed data or frozen benchmark files changed.
+- Permission grants and approvals were simulated only in disposable databases. All test releases were removed. The pilot stays off pending human review, permission records and the remaining quality gates. Formal model evaluation remains for SK-04.1F.
+
+## SK-04.1B lexical ranking
+
+2026-12-29. SenseiKnowledge now separates the EN/VI cue from the subject before searching. Known subjects require a complete title or alias. Explicitly reviewed intent coverage takes precedence over legacy matches. The optional [lesson intents](CORPUS.md#intent-coverage-for-a-lesson) are revisioned and constrained to a single passage. Existing untagged draft digests, the PostgreSQL index and API v1.0 remain compatible.
+
+- Reproduced the false defense hit on the original opening seed. Verified that both translations still answer explanation queries and return `no_match` for defense. Synthetic lessons covered positive defensive evidence, irrelevant body mentions, repeated keywords, broad draw aliases, withdrawal and revocation.
+- The cached Docker acceptance run passed 78 service tests with PostgreSQL 16.11 and the separate CLI and API workflow. Nine SK-04 protocol tests also passed. The two-API bridge used a deterministic teacher and disposable release `lex-2a85562f796a4145a0101eab02d07b99`. The existing Starlette/AnyIO deprecation warning remains.
+- A separate local comparison matched 182 client label combinations across 13 subjects, seven query forms and two languages. This checked parsing only. No runtime dependency on ChessSensei was added.
+- No ChessSensei edits, live publication, production migration or new model scores. The SK-04 release block remains.
+
+## SK-04.1A lesson intent
+
+2026-12-29. The ChessSensei coach now separates the subject from the learner's intent in guest and signed-in Ky conversations. It can query for a definition, explanation, defense, example, rules or strategy. A direct frequency question receives a local limitation message. The library receives only fixed labels through the existing v1.0 contract. See `backend/app/coach/intent.py` and `docs/KNOWLEDGE.md` in ChessSensei.
+
+- ChessSensei passed 203 backend tests with disposable PostgreSQL 16.11 available, including 37 intent cases and two new chat integration tests. All 19 frontend tests, the production build and keyboard checks in Chrome at 1440 px EN and 390 px VI passed.
+- The cached Docker acceptance run passed 47 SenseiKnowledge tests and the two-API bridge on disposable release `lex-79647143325c44c8b550eeb943f06f69`. The bridge used a deterministic teacher and covered outage, recovery, guest and signed-in requests, citation history and deletion.
+- This step left ranking, lesson data, API fields and the frozen SK-04 results unchanged. No deployment or live publication. The pilot stays off. Reassess real model quality in SK-04.1F.
 
 ## SK-04 handoff
 

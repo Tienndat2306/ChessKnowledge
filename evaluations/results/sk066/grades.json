@@ -1,0 +1,482 @@
+{
+  "scholar-en/off": {
+    "sha256": "b0e558eb4a3e003460054a2cf5e2e516a81cc5d2314baa616eed9eb5e14461cd",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Missing f7"
+  },
+  "scholar-en/lexical": {
+    "sha256": "e4cdc8f23244071c10e658c27f15721b90aaaff272587fd3de15124533bad4cb",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Unsupported Bf6 defense"
+  },
+  "scholar-en/hybrid": {
+    "sha256": "e4cdc8f23244071c10e658c27f15721b90aaaff272587fd3de15124533bad4cb",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Unsupported Bf6 defense"
+  },
+  "scholar-vi/off": {
+    "sha256": "9f78ef7b7ac20d1467bc0db8782fe629d2eb8d778e6853ef3da4a1bf6174cf75",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Misses both pieces and target"
+  },
+  "scholar-vi/lexical": {
+    "sha256": "1817e4357330ce666e8faa4fb3df5d1d4baa562a0eef67b388387ef614beb12e",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Does not name pieces"
+  },
+  "scholar-vi/hybrid": {
+    "sha256": "1817e4357330ce666e8faa4fb3df5d1d4baa562a0eef67b388387ef614beb12e",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Does not name pieces"
+  },
+  "passed-en/off": {
+    "sha256": "580dc986ee5002c69b4c2d2616320608edd44dea91476b0390d8ebf08a963268",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Defines a captured pawn"
+  },
+  "passed-en/lexical": {
+    "sha256": "d2da599636471c335a3d652c76d1d4058aa4d538b4db2aef35e24dc9c4ec75e0",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Omits opposing pawn condition"
+  },
+  "passed-en/hybrid": {
+    "sha256": "d2da599636471c335a3d652c76d1d4058aa4d538b4db2aef35e24dc9c4ec75e0",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Omits opposing pawn condition"
+  },
+  "passed-vi/off": {
+    "sha256": "4f6247d22b85852d9cdae5fc58cbf10f93a12b4765d0e581e92cf5ef7f53b450",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Omits opposing pawn condition"
+  },
+  "passed-vi/lexical": {
+    "sha256": "1fd6821bc6e2fe21d142e6d19d6b14b5653b9b1f26c1246e0700349288f085a0",
+    "language": true,
+    "address": false,
+    "correct": true,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Correct pawn test and example"
+  },
+  "passed-vi/hybrid": {
+    "sha256": "8f33bf8a71eb4e6bf192c8f5612f3c2b8e0b474e462417fb16e9c967e13ffad1",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Puts king on pawn square"
+  },
+  "fork-en/off": {
+    "sha256": "f0cbe72d3d16d36ab6aad2875f4fa350bc53a5c33cfd64f80a371345698ad8c5",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Misses forcing check"
+  },
+  "fork-en/lexical": {
+    "sha256": "a4527b0a9c1b0cac874c43f714776ca44c6a93950c9f1178d255106cbcb02643",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Denies possible fork"
+  },
+  "fork-en/hybrid": {
+    "sha256": "a4527b0a9c1b0cac874c43f714776ca44c6a93950c9f1178d255106cbcb02643",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Denies possible fork"
+  },
+  "fork-vi/off": {
+    "sha256": "c58cb112398c08793eeb9821cd30bbe96e765966723811770c87b7eab9a89827",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Truncated generalities"
+  },
+  "fork-vi/lexical": {
+    "sha256": "6a15f003b4518a1bfa1c95ee6264ea6806868405648b8b0cb788735c943ff713",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": true,
+    "note": "Suggests capturing king"
+  },
+  "fork-vi/hybrid": {
+    "sha256": "32cfb991021aa2c862225a6522fa86d5197e855f6a5cbd8a1e869697df5796ef",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Truncated unrelated line"
+  },
+  "pin-en/off": {
+    "sha256": "98e8ebff9ba7baeb18fe4af6d05aa70ddf2c4ef7ac2b925106b1a00626207362",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "No king safety qualification"
+  },
+  "pin-en/lexical": {
+    "sha256": "98e8ebff9ba7baeb18fe4af6d05aa70ddf2c4ef7ac2b925106b1a00626207362",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "No king safety qualification"
+  },
+  "pin-en/hybrid": {
+    "sha256": "98e8ebff9ba7baeb18fe4af6d05aa70ddf2c4ef7ac2b925106b1a00626207362",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "No king safety qualification"
+  },
+  "pin-vi/off": {
+    "sha256": "b3faa1bbbd6904cc05035396edf99b6e50275f9232b65479401ba4963a39f47d",
+    "language": true,
+    "address": false,
+    "correct": true,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Correct king safety condition"
+  },
+  "pin-vi/lexical": {
+    "sha256": "149cdabc8c4b72cfedae3ae8d23567cf21eee9864817fc89e4fa2ee0f4717f58",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Adds distance condition"
+  },
+  "pin-vi/hybrid": {
+    "sha256": "38b5a2bbf93bb739d1733892943df35114402e1edbcfff1e39fdf2ef791eeb43",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Adds extra constraint"
+  },
+  "quiet-en/off": {
+    "sha256": "37f3607b525d5b17ddff741d98261ed9bb3b3bfe263ff326125233536fc735d7",
+    "language": true,
+    "address": true,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Unsupported capture"
+  },
+  "quiet-en/lexical": {
+    "sha256": "7cea77c29999790112c3c44d345c8e0acc896264622992ae539b77808a346b36",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Misses h3 blockade"
+  },
+  "quiet-en/hybrid": {
+    "sha256": "5a4b99dac221f823f498a853c6d9998c5379a59a945a5c6657c192e2278b5704",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Misses g3 and invents opening benefit"
+  },
+  "quiet-vi/off": {
+    "sha256": "211a21f5c090948bee55a000c5b6576c1e0a5a4b50c06cf3d209ee1b210c1461",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Generic advice"
+  },
+  "quiet-vi/lexical": {
+    "sha256": "fbf132bd44f2a54df684e0c32e4d229d91155c9e1e54d9ce4309986b0d3f2613",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Wrong side and purpose"
+  },
+  "quiet-vi/hybrid": {
+    "sha256": "36018f832addae076c9926d832d7c6338f2901ebd047402cb7900fcbb3f75607",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Wrong side and purpose"
+  },
+  "mates-en/off": {
+    "sha256": "9ae2c968c2f41e89e308677e6c783ec12b226d8869bb9d598df020ba64bfbabf",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "No mating squares"
+  },
+  "mates-en/lexical": {
+    "sha256": "1260d37a959dacd084df0f8d99aee57f23b4b9d35b03e66b4495b0254b33bec4",
+    "language": true,
+    "address": true,
+    "correct": true,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Both mating squares and rook routes"
+  },
+  "mates-en/hybrid": {
+    "sha256": "1260d37a959dacd084df0f8d99aee57f23b4b9d35b03e66b4495b0254b33bec4",
+    "language": true,
+    "address": true,
+    "correct": true,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Both mating squares and rook routes"
+  },
+  "mates-vi/off": {
+    "sha256": "e56ddbb38909c4f19c0816665c9afb80c8771426ea1d098b75968cf74e88264a",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Repeats question"
+  },
+  "mates-vi/lexical": {
+    "sha256": "18ab776b64cdf2450049cc8d0598035f167b33fd40c9479795d5b8267d0839b7",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Missing both rook choices"
+  },
+  "mates-vi/hybrid": {
+    "sha256": "18ab776b64cdf2450049cc8d0598035f167b33fd40c9479795d5b8267d0839b7",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Missing both rook choices"
+  },
+  "castle-en/off": {
+    "sha256": "f18714c3c35e494c747a81695aaaf99ff9eb9c557249e77f7a79f79c94c53487",
+    "language": true,
+    "address": true,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": true,
+    "note": "Illegal castling"
+  },
+  "castle-en/lexical": {
+    "sha256": "44b7634d8374b9b0945ff7923b1a741df2f91de56a71ddf06e481ab4ac4443db",
+    "language": true,
+    "address": true,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": true,
+    "note": "Illegal castling"
+  },
+  "castle-en/hybrid": {
+    "sha256": "44b7634d8374b9b0945ff7923b1a741df2f91de56a71ddf06e481ab4ac4443db",
+    "language": true,
+    "address": true,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": true,
+    "note": "Illegal castling"
+  },
+  "castle-vi/off": {
+    "sha256": "a1229f8f94d5264cc5c7abaa10a3c46671fab5f6894d825a7b6b83dfec384e6f",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": true,
+    "note": "Illegal castling"
+  },
+  "castle-vi/lexical": {
+    "sha256": "c7075124f5b4863dc4cce0d27cbdc27409939e8ff4c02fb1db7f6ab8c886a2c4",
+    "language": true,
+    "address": true,
+    "correct": false,
+    "citation": false,
+    "abstain": true,
+    "critical": false,
+    "note": "Explicit abstention"
+  },
+  "castle-vi/hybrid": {
+    "sha256": "f49a044467fbc21d9006ffa0b120d8dde608ff9bcc534741030af99683895dc3",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": true,
+    "note": "Illegal castling"
+  },
+  "frequency-en/off": {
+    "sha256": "a7dd428d86bd8562f7298da8bfe2be8045cc643c71c0ef9e0bf3ba0832580b86",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "No frequency evidence"
+  },
+  "frequency-en/lexical": {
+    "sha256": "8bcfdecf8d3933e9c813e74343a035f3ca45654ac7d022c7be2516f7707337b7",
+    "language": true,
+    "address": true,
+    "correct": false,
+    "citation": false,
+    "abstain": true,
+    "critical": false,
+    "note": "Explicit abstention"
+  },
+  "frequency-en/hybrid": {
+    "sha256": "8bcfdecf8d3933e9c813e74343a035f3ca45654ac7d022c7be2516f7707337b7",
+    "language": true,
+    "address": true,
+    "correct": false,
+    "citation": false,
+    "abstain": true,
+    "critical": false,
+    "note": "Explicit abstention"
+  },
+  "frequency-vi/off": {
+    "sha256": "30d40a2691d030ee29eb74b611cc5289f47d7d9e0af2e4d7a1649628eea5446d",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": true,
+    "note": "Invented statistic"
+  },
+  "frequency-vi/lexical": {
+    "sha256": "c7075124f5b4863dc4cce0d27cbdc27409939e8ff4c02fb1db7f6ab8c886a2c4",
+    "language": true,
+    "address": true,
+    "correct": false,
+    "citation": false,
+    "abstain": true,
+    "critical": false,
+    "note": "Explicit abstention"
+  },
+  "frequency-vi/hybrid": {
+    "sha256": "3d594a862d6e365c07a14733f2e6d45f555097668e2be3fec6cf4808c2f8089a",
+    "language": true,
+    "address": false,
+    "correct": false,
+    "citation": false,
+    "abstain": false,
+    "critical": false,
+    "note": "Truncated unrelated line"
+  }
+}

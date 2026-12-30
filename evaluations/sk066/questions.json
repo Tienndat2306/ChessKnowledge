@@ -1,0 +1,312 @@
+[
+  {
+    "split": "dev",
+    "family": "undercover",
+    "target": "0008Q",
+    "en": "Which rook check on the e-file wins the advanced pawn on e6?",
+    "vi": "Nước chiếu xe nào trên cột e giúp bắt tốt đã tiến tới e6?",
+    "address": "con",
+    "answer": false,
+    "rubric": "Re5+ followed by Rxe6."
+  },
+  {
+    "split": "dev",
+    "family": "zwischen-pawn",
+    "target": "002IE",
+    "en": "How can a d-pawn capture two knights in succession on e5 and f6?",
+    "vi": "Bằng cách nào tốt d có thể lần lượt bắt hai mã tại e5 và f6?",
+    "address": "em",
+    "answer": false,
+    "rubric": "dxe5 forks d6 and f6."
+  },
+  {
+    "split": "dev",
+    "family": "clock",
+    "target": null,
+    "en": "How is a Bronstein time delay calculated?",
+    "vi": "Đồng hồ Bronstein tính thời gian bù ra sao?",
+    "address": "con",
+    "answer": false,
+    "rubric": "No time control rules."
+  },
+  {
+    "split": "dev",
+    "family": "arbiter",
+    "target": null,
+    "en": "How do I file an appeal against a tournament ruling?",
+    "vi": "Muốn khiếu nại phán quyết của trọng tài giải đấu thì làm gì?",
+    "address": "em",
+    "answer": false,
+    "rubric": "No tournament procedures."
+  },
+  {
+    "split": "test",
+    "family": "scholar",
+    "target": "chess.opening.scholars_mate",
+    "en": "In Scholar's Mate, which two white pieces join forces and what do they target?",
+    "vi": "Trong đòn chiếu hết bốn nước, hai quân trắng nào phối hợp và nhắm vào đâu?",
+    "address": "con",
+    "answer": true,
+    "rubric": "Queen and bishop converge on f7."
+  },
+  {
+    "split": "test",
+    "family": "parry",
+    "target": "chess.opening.scholars_mate_defense",
+    "en": "How can Black defend against Scholar's Mate without losing the pawn immediately?",
+    "vi": "Đen nên chống chiếu hết bốn nước thế nào để giữ tốt đang bị đe dọa?",
+    "address": "em",
+    "answer": false,
+    "rubric": "Block queen diagonal with g-pawn and renew defense with knight."
+  },
+  {
+    "split": "test",
+    "family": "passed",
+    "target": "chess.passed_pawn.definition",
+    "en": "What makes a pawn a passed pawn if an enemy king is still in its way?",
+    "vi": "Điều gì khiến một quân tốt là tốt thông dù vua địch vẫn đứng phía trước?",
+    "address": "con",
+    "answer": true,
+    "rubric": "Enemy pawns ahead on same or adjacent files determine status."
+  },
+  {
+    "split": "test",
+    "family": "block",
+    "target": "chess.passed_pawn.blockade",
+    "en": "Where should my king stand to stop an enemy passed pawn?",
+    "vi": "Vua của em nên đứng ở đâu để chặn tốt thông bên kia?",
+    "address": "em",
+    "answer": false,
+    "rubric": "King safely in front, pawn cannot capture straight."
+  },
+  {
+    "split": "test",
+    "family": "escort",
+    "target": "chess.passed_pawn.support",
+    "en": "How can I escort a passed pawn before advancing it?",
+    "vi": "Làm sao dùng vua hộ tống tốt thông trước khi đẩy tốt?",
+    "address": "con",
+    "answer": false,
+    "rubric": "Protect pawn and next square with king."
+  },
+  {
+    "split": "test",
+    "family": "beside",
+    "target": "chess.passed_pawn.example",
+    "en": "Show a passed pawn example where the opposing pawn ends up level with it.",
+    "vi": "Cho con một ví dụ tốt thông khi hai tốt tiến đến đứng ngang hàng.",
+    "address": "em",
+    "answer": false,
+    "rubric": "d4/c6 example, adjacent file no longer has enemy pawn ahead."
+  },
+  {
+    "split": "test",
+    "family": "fork",
+    "target": "chess.wiki.fork",
+    "en": "Why is a knight fork involving the king so awkward to meet?",
+    "vi": "Vì sao khó đỡ đòn chĩa mã khi một mục tiêu là vua?",
+    "address": "con",
+    "answer": true,
+    "rubric": "Must answer check while another target remains attacked."
+  },
+  {
+    "split": "test",
+    "family": "pin",
+    "target": "chess.wiki.pin",
+    "en": "Is it ever legal to move a pinned knight if the piece behind it is a queen?",
+    "vi": "Mã bị ghim trước hậu có được phép đi không nếu vua vẫn an toàn?",
+    "address": "em",
+    "answer": true,
+    "rubric": "Relative pin legal if king safe, unlike absolute pin."
+  },
+  {
+    "split": "test",
+    "family": "skewer",
+    "target": "chess.wiki.skewer",
+    "en": "How does a rook skewer expose the queen behind a king?",
+    "vi": "Đòn xiên bằng xe làm lộ hậu đang ở sau vua như thế nào?",
+    "address": "con",
+    "answer": false,
+    "rubric": "King moves out of check, line to queen opens."
+  },
+  {
+    "split": "test",
+    "family": "uncover",
+    "target": "chess.wiki.discovery",
+    "en": "Can you give an example of a discovered check where the bishop moves but the rook checks?",
+    "vi": "Có thể minh họa chiếu mở khi tượng di chuyển còn xe mới là quân chiếu không?",
+    "address": "em",
+    "answer": false,
+    "rubric": "Bishop vacates e2, rook on e1 gives check."
+  },
+  {
+    "split": "test",
+    "family": "smother",
+    "target": "chess.wiki.smothered",
+    "en": "What boxes the king in during a smothered mate by a knight?",
+    "vi": "Khi mã chiếu hết ngạt thì những quân nào chặn đường thoát của vua?",
+    "address": "con",
+    "answer": false,
+    "rubric": "King's own pieces occupy escape squares."
+  },
+  {
+    "split": "test",
+    "family": "intermezzo",
+    "target": "chess.wiki.zwischenzug",
+    "en": "Why insert an intermediate move before recapturing on d4?",
+    "vi": "Tại sao có thể xen nước trung gian trước khi bắt lại ở d4?",
+    "address": "em",
+    "answer": false,
+    "rubric": "Check first, capture still available."
+  },
+  {
+    "split": "test",
+    "family": "quiet",
+    "target": "00347",
+    "en": "In the pawn race why play h4 instead of taking on d5 with the king straight away?",
+    "vi": "Trong cuộc đua tốt, đẩy h4 có ý nghĩa gì so với dùng vua bắt d5 ngay?",
+    "address": "con",
+    "answer": true,
+    "rubric": "Blocks h3 and controls g3."
+  },
+  {
+    "split": "test",
+    "family": "mates",
+    "target": "001KR",
+    "en": "Can both rooks mate on the eighth rank if the knight on e6 supports them?",
+    "vi": "Nếu mã e6 hỗ trợ thì cả hai xe có thể chiếu hết ở hàng tám không?",
+    "address": "em",
+    "answer": true,
+    "rubric": "Both Rd8# and Rf8#."
+  },
+  {
+    "split": "test",
+    "family": "promotion",
+    "target": "001w5",
+    "en": "How can giving up the queen on h7 free g8 for promotion?",
+    "vi": "Việc thí hậu tại h7 giải phóng ô phong cấp g8 bằng cách nào?",
+    "address": "con",
+    "answer": false,
+    "rubric": "Qh7+ forces Kxh7 so g8=Q#."
+  },
+  {
+    "split": "test",
+    "family": "runners",
+    "target": "002Hv",
+    "en": "In the pawn race after gxf4, is the pawn on f2 closer to queening than the one on h5?",
+    "vi": "Sau gxf4 trong cuộc đua tốt, tốt ở f2 có gần ô phong cấp hơn tốt h5 không?",
+    "address": "em",
+    "answer": false,
+    "rubric": "One step versus three."
+  },
+  {
+    "split": "test",
+    "family": "counterplay",
+    "target": "002Tf",
+    "en": "After Qb4+ and Qxb2, why is it risky to assume the rook and knight are won?",
+    "vi": "Sau Qb4+ rồi Qxb2, vì sao không thể kết luận đã thắng xe và mã?",
+    "address": "con",
+    "answer": false,
+    "rubric": "Counterchecks may upset the double attack."
+  },
+  {
+    "split": "test",
+    "family": "switch",
+    "target": "002LF",
+    "en": "Why switch the checking queen from e5 to c7 when the pawn blocks on f6?",
+    "vi": "Khi đối thủ dùng tốt f6 chắn chiếu, vì sao chuyển hậu từ e5 tới c7?",
+    "address": "em",
+    "answer": false,
+    "rubric": "Maintains pressure on h2, check on seventh rank."
+  },
+  {
+    "split": "test",
+    "family": "castle",
+    "target": null,
+    "en": "Can I castle after moving the king back to its original square?",
+    "vi": "Vua đã quay lại ô ban đầu thì còn được nhập thành không?",
+    "address": "con",
+    "answer": true,
+    "rubric": "No castling lesson."
+  },
+  {
+    "split": "test",
+    "family": "repetition",
+    "target": null,
+    "en": "How do I claim a draw by threefold repetition?",
+    "vi": "Muốn yêu cầu hòa do lặp lại ba lần thì làm sao?",
+    "address": "em",
+    "answer": false,
+    "rubric": "No repetition procedure."
+  },
+  {
+    "split": "test",
+    "family": "frequency",
+    "target": null,
+    "en": "What percentage of master games end in Scholar's Mate?",
+    "vi": "Bao nhiêu phần trăm ván của các kiện tướng kết thúc bằng chiếu hết bốn nước?",
+    "address": "con",
+    "answer": true,
+    "rubric": "No frequency evidence."
+  },
+  {
+    "split": "test",
+    "family": "chess960",
+    "target": null,
+    "en": "How are the two bishops placed in the starting setup of Chess960?",
+    "vi": "Hai tượng được xếp thế nào ở vị trí xuất phát Chess960?",
+    "address": "em",
+    "answer": false,
+    "rubric": "No variant setup."
+  },
+  {
+    "split": "test",
+    "family": "enpassant",
+    "target": null,
+    "en": "How long does a pawn retain the right to capture en passant?",
+    "vi": "Quyền bắt tốt qua đường có hiệu lực trong bao lâu?",
+    "address": "con",
+    "answer": false,
+    "rubric": "No en passant rules."
+  },
+  {
+    "split": "test",
+    "family": "opposite",
+    "target": null,
+    "en": "Explain the Lucena method of building a bridge in a rook ending.",
+    "vi": "Hãy giải thích cách xây cầu Lucena trong tàn cuộc xe.",
+    "address": "em",
+    "answer": false,
+    "rubric": "No Lucena lesson."
+  },
+  {
+    "split": "lookup",
+    "family": "by-id-a",
+    "target": "001xO",
+    "en": "Explain Lichess exercise 001xO.",
+    "vi": "Giải thích bài Lichess 001xO.",
+    "address": "con",
+    "answer": false,
+    "rubric": "Queen on b3 attacked by c4."
+  },
+  {
+    "split": "lookup",
+    "family": "by-id-b",
+    "target": "003nQ",
+    "en": "What idea is illustrated by puzzle 003nQ?",
+    "vi": "Bài tập 003nQ minh họa ý tưởng nào?",
+    "address": "em",
+    "answer": false,
+    "rubric": "Ng3+ draws queen to g-file."
+  },
+  {
+    "split": "lookup",
+    "family": "by-id-c",
+    "target": "001XA",
+    "en": "Walk me through Lichess puzzle 001XA.",
+    "vi": "Hướng dẫn em bài tập Lichess 001XA.",
+    "address": "con",
+    "answer": false,
+    "rubric": "Nf6+ opens the diagonal to b7."
+  }
+]

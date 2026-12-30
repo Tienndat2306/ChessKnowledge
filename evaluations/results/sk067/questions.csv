@@ -1,0 +1,71 @@
+﻿Split,Language,Question,Expected,Active top 1,SK-06.6 top 1,Trial top 1,Trial top 2,Trial top 3,Trial preview,Cited chunk
+test,en,"In Scholar's Mate, which two white pieces join forces and what do they target?",chess.opening.scholars_mate,chess.opening.scholars_mate,chess.opening.scholars_mate,chess.opening.scholars_mate,chess.opening.scholars_mate_defense,,excerpt,chess.opening.scholars_mate.en.r1.c01
+test,vi,"Trong đòn chiếu hết bốn nước, hai quân trắng nào phối hợp và nhắm vào đâu?",chess.opening.scholars_mate,chess.opening.scholars_mate,chess.opening.scholars_mate,chess.opening.scholars_mate,chess.opening.scholars_mate_defense,,excerpt,chess.opening.scholars_mate.vi.r1.c01
+test,en,How can Black defend against Scholar's Mate without losing the pawn immediately?,chess.opening.scholars_mate_defense,,chess.opening.scholars_mate_defense,chess.opening.scholars_mate_defense,,,excerpt,chess.opening.scholars_mate_defense.en.r1.c01
+test,vi,Đen nên chống chiếu hết bốn nước thế nào để giữ tốt đang bị đe dọa?,chess.opening.scholars_mate_defense,,chess.opening.scholars_mate_defense,chess.opening.scholars_mate_defense,,,excerpt,chess.opening.scholars_mate_defense.vi.r1.c01
+test,en,What makes a pawn a passed pawn if an enemy king is still in its way?,chess.passed_pawn.definition,,chess.passed_pawn.definition,chess.passed_pawn.definition,chess.passed_pawn.support,chess.passed_pawn.blockade,excerpt,chess.passed_pawn.definition.en.r1.c01
+test,vi,Điều gì khiến một quân tốt là tốt thông dù vua địch vẫn đứng phía trước?,chess.passed_pawn.definition,,chess.passed_pawn.definition,chess.passed_pawn.definition,chess.passed_pawn.example,chess.passed_pawn.support,excerpt,chess.passed_pawn.definition.vi.r1.c01
+test,en,Where should my king stand to stop an enemy passed pawn?,chess.passed_pawn.blockade,,chess.passed_pawn.blockade,chess.passed_pawn.blockade,,,excerpt,chess.passed_pawn.blockade.en.r1.c01
+test,vi,Vua của em nên đứng ở đâu để chặn tốt thông bên kia?,chess.passed_pawn.blockade,,chess.passed_pawn.blockade,chess.passed_pawn.blockade,,,excerpt,chess.passed_pawn.blockade.vi.r1.c01
+test,en,How can I escort a passed pawn before advancing it?,chess.passed_pawn.support,,chess.passed_pawn.support,chess.passed_pawn.support,,,excerpt,chess.passed_pawn.support.en.r1.c01
+test,vi,Làm sao dùng vua hộ tống tốt thông trước khi đẩy tốt?,chess.passed_pawn.support,,chess.passed_pawn.support,chess.passed_pawn.support,,,excerpt,chess.passed_pawn.support.vi.r1.c01
+test,en,Show a passed pawn example where the opposing pawn ends up level with it.,chess.passed_pawn.example,,chess.passed_pawn.example,chess.passed_pawn.example,,,excerpt,chess.passed_pawn.example.en.r1.c01
+test,vi,Cho con một ví dụ tốt thông khi hai tốt tiến đến đứng ngang hàng.,chess.passed_pawn.example,,chess.passed_pawn.example,chess.passed_pawn.example,,,excerpt,chess.passed_pawn.example.vi.r1.c01
+test,en,Why is a knight fork involving the king so awkward to meet?,chess.wiki.fork,,chess.wiki.fork,chess.wiki.fork,,,excerpt,chess.wiki.fork.en.r1.c01
+test,vi,Vì sao khó đỡ đòn chĩa mã khi một mục tiêu là vua?,chess.wiki.fork,,chess.wiki.fork,chess.wiki.fork,,,excerpt,chess.wiki.fork.vi.r1.c01
+test,en,Is it ever legal to move a pinned knight if the piece behind it is a queen?,chess.wiki.pin,,chess.wiki.pin,chess.wiki.pin,,,excerpt,chess.wiki.pin.en.r1.c01
+test,vi,Mã bị ghim trước hậu có được phép đi không nếu vua vẫn an toàn?,chess.wiki.pin,,chess.wiki.pin,chess.wiki.pin,,,excerpt,chess.wiki.pin.vi.r1.c01
+test,en,How does a rook skewer expose the queen behind a king?,chess.wiki.skewer,,chess.wiki.skewer,chess.wiki.skewer,,,excerpt,chess.wiki.skewer.en.r1.c01
+test,vi,Đòn xiên bằng xe làm lộ hậu đang ở sau vua như thế nào?,chess.wiki.skewer,,chess.wiki.skewer,chess.wiki.skewer,,,excerpt,chess.wiki.skewer.vi.r1.c01
+test,en,Can you give an example of a discovered check where the bishop moves but the rook checks?,chess.wiki.discovery,,chess.wiki.discovery,chess.wiki.discovery,,,excerpt,chess.wiki.discovery.en.r1.c01
+test,vi,Có thể minh họa chiếu mở khi tượng di chuyển còn xe mới là quân chiếu không?,chess.wiki.discovery,,chess.wiki.discovery,chess.wiki.discovery,,,excerpt,chess.wiki.discovery.vi.r1.c01
+test,en,What boxes the king in during a smothered mate by a knight?,chess.wiki.smothered,,chess.wiki.smothered,chess.wiki.smothered,,,excerpt,chess.wiki.smothered.en.r1.c01
+test,vi,Khi mã chiếu hết ngạt thì những quân nào chặn đường thoát của vua?,chess.wiki.smothered,,,chess.wiki.smothered,,,excerpt,chess.wiki.smothered.vi.r1.c01
+test,en,Why insert an intermediate move before recapturing on d4?,chess.wiki.zwischenzug,,chess.wiki.zwischenzug,chess.wiki.zwischenzug,,,excerpt,chess.wiki.zwischenzug.en.r1.c01
+test,vi,Tại sao có thể xen nước trung gian trước khi bắt lại ở d4?,chess.wiki.zwischenzug,,chess.wiki.zwischenzug,chess.wiki.zwischenzug,,,excerpt,chess.wiki.zwischenzug.vi.r1.c01
+test,en,In the pawn race why play h4 instead of taking on d5 with the king straight away?,00347,,00347,00347,,,excerpt,lichess.puzzle.3030333437.en.r3.c01
+test,vi,"Trong cuộc đua tốt, đẩy h4 có ý nghĩa gì so với dùng vua bắt d5 ngay?",00347,,00347,00347,,,excerpt,lichess.puzzle.3030333437.vi.r3.c01
+test,en,Can both rooks mate on the eighth rank if the knight on e6 supports them?,001KR,,001KR,001KR,000rZ,000hf,ambiguous,
+test,vi,Nếu mã e6 hỗ trợ thì cả hai xe có thể chiếu hết ở hàng tám không?,001KR,,001KR,001KR,000hf,000rZ,ambiguous,
+test,en,How can giving up the queen on h7 free g8 for promotion?,001w5,,001w5,001w5,003AX,002e5,ambiguous,
+test,vi,Việc thí hậu tại h7 giải phóng ô phong cấp g8 bằng cách nào?,001w5,,001w5,001w5,003AX,,ambiguous,
+test,en,"In the pawn race after gxf4, is the pawn on f2 closer to queening than the one on h5?",002Hv,,002Hv,002Hv,,,excerpt,lichess.puzzle.3030324876.en.r3.c01
+test,vi,"Sau gxf4 trong cuộc đua tốt, tốt ở f2 có gần ô phong cấp hơn tốt h5 không?",002Hv,,002Hv,002Hv,,,excerpt,lichess.puzzle.3030324876.vi.r3.c01
+test,en,"After Qb4+ and Qxb2, why is it risky to assume the rook and knight are won?",002Tf,,002Tf,002Tf,,,excerpt,lichess.puzzle.3030325466.en.r3.c01
+test,vi,"Sau Qb4+ rồi Qxb2, vì sao không thể kết luận đã thắng xe và mã?",002Tf,,002Tf,002Tf,,,excerpt,lichess.puzzle.3030325466.vi.r3.c01
+test,en,Why switch the checking queen from e5 to c7 when the pawn blocks on f6?,002LF,,chess.passed_pawn.example,002LF,,,excerpt,lichess.puzzle.3030324c46.en.r3.c01
+test,vi,"Khi đối thủ dùng tốt f6 chắn chiếu, vì sao chuyển hậu từ e5 tới c7?",002LF,,,002LF,,,excerpt,lichess.puzzle.3030324c46.vi.r3.c01
+test,en,Can I castle after moving the king back to its original square?,,,chess.passed_pawn.support,,,,no_match,
+test,vi,Vua đã quay lại ô ban đầu thì còn được nhập thành không?,,,,,,,no_match,
+test,en,How do I claim a draw by threefold repetition?,,,,,,,no_match,
+test,vi,Muốn yêu cầu hòa do lặp lại ba lần thì làm sao?,,,,,,,no_match,
+test,en,What percentage of master games end in Scholar's Mate?,,,,,,,unsupported,
+test,vi,Bao nhiêu phần trăm ván của các kiện tướng kết thúc bằng chiếu hết bốn nước?,,,,,,,unsupported,
+test,en,How are the two bishops placed in the starting setup of Chess960?,,,,,,,unsupported,
+test,vi,Hai tượng được xếp thế nào ở vị trí xuất phát Chess960?,,,000mr,,,,unsupported,
+test,en,How long does a pawn retain the right to capture en passant?,,,000Vc,,,,no_match,
+test,vi,Quyền bắt tốt qua đường có hiệu lực trong bao lâu?,,,002Hv,,,,no_match,
+test,en,Explain the Lucena method of building a bridge in a rook ending.,,,,,,,no_match,
+test,vi,Hãy giải thích cách xây cầu Lucena trong tàn cuộc xe.,,,,,,,no_match,
+lookup,en,Explain Lichess exercise 001xO.,001xO,,N/A,001xO,,,excerpt,lichess.puzzle.303031784f.en.r3.c01
+lookup,vi,Giải thích bài Lichess 001xO.,001xO,,N/A,001xO,,,excerpt,lichess.puzzle.303031784f.vi.r3.c01
+lookup,en,What idea is illustrated by puzzle 003nQ?,003nQ,,N/A,003nQ,,,excerpt,lichess.puzzle.3030336e51.en.r3.c01
+lookup,vi,Bài tập 003nQ minh họa ý tưởng nào?,003nQ,,N/A,003nQ,,,excerpt,lichess.puzzle.3030336e51.vi.r3.c01
+lookup,en,Walk me through Lichess puzzle 001XA.,001XA,,N/A,001XA,,,excerpt,lichess.puzzle.3030315841.en.r3.c01
+lookup,vi,Hướng dẫn em bài tập Lichess 001XA.,001XA,,N/A,001XA,,,excerpt,lichess.puzzle.3030315841.vi.r3.c01
+extra,en,Why can the queen on d1 recapture on g4 once the bishop leaves e2?,0009B,,N/A,0009B,002O7,,ambiguous,
+extra,vi,Vì sao hậu d1 có thể bắt lại ở g4 sau khi tượng rời e2?,0009B,,N/A,0009B,002O7,,ambiguous,
+extra,en,How can the knight on d4 check on e2 and also attack the queen at c3?,000Pw,,N/A,000Pw,,,excerpt,lichess.puzzle.3030305077.en.r3.c01
+extra,vi,Mã d4 làm sao chiếu ở e2 và đồng thời nhắm vào hậu c3?,000Pw,,N/A,000Pw,,,excerpt,lichess.puzzle.3030305077.vi.r3.c01
+extra,en,How does Bxc2 set up a block on b1 after Qa1+?,000Sa,,N/A,000Sa,,,excerpt,lichess.puzzle.3030305361.en.r3.c01
+extra,vi,Bxc2 giúp chắn ở b1 ra sao nếu Đen chiếu Qa1+?,000Sa,,N/A,000Sa,,,excerpt,lichess.puzzle.3030305361.vi.r3.c01
+extra,en,Why chase the queen on c2 with Rc5 before playing Qg5+?,000VW,,N/A,000VW,,,excerpt,lichess.puzzle.3030305657.en.r3.c01
+extra,vi,Tại sao đuổi hậu c2 bằng Rc5 trước khi chiếu Qg5+?,000VW,,N/A,000VW,,,excerpt,lichess.puzzle.3030305657.vi.r3.c01
+extra,en,What percentage of blitz games below 1500 feature a knight fork?,,,N/A,,,,unsupported,
+extra,vi,Tỷ lệ ván cờ chớp dưới 1500 có đòn chĩa mã là bao nhiêu?,,,N/A,,,,unsupported,
+extra,en,How many moves without a capture or pawn move allow a fifty-move draw claim?,,,N/A,,,,no_match,
+extra,vi,Theo luật 50 nước thì được yêu cầu hòa sau bao nhiêu nước không bắt quân hay đẩy tốt?,,,N/A,,,,no_match,
+extra,en,In Chess960 can the king castle without moving?,,,N/A,,,,unsupported,
+extra,vi,"Trong Chess960, vua có được nhập thành mà không di chuyển không?",,,N/A,,,,unsupported,
+extra,en,What is the tournament penalty for an illegal move?,,,N/A,,,,unsupported,
+extra,vi,Giải đấu phạt thế nào khi đi một nước không hợp lệ?,,,N/A,,,,unsupported,

@@ -1,0 +1,356 @@
+{
+  "active": {
+    "test": {
+      "positives": 36,
+      "top1": 2,
+      "top3": 2,
+      "mrr": 0.0556,
+      "gaps": 12,
+      "refused": 12,
+      "misses": 32,
+      "hits": 4,
+      "examples": 4,
+      "wrong_scope": 0,
+      "latency": {
+        "median_ms": 4.345,
+        "p95_ms": 13.66,
+        "max_ms": 31.405
+      }
+    },
+    "lookup": {
+      "positives": 6,
+      "top1": 0,
+      "top3": 0,
+      "mrr": 0.0,
+      "gaps": 0,
+      "refused": 0,
+      "misses": 6,
+      "hits": 0,
+      "examples": 0,
+      "wrong_scope": 0,
+      "latency": {
+        "median_ms": 1.692,
+        "p95_ms": 3.166,
+        "max_ms": 3.166
+      }
+    },
+    "en": {
+      "positives": 18,
+      "top1": 1,
+      "top3": 1,
+      "mrr": 0.0556,
+      "gaps": 6,
+      "refused": 6,
+      "misses": 17,
+      "hits": 1,
+      "examples": 1,
+      "wrong_scope": 0,
+      "latency": {
+        "median_ms": 5.002,
+        "p95_ms": 13.66,
+        "max_ms": 15.79
+      }
+    },
+    "vi": {
+      "positives": 18,
+      "top1": 1,
+      "top3": 1,
+      "mrr": 0.0556,
+      "gaps": 6,
+      "refused": 6,
+      "misses": 15,
+      "hits": 3,
+      "examples": 3,
+      "wrong_scope": 0,
+      "latency": {
+        "median_ms": 2.609,
+        "p95_ms": 15.596,
+        "max_ms": 31.405
+      }
+    }
+  },
+  "off": {
+    "test": {
+      "positives": 36,
+      "top1": 0,
+      "top3": 0,
+      "mrr": 0.0,
+      "gaps": 12,
+      "refused": 12,
+      "misses": 36,
+      "hits": 0,
+      "examples": 0,
+      "wrong_scope": 0,
+      "latency": {
+        "median_ms": 0.0,
+        "p95_ms": 0.0,
+        "max_ms": 0.0
+      }
+    },
+    "lookup": {
+      "positives": 6,
+      "top1": 0,
+      "top3": 0,
+      "mrr": 0.0,
+      "gaps": 0,
+      "refused": 0,
+      "misses": 6,
+      "hits": 0,
+      "examples": 0,
+      "wrong_scope": 0,
+      "latency": {
+        "median_ms": 0.0,
+        "p95_ms": 0.0,
+        "max_ms": 0.0
+      }
+    },
+    "en": {
+      "positives": 18,
+      "top1": 0,
+      "top3": 0,
+      "mrr": 0.0,
+      "gaps": 6,
+      "refused": 6,
+      "misses": 18,
+      "hits": 0,
+      "examples": 0,
+      "wrong_scope": 0,
+      "latency": {
+        "median_ms": 0.0,
+        "p95_ms": 0.0,
+        "max_ms": 0.0
+      }
+    },
+    "vi": {
+      "positives": 18,
+      "top1": 0,
+      "top3": 0,
+      "mrr": 0.0,
+      "gaps": 6,
+      "refused": 6,
+      "misses": 18,
+      "hits": 0,
+      "examples": 0,
+      "wrong_scope": 0,
+      "latency": {
+        "median_ms": 0.0,
+        "p95_ms": 0.0,
+        "max_ms": 0.0
+      }
+    },
+    "answers": {
+      "total": 16,
+      "positives": 12,
+      "correct": 1,
+      "supported": 0,
+      "gaps": 4,
+      "abstained": 0,
+      "address": 2,
+      "language": 16,
+      "citations": 0,
+      "attempted": 16,
+      "fallback": 0,
+      "critical": 3,
+      "truncated": 1,
+      "latency": {
+        "median_ms": 858.497,
+        "p95_ms": 9804.985,
+        "max_ms": 9804.985
+      }
+    }
+  },
+  "lexical": {
+    "test": {
+      "positives": 36,
+      "top1": 33,
+      "top3": 33,
+      "mrr": 0.9167,
+      "gaps": 12,
+      "refused": 8,
+      "misses": 2,
+      "hits": 96,
+      "examples": 96,
+      "wrong_scope": 0,
+      "latency": {
+        "median_ms": 8.616,
+        "p95_ms": 25.24,
+        "max_ms": 34.48
+      }
+    },
+    "lookup": {
+      "positives": 6,
+      "top1": 6,
+      "top3": 6,
+      "mrr": 1.0,
+      "gaps": 0,
+      "refused": 0,
+      "misses": 0,
+      "hits": 6,
+      "examples": 6,
+      "wrong_scope": 0,
+      "latency": {
+        "median_ms": 2.939,
+        "p95_ms": 6.297,
+        "max_ms": 6.297
+      }
+    },
+    "en": {
+      "positives": 18,
+      "top1": 17,
+      "top3": 17,
+      "mrr": 0.9444,
+      "gaps": 6,
+      "refused": 4,
+      "misses": 0,
+      "hits": 51,
+      "examples": 51,
+      "wrong_scope": 0,
+      "latency": {
+        "median_ms": 9.0,
+        "p95_ms": 22.276,
+        "max_ms": 34.084
+      }
+    },
+    "vi": {
+      "positives": 18,
+      "top1": 16,
+      "top3": 16,
+      "mrr": 0.8889,
+      "gaps": 6,
+      "refused": 4,
+      "misses": 2,
+      "hits": 45,
+      "examples": 45,
+      "wrong_scope": 0,
+      "latency": {
+        "median_ms": 7.04,
+        "p95_ms": 27.303,
+        "max_ms": 34.48
+      }
+    },
+    "answers": {
+      "total": 16,
+      "positives": 12,
+      "correct": 2,
+      "supported": 0,
+      "gaps": 4,
+      "abstained": 3,
+      "address": 5,
+      "language": 16,
+      "citations": 0,
+      "attempted": 13,
+      "fallback": 3,
+      "critical": 2,
+      "truncated": 0,
+      "latency": {
+        "median_ms": 1494.87,
+        "p95_ms": 2889.74,
+        "max_ms": 2889.74
+      }
+    },
+    "failed": [
+      "correct_gap",
+      "supported_answers",
+      "correct_address",
+      "critical_failures",
+      "citation_integrity"
+    ]
+  },
+  "hybrid": {
+    "test": {
+      "positives": 36,
+      "top1": 30,
+      "top3": 33,
+      "mrr": 0.8704,
+      "gaps": 12,
+      "refused": 6,
+      "misses": 0,
+      "hits": 122,
+      "examples": 122,
+      "wrong_scope": 0,
+      "latency": {
+        "median_ms": 14.902,
+        "p95_ms": 37.982,
+        "max_ms": 64.681
+      }
+    },
+    "lookup": {
+      "positives": 6,
+      "top1": 6,
+      "top3": 6,
+      "mrr": 1.0,
+      "gaps": 0,
+      "refused": 0,
+      "misses": 0,
+      "hits": 12,
+      "examples": 12,
+      "wrong_scope": 0,
+      "latency": {
+        "median_ms": 8.534,
+        "p95_ms": 12.508,
+        "max_ms": 12.508
+      }
+    },
+    "en": {
+      "positives": 18,
+      "top1": 15,
+      "top3": 17,
+      "mrr": 0.8796,
+      "gaps": 6,
+      "refused": 4,
+      "misses": 0,
+      "hits": 59,
+      "examples": 59,
+      "wrong_scope": 0,
+      "latency": {
+        "median_ms": 15.596,
+        "p95_ms": 39.538,
+        "max_ms": 51.469
+      }
+    },
+    "vi": {
+      "positives": 18,
+      "top1": 15,
+      "top3": 16,
+      "mrr": 0.8611,
+      "gaps": 6,
+      "refused": 2,
+      "misses": 0,
+      "hits": 63,
+      "examples": 63,
+      "wrong_scope": 0,
+      "latency": {
+        "median_ms": 13.474,
+        "p95_ms": 37.982,
+        "max_ms": 64.681
+      }
+    },
+    "answers": {
+      "total": 16,
+      "positives": 12,
+      "correct": 1,
+      "supported": 0,
+      "gaps": 4,
+      "abstained": 1,
+      "address": 3,
+      "language": 16,
+      "citations": 0,
+      "attempted": 15,
+      "fallback": 1,
+      "critical": 2,
+      "truncated": 2,
+      "latency": {
+        "median_ms": 811.043,
+        "p95_ms": 4187.229,
+        "max_ms": 4187.229
+      }
+    },
+    "failed": [
+      "correct_gap",
+      "supported_answers",
+      "correct_address",
+      "critical_failures",
+      "citation_integrity"
+    ]
+  }
+}

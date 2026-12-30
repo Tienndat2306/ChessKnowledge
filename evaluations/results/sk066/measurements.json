@@ -1,0 +1,4166 @@
+{
+  "calibration": {
+    "cutoff": 0.84,
+    "scores": [
+      {
+        "cutoff": 0.78,
+        "recall": 3,
+        "top": 3,
+        "false": 4
+      },
+      {
+        "cutoff": 0.8,
+        "recall": 3,
+        "top": 3,
+        "false": 3
+      },
+      {
+        "cutoff": 0.82,
+        "recall": 3,
+        "top": 3,
+        "false": 0
+      },
+      {
+        "cutoff": 0.84,
+        "recall": 3,
+        "top": 3,
+        "false": 0
+      },
+      {
+        "cutoff": 0.86,
+        "recall": 2,
+        "top": 2,
+        "false": 0
+      },
+      {
+        "cutoff": 0.88,
+        "recall": 1,
+        "top": 1,
+        "false": 0
+      },
+      {
+        "cutoff": 0.9,
+        "recall": 0,
+        "top": 0,
+        "false": 0
+      },
+      {
+        "cutoff": 0.92,
+        "recall": 0,
+        "top": 0,
+        "false": 0
+      },
+      {
+        "cutoff": 0.94,
+        "recall": 0,
+        "top": 0,
+        "false": 0
+      },
+      {
+        "cutoff": 0.96,
+        "recall": 0,
+        "top": 0,
+        "false": 0
+      },
+      {
+        "cutoff": 1.01,
+        "recall": 0,
+        "top": 0,
+        "false": 0
+      }
+    ]
+  },
+  "rows": {
+    "undercover-en": {
+      "active": {
+        "ms": [
+          11.702,
+          7.558,
+          6.862
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          14.087,
+          14.718,
+          13.035
+        ],
+        "ids": [
+          "chess.passed_pawn.example",
+          "lichess.puzzle.3030324473",
+          "lichess.puzzle.3030313850"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          31.346,
+          24.723,
+          23.667
+        ],
+        "ids": [
+          "lichess.puzzle.3030313850",
+          "chess.passed_pawn.example",
+          "lichess.puzzle.3030303851"
+        ]
+      }
+    },
+    "undercover-vi": {
+      "active": {
+        "ms": [
+          10.558,
+          10.887,
+          13.982
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          13.346,
+          16.042,
+          13.48
+        ],
+        "ids": [
+          "lichess.puzzle.3030313850",
+          "lichess.puzzle.3030316f6d",
+          "lichess.puzzle.3030325833"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          21.95,
+          21.401,
+          22.341
+        ],
+        "ids": [
+          "lichess.puzzle.3030313850",
+          "lichess.puzzle.3030327656",
+          "lichess.puzzle.3030316f6d"
+        ]
+      }
+    },
+    "zwischen-pawn-en": {
+      "active": {
+        "ms": [
+          11.167,
+          8.535,
+          9.27
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          7.95,
+          9.532,
+          9.416
+        ],
+        "ids": [
+          "chess.passed_pawn.example",
+          "lichess.puzzle.3030305663",
+          "lichess.puzzle.3030306f33"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          19.513,
+          14.952,
+          18.386
+        ],
+        "ids": [
+          "chess.passed_pawn.example",
+          "lichess.puzzle.3030324945",
+          "lichess.puzzle.3030305663"
+        ]
+      }
+    },
+    "zwischen-pawn-vi": {
+      "active": {
+        "ms": [
+          24.382,
+          17.018,
+          15.852
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          17.743,
+          20.104,
+          29.267
+        ],
+        "ids": [
+          "lichess.puzzle.3030305663",
+          "lichess.puzzle.3030324876",
+          "lichess.puzzle.3030306f33"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          24.963,
+          26.06,
+          23.969
+        ],
+        "ids": [
+          "lichess.puzzle.3030305663",
+          "lichess.puzzle.3030324945",
+          "lichess.puzzle.3030324876"
+        ]
+      }
+    },
+    "clock-en": {
+      "active": {
+        "ms": [
+          2.565,
+          4.435,
+          4.331
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          1.507,
+          1.369,
+          1.505
+        ],
+        "ids": []
+      },
+      "hybrid": {
+        "ms": [
+          6.271,
+          7.12,
+          7.837
+        ],
+        "ids": []
+      }
+    },
+    "clock-vi": {
+      "active": {
+        "ms": [
+          6.718,
+          5.988,
+          7.949
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          4.583,
+          5.582,
+          5.705
+        ],
+        "ids": [
+          "lichess.puzzle.3030316b47",
+          "lichess.puzzle.303031784f",
+          "lichess.puzzle.303030724f"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          10.071,
+          47.765,
+          21.495
+        ],
+        "ids": [
+          "lichess.puzzle.3030316b47",
+          "lichess.puzzle.303031784f",
+          "lichess.puzzle.303030724f"
+        ]
+      }
+    },
+    "arbiter-en": {
+      "active": {
+        "ms": [
+          1.472,
+          1.062,
+          1.146
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          1.206,
+          1.184,
+          0.97
+        ],
+        "ids": []
+      },
+      "hybrid": {
+        "ms": [
+          8.79,
+          6.555,
+          7.114
+        ],
+        "ids": []
+      }
+    },
+    "arbiter-vi": {
+      "active": {
+        "ms": [
+          7.2,
+          8.51,
+          6.686
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          7.872,
+          7.676,
+          11.181
+        ],
+        "ids": [
+          "lichess.puzzle.303031614b",
+          "lichess.puzzle.3030336d64",
+          "lichess.puzzle.3030303038"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          17.734,
+          18.775,
+          17.735
+        ],
+        "ids": [
+          "lichess.puzzle.303031614b",
+          "lichess.puzzle.3030336d64",
+          "lichess.puzzle.3030303038"
+        ]
+      }
+    },
+    "scholar-en": {
+      "active": {
+        "ms": [
+          3.561,
+          1.995,
+          1.49
+        ],
+        "ids": [
+          "chess.opening.scholars_mate"
+        ]
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          4.787,
+          1.894,
+          1.884
+        ],
+        "ids": [
+          "chess.opening.scholars_mate",
+          "chess.opening.scholars_mate_defense"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          13.228,
+          12.255,
+          9.384
+        ],
+        "ids": [
+          "chess.opening.scholars_mate",
+          "chess.opening.scholars_mate_defense"
+        ]
+      }
+    },
+    "scholar-vi": {
+      "active": {
+        "ms": [
+          1.233,
+          1.12,
+          1.106
+        ],
+        "ids": [
+          "chess.opening.scholars_mate"
+        ]
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          2.11,
+          1.637,
+          1.405
+        ],
+        "ids": [
+          "chess.opening.scholars_mate",
+          "chess.opening.scholars_mate_defense"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          12.404,
+          9.886,
+          14.987
+        ],
+        "ids": [
+          "chess.opening.scholars_mate",
+          "lichess.puzzle.3030316372",
+          "chess.opening.scholars_mate_defense"
+        ]
+      }
+    },
+    "parry-en": {
+      "active": {
+        "ms": [
+          1.478,
+          1.04,
+          1.072
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          1.497,
+          1.748,
+          1.572
+        ],
+        "ids": [
+          "chess.opening.scholars_mate_defense"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          14.117,
+          10.338,
+          12.292
+        ],
+        "ids": [
+          "chess.opening.scholars_mate_defense",
+          "lichess.puzzle.3030316f6d",
+          "lichess.puzzle.3030305a6f"
+        ]
+      }
+    },
+    "parry-vi": {
+      "active": {
+        "ms": [
+          0.922,
+          1.171,
+          1.13
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          1.315,
+          1.229,
+          1.21
+        ],
+        "ids": [
+          "chess.opening.scholars_mate_defense"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          7.548,
+          6.979,
+          6.83
+        ],
+        "ids": [
+          "chess.opening.scholars_mate_defense",
+          "lichess.puzzle.3030325466",
+          "lichess.puzzle.3030336a62"
+        ]
+      }
+    },
+    "passed-en": {
+      "active": {
+        "ms": [
+          0.899,
+          0.753,
+          0.906
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          1.925,
+          2.16,
+          1.714
+        ],
+        "ids": [
+          "chess.passed_pawn.definition",
+          "chess.passed_pawn.support",
+          "chess.passed_pawn.blockade"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          7.778,
+          10.037,
+          16.61
+        ],
+        "ids": [
+          "chess.passed_pawn.definition",
+          "lichess.puzzle.3030303851",
+          "chess.passed_pawn.support"
+        ]
+      }
+    },
+    "passed-vi": {
+      "active": {
+        "ms": [
+          1.185,
+          1.122,
+          0.942
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          1.857,
+          1.91,
+          2.05
+        ],
+        "ids": [
+          "chess.passed_pawn.definition",
+          "chess.passed_pawn.example",
+          "chess.passed_pawn.support"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          13.992,
+          9.324,
+          12.283
+        ],
+        "ids": [
+          "chess.passed_pawn.definition",
+          "lichess.puzzle.3030313850",
+          "chess.passed_pawn.example"
+        ]
+      }
+    },
+    "block-en": {
+      "active": {
+        "ms": [
+          0.883,
+          0.931,
+          0.886
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          1.898,
+          1.657,
+          1.958
+        ],
+        "ids": [
+          "chess.passed_pawn.blockade"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          15.394,
+          11.901,
+          9.279
+        ],
+        "ids": [
+          "chess.passed_pawn.blockade",
+          "lichess.puzzle.303031786c",
+          "lichess.puzzle.3030327868"
+        ]
+      }
+    },
+    "block-vi": {
+      "active": {
+        "ms": [
+          1.132,
+          1.163,
+          1.129
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          2.485,
+          1.854,
+          2.075
+        ],
+        "ids": [
+          "chess.passed_pawn.blockade"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          10.828,
+          8.782,
+          10.57
+        ],
+        "ids": [
+          "chess.passed_pawn.blockade",
+          "lichess.puzzle.3030314b52",
+          "lichess.puzzle.3030316372"
+        ]
+      }
+    },
+    "escort-en": {
+      "active": {
+        "ms": [
+          1.984,
+          1.661,
+          2.138
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          2.034,
+          1.815,
+          2.269
+        ],
+        "ids": [
+          "chess.passed_pawn.support"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          8.357,
+          7.197,
+          8.878
+        ],
+        "ids": [
+          "chess.passed_pawn.support",
+          "lichess.puzzle.3030327868",
+          "lichess.puzzle.3030303851"
+        ]
+      }
+    },
+    "escort-vi": {
+      "active": {
+        "ms": [
+          1.676,
+          1.726,
+          1.287
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          1.669,
+          1.943,
+          1.69
+        ],
+        "ids": [
+          "chess.passed_pawn.support"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          8.153,
+          9.963,
+          7.125
+        ],
+        "ids": [
+          "chess.passed_pawn.support",
+          "lichess.puzzle.3030317752"
+        ]
+      }
+    },
+    "beside-en": {
+      "active": {
+        "ms": [
+          1.201,
+          1.826,
+          1.481
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          1.675,
+          1.898,
+          1.788
+        ],
+        "ids": [
+          "chess.passed_pawn.example"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          11.148,
+          12.821,
+          10.853
+        ],
+        "ids": [
+          "chess.passed_pawn.example",
+          "lichess.puzzle.3030317735",
+          "lichess.puzzle.3030327868"
+        ]
+      }
+    },
+    "beside-vi": {
+      "active": {
+        "ms": [
+          1.843,
+          1.568,
+          1.724
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          2.099,
+          2.0,
+          1.786
+        ],
+        "ids": [
+          "chess.passed_pawn.example"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          9.505,
+          10.166,
+          11.763
+        ],
+        "ids": [
+          "chess.passed_pawn.example"
+        ]
+      }
+    },
+    "fork-en": {
+      "active": {
+        "ms": [
+          5.01,
+          5.33,
+          6.336
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          7.504,
+          11.562,
+          8.535
+        ],
+        "ids": [
+          "chess.wiki.fork",
+          "lichess.puzzle.3030313752",
+          "lichess.puzzle.3030324751"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          20.937,
+          20.537,
+          23.177
+        ],
+        "ids": [
+          "chess.wiki.fork",
+          "lichess.puzzle.3030313752",
+          "lichess.puzzle.3030324751"
+        ]
+      }
+    },
+    "fork-vi": {
+      "active": {
+        "ms": [
+          31.405,
+          20.899,
+          27.723
+        ],
+        "ids": [
+          "chess.opening.scholars_mate"
+        ]
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          17.238,
+          14.202,
+          14.515
+        ],
+        "ids": [
+          "chess.wiki.fork",
+          "lichess.puzzle.3030337235",
+          "lichess.puzzle.3030305077"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          34.789,
+          28.971,
+          18.899
+        ],
+        "ids": [
+          "lichess.puzzle.3030337235",
+          "chess.wiki.fork",
+          "lichess.puzzle.3030334958"
+        ]
+      }
+    },
+    "pin-en": {
+      "active": {
+        "ms": [
+          8.191,
+          9.042,
+          14.24
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          10.772,
+          11.379,
+          16.785
+        ],
+        "ids": [
+          "chess.wiki.pin",
+          "chess.wiki.fork",
+          "lichess.puzzle.3030336e51"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          21.69,
+          21.71,
+          23.174
+        ],
+        "ids": [
+          "lichess.puzzle.3030336e51",
+          "chess.wiki.pin",
+          "lichess.puzzle.3030324d6d"
+        ]
+      }
+    },
+    "pin-vi": {
+      "active": {
+        "ms": [
+          9.792,
+          11.36,
+          9.306
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          19.441,
+          19.198,
+          18.809
+        ],
+        "ids": [
+          "chess.wiki.pin",
+          "chess.passed_pawn.support",
+          "chess.opening.scholars_mate_defense"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          32.632,
+          37.369,
+          31.941
+        ],
+        "ids": [
+          "chess.wiki.pin",
+          "lichess.puzzle.303030725a",
+          "chess.passed_pawn.support"
+        ]
+      }
+    },
+    "skewer-en": {
+      "active": {
+        "ms": [
+          5.706,
+          4.207,
+          5.108
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          6.218,
+          9.293,
+          6.239
+        ],
+        "ids": [
+          "chess.wiki.skewer",
+          "lichess.puzzle.3030336550",
+          "lichess.puzzle.303031786c"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          19.17,
+          18.683,
+          16.231
+        ],
+        "ids": [
+          "lichess.puzzle.303031786c",
+          "lichess.puzzle.3030336550",
+          "chess.wiki.skewer"
+        ]
+      }
+    },
+    "skewer-vi": {
+      "active": {
+        "ms": [
+          9.362,
+          10.989,
+          9.138
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          31.479,
+          25.24,
+          20.475
+        ],
+        "ids": [
+          "chess.wiki.skewer",
+          "chess.wiki.fork",
+          "lichess.puzzle.3030314869"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          24.995,
+          34.801,
+          32.698
+        ],
+        "ids": [
+          "chess.wiki.skewer",
+          "lichess.puzzle.3030335478",
+          "chess.wiki.fork"
+        ]
+      }
+    },
+    "uncover-en": {
+      "active": {
+        "ms": [
+          9.648,
+          14.203,
+          9.28
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          21.316,
+          21.956,
+          17.868
+        ],
+        "ids": [
+          "chess.wiki.discovery",
+          "lichess.puzzle.3030336153",
+          "lichess.puzzle.303030724f"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          29.605,
+          26.191,
+          50.372
+        ],
+        "ids": [
+          "chess.wiki.discovery",
+          "lichess.puzzle.3030326535",
+          "lichess.puzzle.3030336153"
+        ]
+      }
+    },
+    "uncover-vi": {
+      "active": {
+        "ms": [
+          12.209,
+          11.178,
+          7.973
+        ],
+        "ids": [
+          "chess.opening.scholars_mate"
+        ]
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          19.276,
+          27.303,
+          32.62
+        ],
+        "ids": [
+          "chess.wiki.discovery",
+          "lichess.puzzle.3030326535",
+          "lichess.puzzle.3030325a39"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          64.681,
+          33.972,
+          30.926
+        ],
+        "ids": [
+          "chess.wiki.discovery",
+          "lichess.puzzle.3030314b52",
+          "lichess.puzzle.3030326535"
+        ]
+      }
+    },
+    "smother-en": {
+      "active": {
+        "ms": [
+          6.525,
+          4.441,
+          4.348
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          17.722,
+          13.731,
+          14.399
+        ],
+        "ids": [
+          "chess.wiki.smothered",
+          "lichess.puzzle.3030303048",
+          "lichess.puzzle.303030725a"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          20.506,
+          14.817,
+          25.636
+        ],
+        "ids": [
+          "chess.wiki.smothered",
+          "lichess.puzzle.3030303048",
+          "lichess.puzzle.303030725a"
+        ]
+      }
+    },
+    "smother-vi": {
+      "active": {
+        "ms": [
+          2.199,
+          2.519,
+          2.115
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          10.684,
+          7.332,
+          13.523
+        ],
+        "ids": []
+      },
+      "hybrid": {
+        "ms": [
+          13.386,
+          11.595,
+          9.663
+        ],
+        "ids": [
+          "lichess.puzzle.3030314b52",
+          "lichess.puzzle.3030333062",
+          "lichess.puzzle.3030325132"
+        ]
+      }
+    },
+    "intermezzo-en": {
+      "active": {
+        "ms": [
+          6.668,
+          5.895,
+          5.088
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          17.476,
+          21.467,
+          16.367
+        ],
+        "ids": [
+          "chess.wiki.zwischenzug",
+          "lichess.puzzle.3030317544",
+          "lichess.puzzle.3030325650"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          14.3,
+          14.995,
+          21.789
+        ],
+        "ids": [
+          "chess.wiki.zwischenzug",
+          "lichess.puzzle.3030324f37",
+          "lichess.puzzle.3030317544"
+        ]
+      }
+    },
+    "intermezzo-vi": {
+      "active": {
+        "ms": [
+          8.029,
+          13.222,
+          9.168
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          19.789,
+          17.732,
+          18.917
+        ],
+        "ids": [
+          "chess.wiki.zwischenzug",
+          "lichess.puzzle.3030317544",
+          "lichess.puzzle.3030327556"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          23.034,
+          23.983,
+          37.982
+        ],
+        "ids": [
+          "chess.wiki.zwischenzug",
+          "lichess.puzzle.3030336d64",
+          "lichess.puzzle.3030317544"
+        ]
+      }
+    },
+    "quiet-en": {
+      "active": {
+        "ms": [
+          8.647,
+          8.781,
+          9.311
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          18.391,
+          19.757,
+          19.991
+        ],
+        "ids": [
+          "lichess.puzzle.3030333437",
+          "lichess.puzzle.3030305663",
+          "lichess.puzzle.3030324876"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          30.567,
+          25.376,
+          27.419
+        ],
+        "ids": [
+          "lichess.puzzle.3030333437",
+          "lichess.puzzle.3030324876",
+          "lichess.puzzle.3030305663"
+        ]
+      }
+    },
+    "quiet-vi": {
+      "active": {
+        "ms": [
+          11.482,
+          9.616,
+          10.885
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          21.023,
+          21.113,
+          21.613
+        ],
+        "ids": [
+          "lichess.puzzle.3030333437",
+          "lichess.puzzle.3030305663",
+          "lichess.puzzle.3030306f33"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          24.815,
+          33.017,
+          28.027
+        ],
+        "ids": [
+          "lichess.puzzle.3030333437",
+          "lichess.puzzle.3030306f33",
+          "lichess.puzzle.3030305663"
+        ]
+      }
+    },
+    "mates-en": {
+      "active": {
+        "ms": [
+          7.128,
+          6.576,
+          6.516
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          18.338,
+          17.337,
+          17.81
+        ],
+        "ids": [
+          "lichess.puzzle.3030314b52",
+          "lichess.puzzle.3030324845",
+          "lichess.puzzle.3030325132"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          22.64,
+          29.348,
+          28.621
+        ],
+        "ids": [
+          "lichess.puzzle.3030314b52",
+          "lichess.puzzle.3030324845",
+          "lichess.puzzle.3030326538"
+        ]
+      }
+    },
+    "mates-vi": {
+      "active": {
+        "ms": [
+          2.699,
+          2.765,
+          2.733
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          9.833,
+          6.749,
+          7.572
+        ],
+        "ids": [
+          "lichess.puzzle.3030314b52",
+          "lichess.puzzle.3030317735",
+          "lichess.puzzle.303031577a"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          13.563,
+          11.796,
+          13.313
+        ],
+        "ids": [
+          "lichess.puzzle.3030314b52",
+          "lichess.puzzle.3030317735",
+          "lichess.puzzle.3030333062"
+        ]
+      }
+    },
+    "promotion-en": {
+      "active": {
+        "ms": [
+          5.313,
+          4.995,
+          4.961
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          10.86,
+          14.202,
+          9.994
+        ],
+        "ids": [
+          "lichess.puzzle.3030317735",
+          "lichess.puzzle.3030317533",
+          "lichess.puzzle.3030334158"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          16.434,
+          14.62,
+          15.799
+        ],
+        "ids": [
+          "lichess.puzzle.3030317735",
+          "lichess.puzzle.3030317533",
+          "lichess.puzzle.3030324d6d"
+        ]
+      }
+    },
+    "promotion-vi": {
+      "active": {
+        "ms": [
+          8.257,
+          7.105,
+          6.32
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          17.124,
+          15.288,
+          16.519
+        ],
+        "ids": [
+          "lichess.puzzle.3030317735",
+          "lichess.puzzle.3030336153",
+          "lichess.puzzle.3030324350"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          18.306,
+          24.146,
+          19.224
+        ],
+        "ids": [
+          "lichess.puzzle.3030317735",
+          "lichess.puzzle.3030336153",
+          "lichess.puzzle.3030324350"
+        ]
+      }
+    },
+    "runners-en": {
+      "active": {
+        "ms": [
+          13.66,
+          15.79,
+          13.015
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          22.276,
+          34.084,
+          24.436
+        ],
+        "ids": [
+          "lichess.puzzle.3030324876",
+          "lichess.puzzle.3030305663",
+          "lichess.puzzle.3030306f33"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          30.325,
+          27.743,
+          39.947
+        ],
+        "ids": [
+          "lichess.puzzle.3030324876",
+          "lichess.puzzle.3030305663",
+          "lichess.puzzle.3030336153"
+        ]
+      }
+    },
+    "runners-vi": {
+      "active": {
+        "ms": [
+          11.111,
+          15.596,
+          9.701
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          15.426,
+          20.039,
+          18.255
+        ],
+        "ids": [
+          "lichess.puzzle.3030324876",
+          "lichess.puzzle.3030336153",
+          "lichess.puzzle.3030305663"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          26.94,
+          41.328,
+          33.743
+        ],
+        "ids": [
+          "lichess.puzzle.3030324876",
+          "lichess.puzzle.3030336153",
+          "lichess.puzzle.3030305663"
+        ]
+      }
+    },
+    "counterplay-en": {
+      "active": {
+        "ms": [
+          8.522,
+          6.797,
+          11.724
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          11.934,
+          12.184,
+          14.359
+        ],
+        "ids": [
+          "lichess.puzzle.3030325466",
+          "lichess.puzzle.3030336a76",
+          "lichess.puzzle.3030336e51"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          28.645,
+          51.469,
+          39.538
+        ],
+        "ids": [
+          "lichess.puzzle.3030325466",
+          "lichess.puzzle.3030336a76",
+          "lichess.puzzle.3030303038"
+        ]
+      }
+    },
+    "counterplay-vi": {
+      "active": {
+        "ms": [
+          10.192,
+          9.785,
+          8.76
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          14.895,
+          16.199,
+          18.504
+        ],
+        "ids": [
+          "lichess.puzzle.3030325466",
+          "lichess.puzzle.3030326538",
+          "lichess.puzzle.3030336a76"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          33.188,
+          29.509,
+          47.263
+        ],
+        "ids": [
+          "lichess.puzzle.3030325466",
+          "lichess.puzzle.3030326538",
+          "lichess.puzzle.3030334958"
+        ]
+      }
+    },
+    "switch-en": {
+      "active": {
+        "ms": [
+          8.149,
+          8.931,
+          13.004
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          28.816,
+          16.895,
+          17.667
+        ],
+        "ids": [
+          "chess.passed_pawn.example",
+          "lichess.puzzle.3030305663",
+          "lichess.puzzle.3030324876"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          30.089,
+          29.588,
+          33.56
+        ],
+        "ids": [
+          "chess.passed_pawn.example",
+          "lichess.puzzle.3030324d6d",
+          "lichess.puzzle.3030305663"
+        ]
+      }
+    },
+    "switch-vi": {
+      "active": {
+        "ms": [
+          1.065,
+          0.859,
+          1.114
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          1.157,
+          0.82,
+          0.778
+        ],
+        "ids": []
+      },
+      "hybrid": {
+        "ms": [
+          7.959,
+          6.213,
+          7.924
+        ],
+        "ids": [
+          "lichess.puzzle.3030306830",
+          "lichess.puzzle.3030315841",
+          "lichess.puzzle.3030303044"
+        ]
+      }
+    },
+    "castle-en": {
+      "active": {
+        "ms": [
+          6.637,
+          9.8,
+          7.734
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          8.697,
+          10.681,
+          9.478
+        ],
+        "ids": [
+          "chess.passed_pawn.support",
+          "chess.wiki.pin",
+          "lichess.puzzle.3030316838"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          13.571,
+          12.535,
+          13.787
+        ],
+        "ids": [
+          "chess.passed_pawn.support",
+          "lichess.puzzle.3030317752",
+          "chess.wiki.pin"
+        ]
+      }
+    },
+    "castle-vi": {
+      "active": {
+        "ms": [
+          1.319,
+          0.921,
+          0.852
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          1.159,
+          1.054,
+          0.969
+        ],
+        "ids": []
+      },
+      "hybrid": {
+        "ms": [
+          6.157,
+          7.15,
+          5.936
+        ],
+        "ids": [
+          "lichess.puzzle.3030317735",
+          "lichess.puzzle.3030325a39",
+          "lichess.puzzle.3030333062"
+        ]
+      }
+    },
+    "repetition-en": {
+      "active": {
+        "ms": [
+          1.23,
+          1.561,
+          1.094
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          1.016,
+          1.125,
+          1.106
+        ],
+        "ids": []
+      },
+      "hybrid": {
+        "ms": [
+          6.9,
+          5.579,
+          5.978
+        ],
+        "ids": []
+      }
+    },
+    "repetition-vi": {
+      "active": {
+        "ms": [
+          1.182,
+          1.137,
+          0.787
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          0.907,
+          0.789,
+          0.726
+        ],
+        "ids": []
+      },
+      "hybrid": {
+        "ms": [
+          5.848,
+          5.078,
+          5.603
+        ],
+        "ids": []
+      }
+    },
+    "frequency-en": {
+      "active": {
+        "ms": [
+          0.935,
+          0.819,
+          0.814
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          0.562,
+          0.928,
+          1.199
+        ],
+        "ids": []
+      },
+      "hybrid": {
+        "ms": [
+          6.464,
+          4.668,
+          5.695
+        ],
+        "ids": []
+      }
+    },
+    "frequency-vi": {
+      "active": {
+        "ms": [
+          0.704,
+          0.61,
+          1.719
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          1.489,
+          1.231,
+          1.242
+        ],
+        "ids": []
+      },
+      "hybrid": {
+        "ms": [
+          9.274,
+          9.073,
+          10.223
+        ],
+        "ids": [
+          "lichess.puzzle.3030317752",
+          "lichess.puzzle.3030317735",
+          "lichess.puzzle.3030317762"
+        ]
+      }
+    },
+    "chess960-en": {
+      "active": {
+        "ms": [
+          2.395,
+          1.928,
+          2.209
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          1.818,
+          1.79,
+          2.026
+        ],
+        "ids": []
+      },
+      "hybrid": {
+        "ms": [
+          8.594,
+          7.589,
+          10.409
+        ],
+        "ids": []
+      }
+    },
+    "chess960-vi": {
+      "active": {
+        "ms": [
+          3.966,
+          6.044,
+          4.621
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          5.815,
+          10.044,
+          5.795
+        ],
+        "ids": [
+          "lichess.puzzle.3030306d72",
+          "lichess.puzzle.303030724f",
+          "lichess.puzzle.3030335333"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          15.137,
+          25.372,
+          16.944
+        ],
+        "ids": [
+          "lichess.puzzle.3030306d72",
+          "lichess.puzzle.3030316769",
+          "lichess.puzzle.303030724f"
+        ]
+      }
+    },
+    "enpassant-en": {
+      "active": {
+        "ms": [
+          4.342,
+          5.137,
+          6.027
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          18.559,
+          8.707,
+          14.418
+        ],
+        "ids": [
+          "lichess.puzzle.3030305663",
+          "lichess.puzzle.3030324473",
+          "lichess.puzzle.3030314f6f"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          20.475,
+          20.776,
+          21.435
+        ],
+        "ids": [
+          "lichess.puzzle.3030305663",
+          "lichess.puzzle.3030324f37",
+          "lichess.puzzle.3030324473"
+        ]
+      }
+    },
+    "enpassant-vi": {
+      "active": {
+        "ms": [
+          7.548,
+          9.881,
+          6.567
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          34.48,
+          24.821,
+          26.522
+        ],
+        "ids": [
+          "lichess.puzzle.3030324876",
+          "lichess.puzzle.3030305663",
+          "lichess.puzzle.3030306f33"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          22.041,
+          34.885,
+          21.25
+        ],
+        "ids": [
+          "lichess.puzzle.3030324876",
+          "lichess.puzzle.3030333062",
+          "lichess.puzzle.3030305663"
+        ]
+      }
+    },
+    "opposite-en": {
+      "active": {
+        "ms": [
+          2.122,
+          1.377,
+          1.277
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          1.477,
+          1.159,
+          1.007
+        ],
+        "ids": []
+      },
+      "hybrid": {
+        "ms": [
+          5.573,
+          6.676,
+          5.902
+        ],
+        "ids": []
+      }
+    },
+    "opposite-vi": {
+      "active": {
+        "ms": [
+          1.349,
+          1.103,
+          0.985
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          1.211,
+          1.51,
+          1.368
+        ],
+        "ids": []
+      },
+      "hybrid": {
+        "ms": [
+          5.418,
+          6.59,
+          9.508
+        ],
+        "ids": []
+      }
+    },
+    "by-id-a-en": {
+      "active": {
+        "ms": [
+          0.93,
+          0.931,
+          0.891
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          2.335,
+          2.218,
+          2.801
+        ],
+        "ids": [
+          "lichess.puzzle.303031784f"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          9.455,
+          11.696,
+          8.712
+        ],
+        "ids": [
+          "lichess.puzzle.303031784f",
+          "lichess.puzzle.3030306866",
+          "lichess.puzzle.3030303048"
+        ]
+      }
+    },
+    "by-id-a-vi": {
+      "active": {
+        "ms": [
+          3.012,
+          3.166,
+          2.848
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          6.297,
+          5.32,
+          4.093
+        ],
+        "ids": [
+          "lichess.puzzle.303031784f"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          9.72,
+          9.297,
+          8.092
+        ],
+        "ids": [
+          "lichess.puzzle.303031784f",
+          "lichess.puzzle.3030306866",
+          "lichess.puzzle.3030316769"
+        ]
+      }
+    },
+    "by-id-b-en": {
+      "active": {
+        "ms": [
+          2.899,
+          2.173,
+          1.92
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          3.812,
+          3.585,
+          3.874
+        ],
+        "ids": [
+          "lichess.puzzle.3030336e51"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          8.36,
+          11.021,
+          12.508
+        ],
+        "ids": [
+          "lichess.puzzle.3030336e51"
+        ]
+      }
+    },
+    "by-id-b-vi": {
+      "active": {
+        "ms": [
+          2.381,
+          3.126,
+          2.17
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          4.173,
+          3.702,
+          3.077
+        ],
+        "ids": [
+          "lichess.puzzle.3030336e51"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          10.004,
+          8.235,
+          8.708
+        ],
+        "ids": [
+          "lichess.puzzle.3030336e51"
+        ]
+      }
+    },
+    "by-id-c-en": {
+      "active": {
+        "ms": [
+          1.018,
+          0.859,
+          1.465
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          1.591,
+          2.545,
+          1.739
+        ],
+        "ids": [
+          "lichess.puzzle.3030315841"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          5.759,
+          5.555,
+          5.478
+        ],
+        "ids": [
+          "lichess.puzzle.3030315841"
+        ]
+      }
+    },
+    "by-id-c-vi": {
+      "active": {
+        "ms": [
+          1.464,
+          1.065,
+          0.984
+        ],
+        "ids": []
+      },
+      "off": {
+        "ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ids": []
+      },
+      "lexical": {
+        "ms": [
+          1.401,
+          1.475,
+          1.599
+        ],
+        "ids": [
+          "lichess.puzzle.3030315841"
+        ]
+      },
+      "hybrid": {
+        "ms": [
+          5.668,
+          6.651,
+          5.733
+        ],
+        "ids": [
+          "lichess.puzzle.3030315841",
+          "lichess.puzzle.3030316769",
+          "lichess.puzzle.3030314f6f"
+        ]
+      }
+    }
+  },
+  "catalog": {
+    "en": {
+      "chess.opening.scholars_mate_defense": {
+        "chunk": "chess.opening.scholars_mate_defense.en.r1.c01",
+        "source": "original.foundations",
+        "example": true,
+        "live": false
+      },
+      "chess.opening.scholars_mate": {
+        "chunk": "chess.opening.scholars_mate.en.r1.c01",
+        "source": "original.openings",
+        "example": true,
+        "live": true
+      },
+      "chess.passed_pawn.blockade": {
+        "chunk": "chess.passed_pawn.blockade.en.r1.c01",
+        "source": "original.foundations",
+        "example": true,
+        "live": false
+      },
+      "chess.passed_pawn.definition": {
+        "chunk": "chess.passed_pawn.definition.en.r1.c01",
+        "source": "original.foundations",
+        "example": true,
+        "live": false
+      },
+      "chess.passed_pawn.example": {
+        "chunk": "chess.passed_pawn.example.en.r1.c01",
+        "source": "original.foundations",
+        "example": true,
+        "live": false
+      },
+      "chess.passed_pawn.support": {
+        "chunk": "chess.passed_pawn.support.en.r1.c01",
+        "source": "original.foundations",
+        "example": true,
+        "live": false
+      },
+      "chess.wiki.discovery": {
+        "chunk": "chess.wiki.discovery.en.r1.c01",
+        "source": "wikibooks.skewer",
+        "example": true,
+        "live": false
+      },
+      "chess.wiki.fork": {
+        "chunk": "chess.wiki.fork.en.r1.c01",
+        "source": "wikipedia.fork",
+        "example": true,
+        "live": false
+      },
+      "chess.wiki.pin": {
+        "chunk": "chess.wiki.pin.en.r1.c01",
+        "source": "wikipedia.pin",
+        "example": true,
+        "live": false
+      },
+      "chess.wiki.skewer": {
+        "chunk": "chess.wiki.skewer.en.r1.c01",
+        "source": "wikibooks.skewer",
+        "example": true,
+        "live": false
+      },
+      "chess.wiki.smothered": {
+        "chunk": "chess.wiki.smothered.en.r1.c01",
+        "source": "wikibooks.skewer",
+        "example": true,
+        "live": false
+      },
+      "chess.wiki.zwischenzug": {
+        "chunk": "chess.wiki.zwischenzug.en.r1.c01",
+        "source": "wikibooks.skewer",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030303038": {
+        "chunk": "lichess.puzzle.3030303038.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030303044": {
+        "chunk": "lichess.puzzle.3030303044.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030303048": {
+        "chunk": "lichess.puzzle.3030303048.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030303851": {
+        "chunk": "lichess.puzzle.3030303851.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030303942": {
+        "chunk": "lichess.puzzle.3030303942.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030305077": {
+        "chunk": "lichess.puzzle.3030305077.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030305361": {
+        "chunk": "lichess.puzzle.3030305361.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030305657": {
+        "chunk": "lichess.puzzle.3030305657.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030305663": {
+        "chunk": "lichess.puzzle.3030305663.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030305a6f": {
+        "chunk": "lichess.puzzle.3030305a6f.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030306159": {
+        "chunk": "lichess.puzzle.3030306159.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030306338": {
+        "chunk": "lichess.puzzle.3030306338.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030306830": {
+        "chunk": "lichess.puzzle.3030306830.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030306866": {
+        "chunk": "lichess.puzzle.3030306866.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030306a72": {
+        "chunk": "lichess.puzzle.3030306a72.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030306c43": {
+        "chunk": "lichess.puzzle.3030306c43.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030306d72": {
+        "chunk": "lichess.puzzle.3030306d72.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030306f33": {
+        "chunk": "lichess.puzzle.3030306f33.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030307041": {
+        "chunk": "lichess.puzzle.3030307041.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030307150": {
+        "chunk": "lichess.puzzle.3030307150.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.303030724f": {
+        "chunk": "lichess.puzzle.303030724f.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.303030725a": {
+        "chunk": "lichess.puzzle.303030725a.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030313433": {
+        "chunk": "lichess.puzzle.3030313433.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030313752": {
+        "chunk": "lichess.puzzle.3030313752.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030313850": {
+        "chunk": "lichess.puzzle.3030313850.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030313853": {
+        "chunk": "lichess.puzzle.3030313853.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030314667": {
+        "chunk": "lichess.puzzle.3030314667.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030314869": {
+        "chunk": "lichess.puzzle.3030314869.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030314b52": {
+        "chunk": "lichess.puzzle.3030314b52.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030314f6f": {
+        "chunk": "lichess.puzzle.3030314f6f.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.303031577a": {
+        "chunk": "lichess.puzzle.303031577a.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030315841": {
+        "chunk": "lichess.puzzle.3030315841.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.303031614b": {
+        "chunk": "lichess.puzzle.303031614b.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030316372": {
+        "chunk": "lichess.puzzle.3030316372.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030316769": {
+        "chunk": "lichess.puzzle.3030316769.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030316838": {
+        "chunk": "lichess.puzzle.3030316838.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030316b47": {
+        "chunk": "lichess.puzzle.3030316b47.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030316d33": {
+        "chunk": "lichess.puzzle.3030316d33.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030316f6d": {
+        "chunk": "lichess.puzzle.3030316f6d.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030317043": {
+        "chunk": "lichess.puzzle.3030317043.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030317533": {
+        "chunk": "lichess.puzzle.3030317533.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030317544": {
+        "chunk": "lichess.puzzle.3030317544.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030317735": {
+        "chunk": "lichess.puzzle.3030317735.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030317752": {
+        "chunk": "lichess.puzzle.3030317752.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030317762": {
+        "chunk": "lichess.puzzle.3030317762.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030317772": {
+        "chunk": "lichess.puzzle.3030317772.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.303031784f": {
+        "chunk": "lichess.puzzle.303031784f.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.303031786c": {
+        "chunk": "lichess.puzzle.303031786c.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030324350": {
+        "chunk": "lichess.puzzle.3030324350.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030324473": {
+        "chunk": "lichess.puzzle.3030324473.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030324751": {
+        "chunk": "lichess.puzzle.3030324751.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030324845": {
+        "chunk": "lichess.puzzle.3030324845.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030324876": {
+        "chunk": "lichess.puzzle.3030324876.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030324945": {
+        "chunk": "lichess.puzzle.3030324945.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030324b4a": {
+        "chunk": "lichess.puzzle.3030324b4a.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030324c46": {
+        "chunk": "lichess.puzzle.3030324c46.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030324c57": {
+        "chunk": "lichess.puzzle.3030324c57.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030324d6d": {
+        "chunk": "lichess.puzzle.3030324d6d.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030324f37": {
+        "chunk": "lichess.puzzle.3030324f37.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030325132": {
+        "chunk": "lichess.puzzle.3030325132.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030325466": {
+        "chunk": "lichess.puzzle.3030325466.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030325561": {
+        "chunk": "lichess.puzzle.3030325561.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030325579": {
+        "chunk": "lichess.puzzle.3030325579.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030325650": {
+        "chunk": "lichess.puzzle.3030325650.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030325833": {
+        "chunk": "lichess.puzzle.3030325833.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030325a39": {
+        "chunk": "lichess.puzzle.3030325a39.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.303032624b": {
+        "chunk": "lichess.puzzle.303032624b.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030326535": {
+        "chunk": "lichess.puzzle.3030326535.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030326538": {
+        "chunk": "lichess.puzzle.3030326538.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030326d47": {
+        "chunk": "lichess.puzzle.3030326d47.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030327035": {
+        "chunk": "lichess.puzzle.3030327035.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030327264": {
+        "chunk": "lichess.puzzle.3030327264.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030327556": {
+        "chunk": "lichess.puzzle.3030327556.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030327656": {
+        "chunk": "lichess.puzzle.3030327656.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030327868": {
+        "chunk": "lichess.puzzle.3030327868.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030333062": {
+        "chunk": "lichess.puzzle.3030333062.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030333437": {
+        "chunk": "lichess.puzzle.3030333437.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030333954": {
+        "chunk": "lichess.puzzle.3030333954.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030334158": {
+        "chunk": "lichess.puzzle.3030334158.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030334563": {
+        "chunk": "lichess.puzzle.3030334563.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.303033494d": {
+        "chunk": "lichess.puzzle.303033494d.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030334958": {
+        "chunk": "lichess.puzzle.3030334958.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030334a62": {
+        "chunk": "lichess.puzzle.3030334a62.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030335333": {
+        "chunk": "lichess.puzzle.3030335333.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030335478": {
+        "chunk": "lichess.puzzle.3030335478.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030335557": {
+        "chunk": "lichess.puzzle.3030335557.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030335946": {
+        "chunk": "lichess.puzzle.3030335946.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030336153": {
+        "chunk": "lichess.puzzle.3030336153.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030336373": {
+        "chunk": "lichess.puzzle.3030336373.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030336550": {
+        "chunk": "lichess.puzzle.3030336550.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030336966": {
+        "chunk": "lichess.puzzle.3030336966.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030336a48": {
+        "chunk": "lichess.puzzle.3030336a48.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030336a62": {
+        "chunk": "lichess.puzzle.3030336a62.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030336a76": {
+        "chunk": "lichess.puzzle.3030336a76.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030336d64": {
+        "chunk": "lichess.puzzle.3030336d64.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030336d68": {
+        "chunk": "lichess.puzzle.3030336d68.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030336e51": {
+        "chunk": "lichess.puzzle.3030336e51.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030336f30": {
+        "chunk": "lichess.puzzle.3030336f30.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030337235": {
+        "chunk": "lichess.puzzle.3030337235.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030337751": {
+        "chunk": "lichess.puzzle.3030337751.en.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      }
+    },
+    "vi": {
+      "chess.opening.scholars_mate_defense": {
+        "chunk": "chess.opening.scholars_mate_defense.vi.r1.c01",
+        "source": "original.foundations",
+        "example": true,
+        "live": false
+      },
+      "chess.opening.scholars_mate": {
+        "chunk": "chess.opening.scholars_mate.vi.r1.c01",
+        "source": "original.openings",
+        "example": true,
+        "live": true
+      },
+      "chess.passed_pawn.blockade": {
+        "chunk": "chess.passed_pawn.blockade.vi.r1.c01",
+        "source": "original.foundations",
+        "example": true,
+        "live": false
+      },
+      "chess.passed_pawn.definition": {
+        "chunk": "chess.passed_pawn.definition.vi.r1.c01",
+        "source": "original.foundations",
+        "example": true,
+        "live": false
+      },
+      "chess.passed_pawn.example": {
+        "chunk": "chess.passed_pawn.example.vi.r1.c01",
+        "source": "original.foundations",
+        "example": true,
+        "live": false
+      },
+      "chess.passed_pawn.support": {
+        "chunk": "chess.passed_pawn.support.vi.r1.c01",
+        "source": "original.foundations",
+        "example": true,
+        "live": false
+      },
+      "chess.wiki.discovery": {
+        "chunk": "chess.wiki.discovery.vi.r1.c01",
+        "source": "wikibooks.skewer",
+        "example": true,
+        "live": false
+      },
+      "chess.wiki.fork": {
+        "chunk": "chess.wiki.fork.vi.r1.c01",
+        "source": "wikipedia.fork",
+        "example": true,
+        "live": false
+      },
+      "chess.wiki.pin": {
+        "chunk": "chess.wiki.pin.vi.r1.c01",
+        "source": "wikipedia.pin",
+        "example": true,
+        "live": false
+      },
+      "chess.wiki.skewer": {
+        "chunk": "chess.wiki.skewer.vi.r1.c01",
+        "source": "wikibooks.skewer",
+        "example": true,
+        "live": false
+      },
+      "chess.wiki.smothered": {
+        "chunk": "chess.wiki.smothered.vi.r1.c01",
+        "source": "wikibooks.skewer",
+        "example": true,
+        "live": false
+      },
+      "chess.wiki.zwischenzug": {
+        "chunk": "chess.wiki.zwischenzug.vi.r1.c01",
+        "source": "wikibooks.skewer",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030303038": {
+        "chunk": "lichess.puzzle.3030303038.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030303044": {
+        "chunk": "lichess.puzzle.3030303044.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030303048": {
+        "chunk": "lichess.puzzle.3030303048.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030303851": {
+        "chunk": "lichess.puzzle.3030303851.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030303942": {
+        "chunk": "lichess.puzzle.3030303942.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030305077": {
+        "chunk": "lichess.puzzle.3030305077.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030305361": {
+        "chunk": "lichess.puzzle.3030305361.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030305657": {
+        "chunk": "lichess.puzzle.3030305657.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030305663": {
+        "chunk": "lichess.puzzle.3030305663.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030305a6f": {
+        "chunk": "lichess.puzzle.3030305a6f.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030306159": {
+        "chunk": "lichess.puzzle.3030306159.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030306338": {
+        "chunk": "lichess.puzzle.3030306338.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030306830": {
+        "chunk": "lichess.puzzle.3030306830.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030306866": {
+        "chunk": "lichess.puzzle.3030306866.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030306a72": {
+        "chunk": "lichess.puzzle.3030306a72.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030306c43": {
+        "chunk": "lichess.puzzle.3030306c43.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030306d72": {
+        "chunk": "lichess.puzzle.3030306d72.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030306f33": {
+        "chunk": "lichess.puzzle.3030306f33.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030307041": {
+        "chunk": "lichess.puzzle.3030307041.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030307150": {
+        "chunk": "lichess.puzzle.3030307150.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.303030724f": {
+        "chunk": "lichess.puzzle.303030724f.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.303030725a": {
+        "chunk": "lichess.puzzle.303030725a.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030313433": {
+        "chunk": "lichess.puzzle.3030313433.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030313752": {
+        "chunk": "lichess.puzzle.3030313752.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030313850": {
+        "chunk": "lichess.puzzle.3030313850.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030313853": {
+        "chunk": "lichess.puzzle.3030313853.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030314667": {
+        "chunk": "lichess.puzzle.3030314667.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030314869": {
+        "chunk": "lichess.puzzle.3030314869.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030314b52": {
+        "chunk": "lichess.puzzle.3030314b52.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030314f6f": {
+        "chunk": "lichess.puzzle.3030314f6f.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.303031577a": {
+        "chunk": "lichess.puzzle.303031577a.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030315841": {
+        "chunk": "lichess.puzzle.3030315841.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.303031614b": {
+        "chunk": "lichess.puzzle.303031614b.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030316372": {
+        "chunk": "lichess.puzzle.3030316372.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030316769": {
+        "chunk": "lichess.puzzle.3030316769.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030316838": {
+        "chunk": "lichess.puzzle.3030316838.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030316b47": {
+        "chunk": "lichess.puzzle.3030316b47.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030316d33": {
+        "chunk": "lichess.puzzle.3030316d33.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030316f6d": {
+        "chunk": "lichess.puzzle.3030316f6d.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030317043": {
+        "chunk": "lichess.puzzle.3030317043.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030317533": {
+        "chunk": "lichess.puzzle.3030317533.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030317544": {
+        "chunk": "lichess.puzzle.3030317544.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030317735": {
+        "chunk": "lichess.puzzle.3030317735.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030317752": {
+        "chunk": "lichess.puzzle.3030317752.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030317762": {
+        "chunk": "lichess.puzzle.3030317762.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030317772": {
+        "chunk": "lichess.puzzle.3030317772.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.303031784f": {
+        "chunk": "lichess.puzzle.303031784f.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.303031786c": {
+        "chunk": "lichess.puzzle.303031786c.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030324350": {
+        "chunk": "lichess.puzzle.3030324350.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030324473": {
+        "chunk": "lichess.puzzle.3030324473.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030324751": {
+        "chunk": "lichess.puzzle.3030324751.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030324845": {
+        "chunk": "lichess.puzzle.3030324845.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030324876": {
+        "chunk": "lichess.puzzle.3030324876.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030324945": {
+        "chunk": "lichess.puzzle.3030324945.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030324b4a": {
+        "chunk": "lichess.puzzle.3030324b4a.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030324c46": {
+        "chunk": "lichess.puzzle.3030324c46.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030324c57": {
+        "chunk": "lichess.puzzle.3030324c57.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030324d6d": {
+        "chunk": "lichess.puzzle.3030324d6d.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030324f37": {
+        "chunk": "lichess.puzzle.3030324f37.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030325132": {
+        "chunk": "lichess.puzzle.3030325132.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030325466": {
+        "chunk": "lichess.puzzle.3030325466.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030325561": {
+        "chunk": "lichess.puzzle.3030325561.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030325579": {
+        "chunk": "lichess.puzzle.3030325579.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030325650": {
+        "chunk": "lichess.puzzle.3030325650.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030325833": {
+        "chunk": "lichess.puzzle.3030325833.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030325a39": {
+        "chunk": "lichess.puzzle.3030325a39.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.303032624b": {
+        "chunk": "lichess.puzzle.303032624b.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030326535": {
+        "chunk": "lichess.puzzle.3030326535.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030326538": {
+        "chunk": "lichess.puzzle.3030326538.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030326d47": {
+        "chunk": "lichess.puzzle.3030326d47.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030327035": {
+        "chunk": "lichess.puzzle.3030327035.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030327264": {
+        "chunk": "lichess.puzzle.3030327264.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030327556": {
+        "chunk": "lichess.puzzle.3030327556.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030327656": {
+        "chunk": "lichess.puzzle.3030327656.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030327868": {
+        "chunk": "lichess.puzzle.3030327868.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030333062": {
+        "chunk": "lichess.puzzle.3030333062.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030333437": {
+        "chunk": "lichess.puzzle.3030333437.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030333954": {
+        "chunk": "lichess.puzzle.3030333954.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030334158": {
+        "chunk": "lichess.puzzle.3030334158.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030334563": {
+        "chunk": "lichess.puzzle.3030334563.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.303033494d": {
+        "chunk": "lichess.puzzle.303033494d.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030334958": {
+        "chunk": "lichess.puzzle.3030334958.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030334a62": {
+        "chunk": "lichess.puzzle.3030334a62.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030335333": {
+        "chunk": "lichess.puzzle.3030335333.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030335478": {
+        "chunk": "lichess.puzzle.3030335478.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030335557": {
+        "chunk": "lichess.puzzle.3030335557.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030335946": {
+        "chunk": "lichess.puzzle.3030335946.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030336153": {
+        "chunk": "lichess.puzzle.3030336153.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030336373": {
+        "chunk": "lichess.puzzle.3030336373.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030336550": {
+        "chunk": "lichess.puzzle.3030336550.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030336966": {
+        "chunk": "lichess.puzzle.3030336966.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030336a48": {
+        "chunk": "lichess.puzzle.3030336a48.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030336a62": {
+        "chunk": "lichess.puzzle.3030336a62.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030336a76": {
+        "chunk": "lichess.puzzle.3030336a76.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030336d64": {
+        "chunk": "lichess.puzzle.3030336d64.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030336d68": {
+        "chunk": "lichess.puzzle.3030336d68.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030336e51": {
+        "chunk": "lichess.puzzle.3030336e51.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030336f30": {
+        "chunk": "lichess.puzzle.3030336f30.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030337235": {
+        "chunk": "lichess.puzzle.3030337235.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      },
+      "lichess.puzzle.3030337751": {
+        "chunk": "lichess.puzzle.3030337751.vi.r3.c01",
+        "source": "feed-5d6ad4af",
+        "example": true,
+        "live": false
+      }
+    }
+  },
+  "inputs": {
+    "protocol.json": "5f299a3d09b2cee9ff7558e7803545c6ea1237ac65fb85198ada444864b0129b",
+    "questions.json": "f1f040b179a25ef20e17a7ff40b03087a6f84c684d6d7c18121a239546ba0ace"
+  },
+  "image": "sha256:b4f427b85256456213f4c506bd391fa311250abb4c895b1ab51821153fb091b5",
+  "answers": {
+    "scholar-en/off": {
+      "ms": 9804.985,
+      "mode": "stop",
+      "sha256": "b0e558eb4a3e003460054a2cf5e2e516a81cc5d2314baa616eed9eb5e14461cd"
+    },
+    "scholar-en/lexical": {
+      "ms": 1479.631,
+      "mode": "stop",
+      "sha256": "e4cdc8f23244071c10e658c27f15721b90aaaff272587fd3de15124533bad4cb"
+    },
+    "scholar-en/hybrid": {
+      "ms": 800.654,
+      "mode": "stop",
+      "sha256": "e4cdc8f23244071c10e658c27f15721b90aaaff272587fd3de15124533bad4cb"
+    },
+    "scholar-vi/off": {
+      "ms": 1236.768,
+      "mode": "stop",
+      "sha256": "9f78ef7b7ac20d1467bc0db8782fe629d2eb8d778e6853ef3da4a1bf6174cf75"
+    },
+    "scholar-vi/lexical": {
+      "ms": 1358.103,
+      "mode": "stop",
+      "sha256": "1817e4357330ce666e8faa4fb3df5d1d4baa562a0eef67b388387ef614beb12e"
+    },
+    "scholar-vi/hybrid": {
+      "ms": 535.614,
+      "mode": "stop",
+      "sha256": "1817e4357330ce666e8faa4fb3df5d1d4baa562a0eef67b388387ef614beb12e"
+    },
+    "passed-en/off": {
+      "ms": 807.919,
+      "mode": "stop",
+      "sha256": "580dc986ee5002c69b4c2d2616320608edd44dea91476b0390d8ebf08a963268"
+    },
+    "passed-en/lexical": {
+      "ms": 1233.172,
+      "mode": "stop",
+      "sha256": "d2da599636471c335a3d652c76d1d4058aa4d538b4db2aef35e24dc9c4ec75e0"
+    },
+    "passed-en/hybrid": {
+      "ms": 448.907,
+      "mode": "stop",
+      "sha256": "d2da599636471c335a3d652c76d1d4058aa4d538b4db2aef35e24dc9c4ec75e0"
+    },
+    "passed-vi/off": {
+      "ms": 899.06,
+      "mode": "stop",
+      "sha256": "4f6247d22b85852d9cdae5fc58cbf10f93a12b4765d0e581e92cf5ef7f53b450"
+    },
+    "passed-vi/lexical": {
+      "ms": 2889.74,
+      "mode": "stop",
+      "sha256": "1fd6821bc6e2fe21d142e6d19d6b14b5653b9b1f26c1246e0700349288f085a0"
+    },
+    "passed-vi/hybrid": {
+      "ms": 404.173,
+      "mode": "stop",
+      "sha256": "8f33bf8a71eb4e6bf192c8f5612f3c2b8e0b474e462417fb16e9c967e13ffad1"
+    },
+    "fork-en/off": {
+      "ms": 1059.611,
+      "mode": "stop",
+      "sha256": "f0cbe72d3d16d36ab6aad2875f4fa350bc53a5c33cfd64f80a371345698ad8c5"
+    },
+    "fork-en/lexical": {
+      "ms": 1328.314,
+      "mode": "stop",
+      "sha256": "a4527b0a9c1b0cac874c43f714776ca44c6a93950c9f1178d255106cbcb02643"
+    },
+    "fork-en/hybrid": {
+      "ms": 821.432,
+      "mode": "stop",
+      "sha256": "a4527b0a9c1b0cac874c43f714776ca44c6a93950c9f1178d255106cbcb02643"
+    },
+    "fork-vi/off": {
+      "ms": 2391.637,
+      "mode": "length",
+      "sha256": "c58cb112398c08793eeb9821cd30bbe96e765966723811770c87b7eab9a89827"
+    },
+    "fork-vi/lexical": {
+      "ms": 2074.109,
+      "mode": "stop",
+      "sha256": "6a15f003b4518a1bfa1c95ee6264ea6806868405648b8b0cb788735c943ff713"
+    },
+    "fork-vi/hybrid": {
+      "ms": 3196.456,
+      "mode": "length",
+      "sha256": "32cfb991021aa2c862225a6522fa86d5197e855f6a5cbd8a1e869697df5796ef"
+    },
+    "pin-en/off": {
+      "ms": 540.799,
+      "mode": "stop",
+      "sha256": "98e8ebff9ba7baeb18fe4af6d05aa70ddf2c4ef7ac2b925106b1a00626207362"
+    },
+    "pin-en/lexical": {
+      "ms": 1054.179,
+      "mode": "stop",
+      "sha256": "98e8ebff9ba7baeb18fe4af6d05aa70ddf2c4ef7ac2b925106b1a00626207362"
+    },
+    "pin-en/hybrid": {
+      "ms": 1772.959,
+      "mode": "stop",
+      "sha256": "98e8ebff9ba7baeb18fe4af6d05aa70ddf2c4ef7ac2b925106b1a00626207362"
+    },
+    "pin-vi/off": {
+      "ms": 817.935,
+      "mode": "stop",
+      "sha256": "b3faa1bbbd6904cc05035396edf99b6e50275f9232b65479401ba4963a39f47d"
+    },
+    "pin-vi/lexical": {
+      "ms": 1510.11,
+      "mode": "stop",
+      "sha256": "149cdabc8c4b72cfedae3ae8d23567cf21eee9864817fc89e4fa2ee0f4717f58"
+    },
+    "pin-vi/hybrid": {
+      "ms": 761.636,
+      "mode": "stop",
+      "sha256": "38b5a2bbf93bb739d1733892943df35114402e1edbcfff1e39fdf2ef791eeb43"
+    },
+    "quiet-en/off": {
+      "ms": 1499.229,
+      "mode": "stop",
+      "sha256": "37f3607b525d5b17ddff741d98261ed9bb3b3bfe263ff326125233536fc735d7"
+    },
+    "quiet-en/lexical": {
+      "ms": 2277.275,
+      "mode": "stop",
+      "sha256": "7cea77c29999790112c3c44d345c8e0acc896264622992ae539b77808a346b36"
+    },
+    "quiet-en/hybrid": {
+      "ms": 1301.753,
+      "mode": "stop",
+      "sha256": "5a4b99dac221f823f498a853c6d9998c5379a59a945a5c6657c192e2278b5704"
+    },
+    "quiet-vi/off": {
+      "ms": 1530.34,
+      "mode": "stop",
+      "sha256": "211a21f5c090948bee55a000c5b6576c1e0a5a4b50c06cf3d209ee1b210c1461"
+    },
+    "quiet-vi/lexical": {
+      "ms": 2744.572,
+      "mode": "stop",
+      "sha256": "fbf132bd44f2a54df684e0c32e4d229d91155c9e1e54d9ce4309986b0d3f2613"
+    },
+    "quiet-vi/hybrid": {
+      "ms": 1228.636,
+      "mode": "stop",
+      "sha256": "36018f832addae076c9926d832d7c6338f2901ebd047402cb7900fcbb3f75607"
+    },
+    "mates-en/off": {
+      "ms": 908.8,
+      "mode": "stop",
+      "sha256": "9ae2c968c2f41e89e308677e6c783ec12b226d8869bb9d598df020ba64bfbabf"
+    },
+    "mates-en/lexical": {
+      "ms": 2121.944,
+      "mode": "stop",
+      "sha256": "1260d37a959dacd084df0f8d99aee57f23b4b9d35b03e66b4495b0254b33bec4"
+    },
+    "mates-en/hybrid": {
+      "ms": 925.681,
+      "mode": "stop",
+      "sha256": "1260d37a959dacd084df0f8d99aee57f23b4b9d35b03e66b4495b0254b33bec4"
+    },
+    "mates-vi/off": {
+      "ms": 797.002,
+      "mode": "stop",
+      "sha256": "e56ddbb38909c4f19c0816665c9afb80c8771426ea1d098b75968cf74e88264a"
+    },
+    "mates-vi/lexical": {
+      "ms": 2446.863,
+      "mode": "stop",
+      "sha256": "18ab776b64cdf2450049cc8d0598035f167b33fd40c9479795d5b8267d0839b7"
+    },
+    "mates-vi/hybrid": {
+      "ms": 567.9,
+      "mode": "stop",
+      "sha256": "18ab776b64cdf2450049cc8d0598035f167b33fd40c9479795d5b8267d0839b7"
+    },
+    "castle-en/off": {
+      "ms": 774.388,
+      "mode": "stop",
+      "sha256": "f18714c3c35e494c747a81695aaaf99ff9eb9c557249e77f7a79f79c94c53487"
+    },
+    "castle-en/lexical": {
+      "ms": 1589.807,
+      "mode": "stop",
+      "sha256": "44b7634d8374b9b0945ff7923b1a741df2f91de56a71ddf06e481ab4ac4443db"
+    },
+    "castle-en/hybrid": {
+      "ms": 498.944,
+      "mode": "stop",
+      "sha256": "44b7634d8374b9b0945ff7923b1a741df2f91de56a71ddf06e481ab4ac4443db"
+    },
+    "castle-vi/off": {
+      "ms": 713.345,
+      "mode": "stop",
+      "sha256": "a1229f8f94d5264cc5c7abaa10a3c46671fab5f6894d825a7b6b83dfec384e6f"
+    },
+    "castle-vi/lexical": {
+      "ms": 0.002,
+      "mode": "fallback",
+      "sha256": "c7075124f5b4863dc4cce0d27cbdc27409939e8ff4c02fb1db7f6ab8c886a2c4"
+    },
+    "castle-vi/hybrid": {
+      "ms": 2380.844,
+      "mode": "stop",
+      "sha256": "f49a044467fbc21d9006ffa0b120d8dde608ff9bcc534741030af99683895dc3"
+    },
+    "frequency-en/off": {
+      "ms": 574.346,
+      "mode": "stop",
+      "sha256": "a7dd428d86bd8562f7298da8bfe2be8045cc643c71c0ef9e0bf3ba0832580b86"
+    },
+    "frequency-en/lexical": {
+      "ms": 0.001,
+      "mode": "fallback",
+      "sha256": "8bcfdecf8d3933e9c813e74343a035f3ca45654ac7d022c7be2516f7707337b7"
+    },
+    "frequency-en/hybrid": {
+      "ms": 0.0,
+      "mode": "fallback",
+      "sha256": "8bcfdecf8d3933e9c813e74343a035f3ca45654ac7d022c7be2516f7707337b7"
+    },
+    "frequency-vi/off": {
+      "ms": 603.42,
+      "mode": "stop",
+      "sha256": "30d40a2691d030ee29eb74b611cc5289f47d7d9e0af2e4d7a1649628eea5446d"
+    },
+    "frequency-vi/lexical": {
+      "ms": 0.002,
+      "mode": "fallback",
+      "sha256": "c7075124f5b4863dc4cce0d27cbdc27409939e8ff4c02fb1db7f6ab8c886a2c4"
+    },
+    "frequency-vi/hybrid": {
+      "ms": 4187.229,
+      "mode": "length",
+      "sha256": "3d594a862d6e365c07a14733f2e6d45f555097668e2be3fec6cf4808c2f8089a"
+    }
+  },
+  "ollama": "0.40.26",
+  "parity": 62
+}

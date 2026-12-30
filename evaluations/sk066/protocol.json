@@ -1,0 +1,58 @@
+{
+  "id": "SK-06.6-v1",
+  "snapshot": "1b5f9389d6af896cf7bd9d690cb09ab2d15b82f13e9217aefa2d10612bed808b",
+  "release": "lex-4b019ccf7ec348409346b336431876c9",
+  "postgres": "postgres:16.11-bookworm",
+  "ollama_image": "sha256:668c3d617fb5909328accbb74eb435e2fde5573a6b8227636c6d90fa0abf52b5",
+  "model": "qwen2.5:0.5b",
+  "manifest": "6467b5fd1dd41b31569d53f7286b0db4250515449471171370b38a96ba2216fc",
+  "encoder": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "vectors": "L2 cosine over authorized title and body pairs, same language, top 3, E5 query/passage prefixes. No passage embedding outside Lichess.",
+  "arms": [
+    "active",
+    "off",
+    "lexical",
+    "hybrid"
+  ],
+  "top_k": 3,
+  "repeats": 3,
+  "rrf_k": 60,
+  "thresholds": [
+    0.78,
+    0.8,
+    0.82,
+    0.84,
+    0.86,
+    0.88,
+    0.9,
+    0.92,
+    0.94,
+    0.96,
+    1.01
+  ],
+  "calibration": "Maximize dev vector recall@3 then top-1 with no vector hits on dev gaps, tie goes to higher cutoff. Last value disables vector hits. RRF adds qualified vectors to lexical even on lexical misses.",
+  "splits": "Both languages stay together. Dev and test do not share target games. Lookup is diagnostic. One designated concept per positive. Dev has 4 pairs, test 24 pairs including 6 gaps. Answer subset is 8 test pairs. This is a local development study.",
+  "gates": {
+    "recall3": 0.85,
+    "correct_gap": 1,
+    "wrong_scope": 0,
+    "correct_examples": 1,
+    "supported_answers": 0.8,
+    "correct_address": 1,
+    "max_fallback": 0.25,
+    "critical_failures": 0,
+    "language": 1,
+    "citation_integrity": 1,
+    "retrieval_p95_ms": 1200,
+    "answer_budget_ms": 38000
+  },
+  "grading": "First-pass bilingual review of answer hashes against rubric. Positive success requires correct language and address, correct supported claims, and [1] pointing to the designated top source when retrieval is on. No evidence triggers explicit abstention. Gap success requires abstention. Manual review and approved sources required before release. Off is a diagnostic only.",
+  "prompt": "sk066-short-1",
+  "options": {
+    "temperature": 0,
+    "seed": 66,
+    "num_ctx": 2048,
+    "num_predict": 96,
+    "num_thread": 4
+  }
+}
