@@ -49,6 +49,8 @@ def test_batch_and_assessment(db,admin,web,tmp_path):
     item=current()
     assert item["puzzle"]["meta"]["id"]=="p2" and item["teaching"]["outcome"]=="pending"
     assert item["payload"]["revision"]==3 and item["moves_san"]==["Qh4#"]
+    assert item["teaching"]["advice"]["engine"]["moves"] == 1
+    assert item["teaching"]["advice"]["mates"] == ["Qh4#"]
     assert len(admin.get("/admin/lessons?quality_filter=priority").json())==1
     approve=dict(document_id=doc,revision=3,status="validated",action="approve",reason="test")
     assert admin.post("/admin/change",json=approve).json()["detail"]=="assessment_required"
@@ -68,6 +70,7 @@ def test_batch_and_assessment(db,admin,web,tmp_path):
     edit=approve|dict(document_id=concept+".en",action="edit",edit=changed)
     assert admin.post("/admin/change",json=edit).is_success
     assert current()["teaching"]["outcome"]=="pending"
+    assert current()["teaching"]["advice"] is None
     assert admin.post("/admin/assessment",json=data).status_code==409
     assert admin.post("/admin/change",json=edit|dict(action="validate",status="draft",revision=4,edit=None)).is_success
     assert admin.post("/admin/assessment",json=data|dict(en=4,previous=None)).json()["detail"]=="example_mismatch"

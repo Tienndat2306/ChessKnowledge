@@ -222,7 +222,7 @@ def create_app():
 
     @app.get("/admin/lessons")
     def lessons(status: str = "", language: str = "", q: str = Query("", max_length=180),
-                quality_filter: Literal["","priority","pending","ready","revise","tracked"] = "",
+                quality_filter: Literal["","priority","pending","ready","revise","tracked","annotated"] = "",
                 preferred: Literal["en", "vi"] = "vi",
                 offset: int = Query(0, ge=0), name=Depends(actor)):
         with engine.connect() as conn:

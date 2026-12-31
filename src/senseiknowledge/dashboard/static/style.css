@@ -106,6 +106,14 @@ dt{color:var(--muted)}dd{margin:0}
 .version{display:flex;margin:7px 0;width:100%;justify-content:start;font-size:13px;text-align:left;overflow-wrap:anywhere}
 .empty{padding:52px 28px;text-align:center}.empty p{max-width:320px;margin:10px auto}.empty .icon{width:32px;height:32px;color:#77908d}
 .pager{padding:16px;justify-content:center;border-top:1px solid var(--line)}
+.pager-lessons{flex-wrap:wrap;gap:10px 14px;padding:12px 16px}
+.pager-nav,.pager-jump{display:flex;align-items:center;gap:6px}
+.pager-nav button{min-width:36px;min-height:36px;padding:6px 8px}
+.pager-status{min-width:52px;text-align:center;font-size:13px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;padding:0 4px;white-space:nowrap}
+.pager-jump label{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--muted);white-space:nowrap}
+.pager-jump label input{margin-top:0;width:64px;min-height:36px;padding:6px 8px;text-align:center;font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+.pager-jump input::-webkit-inner-spin-button,.pager-jump input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.pager-jump button{min-height:36px;padding:6px 12px;font-size:13px;white-space:nowrap}
 .row{display:grid;grid-template-columns:1.25fr 1.2fr 1.2fr 1fr 100px;align-items:center;gap:18px;padding:16px 22px;border-top:1px solid var(--line)}
 .row>div{min-width:0}.row>div:first-child{font-weight:600}
 .labels{border:none;color:var(--muted);font-size:13px;background:#f8fafb;border-radius:14px 14px 0 0}
@@ -163,6 +171,7 @@ input[type=checkbox]{width:17px;min-height:17px;margin:0 7px 0 0;accent-color:va
  .panel-title,.reading,.hit,.inspector,.modalBody{padding:16px}#filter{padding:0 14px 14px}
  #replay{flex-direction:column}.board{width:100%;flex:auto}.moves{width:100%}.moves .line{justify-content:center}
  button,input,select,.tools select,.moves .line button{min-height:44px}.san button{min-height:38px}
+ .pager-lessons{padding:12px 10px}.pager-nav button,.pager-jump label input,.pager-jump button{min-height:40px}
  .controls{padding:12px}.controls button{flex:1;padding:9px;font-size:13px}
  .hit .line{flex-wrap:wrap}.reader{scroll-margin:10px}
 }
@@ -260,3 +269,12 @@ dialog:has(.comparison) .modalBody{display:grid;grid-template-columns:repeat(2,m
 .publication fieldset input{flex:none}
 .publication .tags{margin-top:12px}
 #confirmSet ul{max-height:35vh;overflow:auto;padding-left:20px}
+.screening{border-left:3px solid var(--green);padding:12px 14px;background:#fff;border-radius:6px;overflow-wrap:anywhere;margin:12px 0}
+.screening.watch{border-color:#aa6908;background:#fffaf1}
+.screening.check,.screening.blocked{border-color:#b54134;background:#fff5f3}
+.screening .line{flex-wrap:wrap;justify-content:space-between}
+.screening strong{font-size:13px}
+.screening ul{padding-left:18px}
+.screening small{display:block;color:var(--muted);margin-top:10px}
+.screening .draft-note{margin:4px 0 10px;line-height:1.55}
+#assessment .screening{background:var(--bg);min-width:0}

@@ -1,5 +1,7 @@
 # SK-06 · Local reviewer dashboard
 
+Select **Teaching quality → With AI review notes** to find the eleven annotated pairs. [Assisted review](SK068A.md) shows replay evidence and translation signals. **Use as editable draft** fills an empty note without selecting any criteria.
+
 See [SK-06.8](SK068.md) for the optional approval of both editions after a human assessment. Open **Releases** to select previously approved pairs and confirm a single release. Saving an assessment alone leaves approvals unchanged.
 
 Use **Retrieval inspector** to check [cited lesson excerpts](SK067.md) from the active release. Select the lesson language and the Vietnamese form of address when applicable. An ambiguous search can return ranked passages for review while withholding the suggested excerpt.

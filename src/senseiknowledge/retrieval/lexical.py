@@ -23,7 +23,11 @@ SEARCH = text(r"""
             END AS example,
             flags.supported, bool_or(flags.supported) OVER () AS has_support,
             lower(r.title) = ANY(CAST(:titles AS text[])) AS title_match,
-            flags.exact, ts_rank_cd(c.search_vector,to_tsquery('simple',:query)) AS score
+            flags.exact,
+            EXISTS (SELECT 1 FROM unnest(CAST(:labels AS text[])) AS topic
+                    WHERE ts_filter(c.search_vector, '{B}') @@ phraseto_tsquery('simple', topic))
+                AS body_match,
+            ts_rank_cd(c.search_vector,to_tsquery('simple',:query)) AS score
         FROM release_members m
         JOIN revisions r USING(document_id,revision)
         JOIN documents d USING(document_id)
@@ -46,7 +50,8 @@ SEARCH = text(r"""
         WHERE m.release_id=active.release_id AND r.status='published'
           AND d.domain=:domain AND d.language=:language
           AND :allowed AND c.search_vector @@ to_tsquery('simple',:query)
-          AND (:puzzle = '' OR :puzzle = ANY(c.aliases))
+          AND (:puzzle = '' OR (d.concept_id=:puzzle_concept AND :puzzle = ANY(c.aliases)))
+          AND (:promotion = '' OR passage.main ~ :promotion)
           AND (NOT :theory OR r.payload->'intents' IS NULL
                OR jsonb_exists(r.payload->'intents','definition'))
           AND (cardinality(CAST(:moves AS text[])) = 0 OR
@@ -62,7 +67,7 @@ SEARCH = text(r"""
           AND (:intent = '' OR flags.supported OR
                (r.payload->'intents' IS NULL AND (
                     :legacy OR (:intent = 'example' AND e.validation IS NOT NULL AND d.domain='chess'))))
-        ORDER BY d.concept_id,score DESC,c.ordinal
+        ORDER BY d.concept_id,body_match DESC,score DESC,c.ordinal
     ) best ON best.supported = best.has_support
     ORDER BY best.title_match DESC,best.exact DESC,best.score DESC,best.chunk_id LIMIT :limit
 """)

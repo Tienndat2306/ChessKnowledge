@@ -1,0 +1,24 @@
+{"id": "scholar-en", "arm": "hybrid", "ms": 24.6, "release": "lex-7c13abb5181c44bba34f00d7168606ec", "hits": ["chess.opening.scholars_mate", "lichess.puzzle.3030316769", "lichess.puzzle.3030316f6d"]}
+{"id": "scholar-vi", "arm": "hybrid", "ms": 13.59, "release": "lex-7c13abb5181c44bba34f00d7168606ec", "hits": ["chess.opening.scholars_mate", "lichess.puzzle.3030316372", "lichess.puzzle.3030317735"]}
+{"id": "pin-en", "arm": "hybrid", "ms": 14.98, "release": "lex-7c13abb5181c44bba34f00d7168606ec", "hits": ["chess.wiki.pin", "lichess.puzzle.3030313433", "lichess.puzzle.3030306a72"]}
+{"id": "pin-vi", "arm": "hybrid", "ms": 16.25, "release": "lex-7c13abb5181c44bba34f00d7168606ec", "hits": ["chess.wiki.pin"]}
+{"id": "skewer-en", "arm": "hybrid", "ms": 12.11, "release": "lex-7c13abb5181c44bba34f00d7168606ec", "hits": ["chess.wiki.skewer"]}
+{"id": "skewer-vi", "arm": "hybrid", "ms": 11.35, "release": "lex-7c13abb5181c44bba34f00d7168606ec", "hits": ["chess.wiki.skewer", "lichess.puzzle.3030316838"]}
+{"id": "fork-en", "arm": "hybrid", "ms": 11.95, "release": "lex-7c13abb5181c44bba34f00d7168606ec", "hits": ["chess.wiki.fork", "lichess.puzzle.3030314b52", "lichess.puzzle.3030307150"]}
+{"id": "fork-vi", "arm": "hybrid", "ms": 12.12, "release": "lex-7c13abb5181c44bba34f00d7168606ec", "hits": ["chess.wiki.fork", "lichess.puzzle.3030334958", "lichess.puzzle.3030307041"]}
+{"id": "stats-en", "arm": "hybrid", "ms": 9.95, "release": "lex-7c13abb5181c44bba34f00d7168606ec", "hits": []}
+{"id": "stats-vi", "arm": "hybrid", "ms": 11.21, "release": "lex-7c13abb5181c44bba34f00d7168606ec", "hits": ["lichess.puzzle.3030317752", "lichess.puzzle.3030317762", "lichess.puzzle.3030324d6d"]}
+{"id": "castle-en", "arm": "hybrid", "ms": 10.65, "release": "lex-7c13abb5181c44bba34f00d7168606ec", "hits": ["lichess.puzzle.3030333062", "lichess.puzzle.3030305a6f", "lichess.puzzle.3030314b52"]}
+{"id": "castle-vi", "arm": "hybrid", "ms": 12.74, "release": "lex-7c13abb5181c44bba34f00d7168606ec", "hits": []}
+{"id": "smother-en", "arm": "hybrid", "ms": 11.9, "release": "lex-7c13abb5181c44bba34f00d7168606ec", "hits": ["chess.wiki.smothered", "lichess.puzzle.3030326538"]}
+{"id": "smother-vi", "arm": "hybrid", "ms": 13.06, "release": "lex-7c13abb5181c44bba34f00d7168606ec", "hits": ["chess.wiki.smothered", "lichess.puzzle.3030325132", "lichess.puzzle.3030314b52"]}
+{"id": "discovery-en", "arm": "hybrid", "ms": 12.31, "release": "lex-7c13abb5181c44bba34f00d7168606ec", "hits": ["chess.wiki.discovery", "lichess.puzzle.3030335333", "lichess.puzzle.3030317043"]}
+{"id": "discovery-vi", "arm": "hybrid", "ms": 12.19, "release": "lex-7c13abb5181c44bba34f00d7168606ec", "hits": ["chess.wiki.discovery", "lichess.puzzle.3030317762", "lichess.puzzle.3030317043"]}
+{"id": "intermediate-en", "arm": "hybrid", "ms": 10.92, "release": "lex-7c13abb5181c44bba34f00d7168606ec", "hits": ["chess.wiki.zwischenzug"]}
+{"id": "intermediate-vi", "arm": "hybrid", "ms": 12.47, "release": "lex-7c13abb5181c44bba34f00d7168606ec", "hits": ["chess.wiki.zwischenzug", "lichess.puzzle.3030324d6d", "lichess.puzzle.3030317533"]}
+{"id": "promotion-en", "arm": "hybrid", "ms": 16.45, "release": "lex-7c13abb5181c44bba34f00d7168606ec", "hits": ["lichess.puzzle.3030317735", "lichess.puzzle.3030313853", "lichess.puzzle.3030336373"]}
+{"id": "promotion-vi", "arm": "hybrid", "ms": 15.43, "release": "lex-7c13abb5181c44bba34f00d7168606ec", "hits": ["lichess.puzzle.3030317735", "lichess.puzzle.3030316769"]}
+{"id": "defense-en", "arm": "hybrid", "ms": 12.94, "release": "lex-7c13abb5181c44bba34f00d7168606ec", "hits": []}
+{"id": "defense-vi", "arm": "hybrid", "ms": 14.74, "release": "lex-7c13abb5181c44bba34f00d7168606ec", "hits": ["lichess.puzzle.3030325650", "lichess.puzzle.3030316769", "lichess.puzzle.3030317533"]}
+{"id": "passed-en", "arm": "hybrid", "ms": 12.54, "release": "lex-7c13abb5181c44bba34f00d7168606ec", "hits": []}
+{"id": "passed-vi", "arm": "hybrid", "ms": 11.63, "release": "lex-7c13abb5181c44bba34f00d7168606ec", "hits": []}

@@ -1,6 +1,6 @@
 # SenseiKnowledge progress
 
-Updated 2026-12-30. [Setup and verification commands](../README.md) · [Design](../IMPLEMENTATION.md) · [Contract v1.0](../contracts/v1/openapi.json)
+Updated 2026-12-31. [Setup and verification commands](../README.md) · [Design](../IMPLEMENTATION.md) · [Contract v1.0](../contracts/v1/openapi.json)
 
 | Phase | State | Exit criteria and next work |
 |---|---|---|
@@ -15,16 +15,55 @@ Updated 2026-12-30. [Setup and verification commands](../README.md) · [Design](
 | SK-04.1E | Implemented in ChessSensei | [Answer checks](#sk-041e-ky-answer-checks) before generation and citation. The pilot stays off. |
 | SK-04.1F | Measurements and first pass complete, independent review pending | [Follow-up results](SK041F.md). No mode qualified. Keep Ky off. |
 | SK-05 | Implemented and tested on synthetic data | [Approved collection](COLLECTION.md), resumable batches, quarantine, Parquet, DuckDB and revocation. Real sources require verified permission records. |
-| SK-06 | Complete on isolated data | [Bilingual reviewer dashboard](DASHBOARD.md), scheduled collection, retrieval evidence, correction and release rollback. Local access only. |
+| SK-06 | Complete on the private demo | [Release and acceptance results](SK06-release.md). All 106 collected pairs published, plus the original demo lesson. |
 | SK-06.2 | Implemented on isolated data | [Dashboard import](INTAKE.md) with permission checks, previews, duplicate detection, checkpoint recovery and EN/VI review. |
 | SK-06.3 | Implemented on isolated data | [Local processing and reviewer tools](PROCESSING.md) for document conversion, OCR, metadata, translation, semantic review and Stockfish. |
 | SK-06.4 | Implemented and verified on isolated data | [Automated chess collection](FEEDS.md), source authorization, scheduling, draft validation and monitoring. |
-| SK-06.4I | Implemented and measured on the local demo | [100 enriched puzzle pairs and 6 bilingual references](SK064I.md). Human review pending. |
-| SK-06.5 | Implemented and evaluated, human review pending | [Teaching quality](SK065.md) covers 100 Lichess pairs and 6 references. Review 43 priority pairs first. |
-| SK-06.6 | Local evaluation complete, pilot blocked | [RAG results](SK066.md) and [EN/VI explorer](../evaluations/results/sk066/index.html). Repeat on approved lessons after review. |
-| SK-06.7 | Implemented, pilot blocked | [Retrieval and cited previews](SK067.md). Human review and end-to-end Ky testing remain open. |
-| SK-06.8 | Technical checks and rehearsal complete, human decisions pending | [Review and release guide](SK068.md). No new live release. |
+| SK-06.4I | Complete | [100 enriched puzzle pairs and 6 bilingual references](SK064I.md). |
+| SK-06.5 | Complete | [Teaching quality](SK065.md). The owner reviewed all 106 collected pairs, including 43 priority pairs. |
+| SK-06.6 | Local evaluation complete, pilot blocked | [Initial RAG results](SK066.md) and [post-release replay](SK06-release.json). |
+| SK-06.7 | Complete, pilot blocked | [Retrieval and cited previews](SK067.md). See the [Master Ky evaluation](KY-RELEASE.md) on the released demo. |
+| SK-06.8 | Released on the demo | [Release guide](SK068.md). All 214 active editions verified. Restore and rollback passed on a clone. |
+| SK-06.8A | Complete | [Assisted review](SK068A.md) and [initial inventory](SK06-release.csv). No pending pairs in the tracked collection. |
+| Master Ky after SK-06 | Evaluated, pilot blocked | [72 synthetic turns](KY-RELEASE.md) and [answer explorer](../evaluations/results/ky_release/index.html). Fix topic routing and source checks before expanding. |
+| SK-06.9A | Implemented in ChessSensei, pilot blocked | All 214 canonical cues reached the intended lesson. Review excerpt selection and answer quality next. |
+| SK-06.9B | Released on the private demo, pilot blocked | [Evidence selection and Ky replay](SK069B.md) and [current inventory](SK069B-release.csv). |
+| SK-06.9C | Implemented in ChessSensei, pilot blocked | Verified Lichess identity, replay-based explanations and Vietnamese address selection. See `docs/SK069C.md` in ChessSensei. |
 | SK-07 | Planned | Evaluate additional chess mentors independently. The project scope stays chess only. |
+
+## SK-06.9C · Master Ky client follow-up
+
+2026-12-31. Tested the ChessSensei client against isolated copies of the same SK-06.9B release. The original 24 questions produced 16 correct citations for 16 answerable questions and eight acknowledgements of missing material. A separate first pass on new wording exposed a mistaken defense lookup and two en passant questions that bypassed retrieval. ChessSensei now handles these cases explicitly. See its `docs/SK069C.md` for the measurements. The knowledge service and published revisions are unchanged. Keep retrieval disabled for players pending independent review.
+
+## SK-06.9B · Passage selection and reviewed explanations
+
+2026-12-31. The owner approved the three bilingual pairs and their sources on review sheet `9a6a37e51d19` via chat. Published Knight fork v2, Intermediate move v2 and Lichess 001w5 v4 together to demo release `lex-f3df40e27bf14c2486daf8e2350020dc`. Verified all 214 editions and tested rollback and reactivation on a restored clone. The other 208 editions are unchanged. The reviewer can expand focused evidence to the complete text. The v1.0 API still returns the original chunk and its citation.
+
+SK-01 and SK-06 acceptance passed with 227 application tests and Chrome checks. All 51 evaluation tests passed separately. The [48-question replay](SK069B-release.json) retained the previous results. The [Master Ky regression](SK069B-results.csv) used the SK-06.9A backend in isolation. Correct citations rose from 12/16 to 15/16 with zero wrong citations. Ky acknowledged all eight gaps. The Vietnamese puzzle title still takes priority over its explicit ID in the client. Keep the pilot disabled pending answer work and independent review on new questions.
+
+## SK-06.9A · ChessSensei routing follow-up
+
+2026-12-31. The ChessSensei client now recognizes six EN/VI tactics and case-sensitive Lichess IDs. Verified v1.0 against `lex-7c13abb5181c44bba34f00d7168606ec`. Replaying the original 24 lexical turns through isolated Ky sessions returned the expected lesson on all 16 positives, with 12 correct citations and four abstentions. All eight gaps were acknowledged. See `docs/SK069A-results.csv` in ChessSensei. Historical evaluation files remain unchanged. Keep the pilot disabled pending further work and a new evaluation.
+
+## Master Ky · Post-release evaluation
+
+2026-12-31. Evaluated Qwen3 1.7B against isolated copies of `lex-7c13abb5181c44bba34f00d7168606ec` using 24 frozen bilingual questions per arm, including guest and signed-in routes. Direct lexical search ranked all 16 targets first and returned no results for all eight gaps. Ky sent three of the 16 answerable questions to retrieval and cited the target twice. Both citations lacked the full requested explanation. A third citation confused smothered mate with a rook puzzle. Both retrieval arms handled all eight gaps correctly but failed the release criteria. The control also failed. Keep retrieval disabled. No ChessSensei changes or SK-07 deployment.
+
+The follow-up routing audit returned only three lookup labels for 214 release cues, including zero for 200 puzzle ID probes. Rechecked the full demo release and 96 ChessSensei tests in isolation. First-pass grades are bound to the synthetic answer hashes. Independent review is still required before deployment.
+
+## SK-06 · Demo release and acceptance
+
+2026-12-31. The project owner confirmed the remaining 104 bilingual pairs and sources via chat against packet `d438963f110d`. Rechecked the revision and source stamps before recording the decisions. The demo audit trail totals 106 assessments, 212 edition approvals and 106 pair publication events. Four Wikimedia and 100 Lichess pairs followed the initial two Wikimedia pairs. The active release `lex-7c13abb5181c44bba34f00d7168606ec` contains 107 lessons including the original demo seed. The five foundation drafts still need display permission and human review.
+
+Fixed an incorrect promotion match based on shared squares. Replayed 48 existing questions through FastAPI TestClient on the demo database. All 26 available targets ranked first, 24 were cited and two ambiguous previews declined. Ten questions target unpublished drafts. All 12 gap questions returned no hits. This is a regression check after tuning. A fresh end-to-end Ky evaluation remains necessary. ChessSensei, the main database and collection schedules were unchanged.
+
+Verified all 214 active editions. Restored the backup into an isolated PostgreSQL clone, rolled back to the 7, 3 and 1 lesson releases, then reactivated all 107 lessons. SK-01 and SK-06 acceptance passed with 201 application tests and Chrome checks. All 44 evaluation tests passed separately. Starlette emitted an AnyIO deprecation warning. [Commands and details](SK06-release.md)
+
+## SK-06.8A · Assisted bilingual review
+
+2026-12-31. Screened all 106 tracked pairs, with 63 routine reviews and 43 requiring closer attention. Added bilingual AI notes for six Wikimedia and five Lichess pairs, bound to both payload digests. Reproduced E5 rankings for the 100 authorized Lichess pairs. Rechecked 11 solver moves across five puzzles using Stockfish 15.1. The only difference involved two valid immediate mates in 001KR.
+
+The project owner confirmed both v1 editions and source attribution of Absolute and relative pins and Smothered mate via chat. The demo records two assessments and four approvals. No publication, schedule or ChessSensei changes. Verified the live read-only report against the archive, all 11 notes in both languages, 194 application tests, 44 evaluation tests and Chrome checks for desktop and mobile. Starlette emitted a deprecation warning.
 
 ## SK-06.8 · Review and release
 

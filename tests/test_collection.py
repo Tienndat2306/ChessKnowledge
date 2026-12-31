@@ -248,6 +248,28 @@ def test_no_redirect_or_oversize_download(tmp_path, monkeypatch, code, size):
 
 
 @POSTGRES
+@pytest.mark.parametrize("language,query", [
+    ("en", "Can a pawn promote on b8 after a7?"),
+    ("vi", "Tốt a7 phong cấp trên b8 được không?"),
+])
+def test_shared_squares_do_not_establish_promotion(db, http, tmp_path, language, query):
+    with db.begin() as conn:
+        collection.register(conn, policy())
+    item = lesson(language)
+    item.pop("example")
+    body = "A pawn on a7 guards b8." if language == "en" else "Tốt a7 kiểm soát b8."
+    for n, suffix in enumerate(("", "\n\nAlternative · axb8=N", " axb8=N")):
+        batch = f"test-promo-{n}"
+        put(tmp_path, item | dict(revision=n + 1, text=body + suffix))
+        collection.collect(db, tmp_path, SOURCE, batch)
+        with db.begin() as conn:
+            review.validate(conn, batch)
+            approve(conn, batch)
+            review.publish(conn, batch)
+        assert bool(lookup(http, query=query, language=language)["hits"]) == (n == 2)
+
+
+@POSTGRES
 def test_rebuild_keeps_other_source_and_rollback_cannot_restore(db, http, tmp_path):
     with db.begin() as conn:
         ingest(conn, ROOT / "fixtures/seed")
@@ -290,3 +312,35 @@ def test_bad_pdf_does_not_create_a_partial_lesson(db, tmp_path):
         assert not conn.scalar(text("SELECT count(*) FROM revisions"))
         with pytest.raises(ValueError):
             review.publish(conn, "bad-pdf")
+
+
+@POSTGRES
+def test_body_phrase_outranks_repeated_alias_in_another_chunk(db, http, tmp_path):
+    with db.begin() as conn:
+        collection.register(conn, policy())
+    item = lesson("en")
+    item.pop("example")
+    intro = "A passed piece is protected. A pawn advances. " * 23
+    target = "A passed pawn has no enemy pawns ahead on its file or either adjacent file."
+    put(tmp_path, item | dict(title="Pawn lessons", topic="endgame", aliases=["passed pawn"],
+                              text=intro + "\n\n" + target + " Consider the king. " * 10))
+    collection.collect(db, tmp_path, SOURCE, "sections")
+    with db.begin() as conn:
+        review.validate(conn, "sections")
+        approve(conn, "sections")
+        review.publish(conn, "sections")
+    hit, = lookup(http, query="passed pawn", language="en")["hits"]
+    assert target in hit["text"] and hit["chunk_id"].endswith("c02")
+
+
+@POSTGRES
+def test_alias_cannot_impersonate_lichess_id(db, http, tmp_path):
+    with db.begin() as conn:
+        collection.register(conn, policy())
+    put(tmp_path, lesson("en") | dict(aliases=["001w5"], text="An unrelated lesson."))
+    collection.collect(db, tmp_path, SOURCE, "alias-collision")
+    with db.begin() as conn:
+        review.validate(conn, "alias-collision")
+        approve(conn, "alias-collision")
+        review.publish(conn, "alias-collision")
+    assert not lookup(http, query="Lichess 001w5", language="en")["hits"]

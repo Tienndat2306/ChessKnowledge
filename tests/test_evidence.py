@@ -40,6 +40,14 @@ def test_positions_and_natural_defense_are_distinct():
     assert not parameters("Làm sao để ngăn?")["allowed"]
 
 
+@pytest.mark.parametrize("query", [
+    "underpromotion at b8", "promotes on a1", "Tốt phong hậu", "phong cap", "exd8=R+",
+])
+def test_promotion_evidence(query):
+    assert parameters(query)["promotion"]
+    assert not parameters("Vì sao vua phòng thủ ô b8?")["promotion"]
+
+
 def test_san_and_case_sensitive_puzzle_codes():
     assert parameters("Why Qxb2 after Qb4+?")["moves"] == ["qb4", "qxb2"]
     assert parameters("Lichess puzzle 000Sa")["puzzle"] == "000Sa"

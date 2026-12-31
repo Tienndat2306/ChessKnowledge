@@ -13,6 +13,7 @@ const glyphs = {
  history:'M3 11a9 9 0 1 1 2 7M3 4v7h6M12 7v5l4 2',
  refresh:'M4 10a8 8 0 0 1 14-4l2 3m0-6v6h-6M20 14a8 8 0 0 1-14 4l-2-3m0 6v-6h6',
  menu:'M3 6h18M3 12h18M3 18h18',out:'M10 4H4v16h6m4-13 5 5-5 5m-6-5h11',
+ first:'M6 5v14M18 5l-7 7 7 7',last:'M18 5v14M6 5l7 7-7 7',
  arrow:'m9 5 7 7-7 7',back:'m15 5-7 7 7 7',check:'m4 12 5 5L20 6',close:'m6 6 12 12M6 18 18 6',
  alert:'M12 3 1 21h22zM12 9v5m0 3v.5',clock:'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M12 6v6l4 2',
  verified:'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M7 12l3 3 7-7',
@@ -109,9 +110,29 @@ function sidebar(){
 function heading(){
  return `<div class="heading"><div><h1>${pages[page][1]}</h1><p>${pages[page][2]}</p></div>${page==='lessons'?btn('nav',t('inspect'),'inspect','primary','inspect'):''}</div>`;
 }
-function pager(hasMore){
+function pager(hasMore,total){
  if(!offset&&!hasMore) return '';
- return `<div class="pager">${offset?btn('prev',t('prev'),'back'):''}${t('page')} ${1+offset/summary.page_size}${hasMore?btn('next',t('next'),'arrow'):''}</div>`;
+ const current=1+Math.floor(offset/summary.page_size);
+ if(total===undefined){
+  return `<div class="pager">${offset?btn('prev',t('prev'),'back'):''}${t('page')} ${current}${hasMore?btn('next',t('next'),'arrow'):''}</div>`;
+ }
+ const totalPages=Math.max(current,Math.ceil(total/summary.page_size));
+ const atFirst=current<=1, atLast=current>=totalPages;
+ const nav=(act,label,glyph,disabled,key='')=>
+  `<button type="button" data-act="${act}" data-key="${e(key)}" aria-label="${e(label)}" title="${e(label)}" ${disabled?'disabled':''}>${icon(glyph)}</button>`;
+ return `<div class="pager pager-lessons">
+  <div class="pager-nav">
+   ${nav('first',t('firstPage'),'first',atFirst)}
+   ${nav('prev',t('prev'),'back',atFirst)}
+   <span class="pager-status" aria-label="${e(t('page'))} ${current} / ${totalPages}">${current} / ${totalPages}</span>
+   ${nav('next',t('next'),'arrow',atLast)}
+   ${nav('last',t('lastPage'),'last',atLast,String(totalPages))}
+  </div>
+  <form id="pageJump" class="pager-jump" data-max="${totalPages}">
+   <label><span>${e(t('goToPage'))}</span><input name="page" type="number" min="1" max="${totalPages}" step="1" required inputmode="numeric" placeholder="${current}"></label>
+   <button type="submit">${e(t('go'))}</button>
+  </form>
+ </div>`;
 }
 function metrics(){
  const counts=summary.library;
@@ -134,8 +155,8 @@ function library(){
  <form id="filter"><div class="search">${icon('search')}<input name="q" placeholder="${t('searchHint')}" value="${e(query)}" maxlength="180" aria-label="${t('search')}" type="search"><button>${t('find')}</button></div>
  <div class="tools"><select name="status" aria-label="${t('status')}">${options({'':t('allStates'),...Object.fromEntries(Object.entries(states).slice(0,6))},statusFilter)}</select>
  <select name="language" aria-label="${t('coverage')}">${options({'':t('allLessons'),bilingual:t('bilingual'),missing:t('incomplete'),en:t('hasEnglish'),vi:t('hasVietnamese')},lang)}</select></div>
- <select name="quality" aria-label="${t('qTitle')}">${options({'':t('qTitle')+' · '+t('qAll'),priority:t('qPriority'),pending:t('qPending'),revise:t('qRevise'),ready:t('qReady'),tracked:t('qTracked')},qualityFilter)}</select></form>
- <div id="items">${items()}</div>${pager(total>offset+summary.page_size)}</section>
+ <select name="quality" aria-label="${t('qTitle')}">${options({'':t('qTitle')+' · '+t('qAll'),annotated:t('aiNotes'),priority:t('qPriority'),pending:t('qPending'),revise:t('qRevise'),ready:t('qReady'),tracked:t('qTracked')},qualityFilter)}</select></form>
+ <div id="items">${items()}</div>${pager(total>offset+summary.page_size,total)}</section>
  <section class="panel reader" id="reader" tabindex="-1">${empty(total?t('opening'):t('selectLesson'))}</section></div>`;
 }
 function items(){
@@ -201,11 +222,13 @@ function teachingPanel(r,current){
   ${q.reason?`<p>${e(q.reviewer)} · ${date(q.assessed_at)}<br>${e(q.reason)}</p>`:''}
   ${!q.same_example?`<p class="warn">${t('example_mismatch')}</p>`:''}
   ${ranks}
+  ${advicePanel(q.advice)}
   ${valid?btn('assess',t('assessment'),'verified',q.outcome==='ready'?'':'primary'):`<p>${t('validated_pair_required')}</p>`}
  </section>`;
 }
 function assessmentForm(q){
  return `<form id="assessment"><p>${t('qExplain')}</p>
+  ${advicePanel(q.advice,true)}
   ${Object.entries(criteria).map(([key,label])=>`<label><input type="checkbox" name="${key}" ${q.checks?.[key]?'checked':''}>${t(label)}</label>`).join('')}
   <label class="q-comment">${t('qNote')}<textarea name="reason" maxlength="500" required rows="2"></textarea></label>
   ${q.token?`<label class="q-comment">${t('qAfter')}<select name="approval">
@@ -333,10 +356,12 @@ function inspector(){
 }
 function results(data){
  const p=data.preview,c=p.citation;
+ const focused=c&&p.focus&&p.focus!==p.excerpt&&p.excerpt.includes(p.focus);
  const detail=p.status==='ambiguous'?t('ambiguousEvidence'):p.status==='invalid'?t('invalidEvidence'):'';
  const preview=`<section class="panel evidence"><h2>${c?t('citedExcerpt'):t('noEvidence')}</h2>
  <p lang="${e(p.language)}">${e(p.message)}</p>
- ${c?`<blockquote class="body" lang="${e(p.language)}">${e(p.excerpt)}</blockquote>
+ ${c?`<blockquote class="body" lang="${e(p.language)}">${e(focused?p.focus:p.excerpt)}</blockquote>
+ ${focused?`<details><summary>${t('fullEvidence')}</summary><p lang="${e(p.language)}" class="body">${e(p.excerpt)}</p></details>`:''}
  <small>[1] ${e(c.title)} · ${e(c.attribution)} · ${e(c.source_id)} · ${e(c.chunk_id)}</small>`:e(detail)}</section>`;
  const header=`<div class="resultHead"><b>${data.hits.length} ${t('matches')}</b> · ${e(data.release_id)}
  <p>${t('intent')}: ${e(label(data.intent)||t('general'))} · ${t('keywords')}: ${e(data.terms.join(', '))}</p>
@@ -344,7 +369,7 @@ function results(data){
  <div class="tags">${tags(data.labels)}</div></div>${preview}`;
  if(!data.hits.length)return header+empty(data.allowed?t('noMatch'):t('unsupported'));
  return header+data.hits.map((r,i)=>`<article class="panel hit"><div class="line"><h2>${i+1}. ${e(r.title)}</h2>${btn('open', t('view'),'book','',ref(r))}</div>
- <p class="body" lang="${r.language}">${e(r.text)}</p><div class="tags">${tags([r.language.toUpperCase(),label(r.domain),r.supported?t('intentMatch'):t('noIntent'),r.title_match?t('titleMatch'):r.exact?t('aliasMatch'):t('keywordMatch'),t('score')+' '+Number(r.score).toFixed(5)])}</div>
+ <p class="body" lang="${r.language}">${e(r.text)}</p><div class="tags">${tags([r.language.toUpperCase(),label(r.domain),r.supported?t('intentMatch'):t('noIntent'),r.title_match?t('titleMatch'):r.exact?t('aliasMatch'):t('keywordMatch'),...(r.body_match?[t('bodyMatch')]:[]),t('score')+' '+Number(r.score).toFixed(5)])}</div>
  <details open><summary>${t('why')}</summary>
  <p>${t('explanation',r.revision)}</p>
  ${details([[t('chunk'),r.chunk_id],[t('indexed'),r.keywords.join(', ')],[t('source'),r.source_id],[t('address'),r.locator],[t('attribution'),r.attribution],[t('permission'),r.permission_evidence],[t('expiry'),date(r.expires_at)],[t('approvedBy'),r.reviewer],[t('time'),date(r.reviewed_at)],[t('reason'),r.reason],['SHA-256',r.normalized_digest]])}</details></article>`).join('');
@@ -468,6 +493,7 @@ async function load(){
  const records=['inspect','intake'].includes(page)?[]:await api(url);
  const plan=page==='releases'?await api('publication'):null;
  if(id!==sequence)return;
+ if(page==='lessons'&&offset>0&&!records.length){offset=0;return load();}
  list=records;
  if(page==='lessons'){
   if(!selected && list.length)selected=ref(list[0]);
@@ -512,6 +538,12 @@ async function clickAction(button){
  if(act.startsWith('intake-'))return intakeAction(act,key);
  if(act.startsWith('feed-'))return feedAction(act);
  if(act==='assist')return requestAssistance(button,key);
+ if(act==='useAdvice'){
+  const target=$('assessment').elements.reason;
+  if(!target.value.trim())target.value=$('assessment').querySelector('.draft-note').textContent;
+  target.focus();
+  return;
+ }
  if(act==='locale'){await changeLocale(key);return}
  if(act==='compare'||act==='assess'){
   const assess=act==='assess',q=lesson.teaching;
@@ -540,7 +572,12 @@ async function clickAction(button){
   return;
  }
  if(act==='filter'){lang=key;offset=0;selected=null;query=statusFilter=qualityFilter='';await load();return}
- if(act==='prev'||act==='next'){offset+=(act==='prev'?-1:1)*summary.page_size;selected=null;await load();$('view').focus();return}
+ if(act==='first'||act==='prev'||act==='next'||act==='last'){
+  if(button.disabled)return;
+  const nextOffset=act==='first'?0:act==='last'?(Math.max(1,Number(key)||1)-1)*summary.page_size:Math.max(0,offset+(act==='prev'?-1:1)*summary.page_size);
+  if(nextOffset===offset)return;
+  offset=nextOffset;selected=null;await load();$('view').focus();return;
+ }
  if(act==='select'){await choose(key,!!button.closest('#items'));return}
  if(act==='move'){
   const label=button.getAttribute('aria-label');
@@ -576,6 +613,10 @@ document.addEventListener('change',ev=>{
  if(ev.target.closest('#filter'))$('filter').requestSubmit();
 });
 document.addEventListener('input',ev=>{
+ if(ev.target.matches('#assessment textarea')){
+  const copy=$('assessment').querySelector('[data-act=useAdvice]');
+  if(copy)copy.disabled=!!ev.target.value.trim();
+ }
  if(ev.target.closest('#probe'))$('results').innerHTML=empty(t('lookupHint'));
 });
 document.addEventListener('submit',async ev=>{
@@ -595,6 +636,14 @@ document.addEventListener('submit',async ev=>{
    await previewInput(f);
   }else if(f.id==='filter'){
    query=values.q;lang=values.language;statusFilter=values.status;qualityFilter=values.quality;offset=0;selected=null;await load();
+  }else if(f.id==='pageJump'){
+   const max=Math.max(1,Number(f.dataset.max)||1);
+   const raw=Number.parseInt(values.page,10);
+   if(!Number.isFinite(raw))return;
+   const target=Math.min(max,Math.max(1,raw));
+   const nextOffset=(target-1)*summary.page_size;
+   if(nextOffset===offset){f.elements.page.value='';return}
+   offset=nextOffset;selected=null;await load();$('view').focus();
   }else if(f.id==='publication'){
    const selected=[...f.querySelectorAll('input:checked')];
    if(!selected.length)return;

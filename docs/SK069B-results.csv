@@ -1,0 +1,25 @@
+case,path,language,expected_concept,ky_query,rank_one,citation,source,lookup_ms,turn_ms,direct_ms,reply_sha256
+scholar-en,guest,en,chess.opening.scholars_mate,Scholar's Mate explanation,chess.opening.scholars_mate,chess.opening.scholars_mate.en.r1.c01,ollama,61.53,3878.11,12.75,bd5acca09ac6305c704b2d0dad9fad9759125115add3ac9268d1af66a5790fb4
+scholar-vi,guest,vi,chess.opening.scholars_mate,chiếu hết bốn nước giải thích,chess.opening.scholars_mate,chess.opening.scholars_mate.vi.r1.c01,ollama,17.22,5425.0,10.61,dc372a3cdfba85fcfeaec40d6d3ab786267f80171fc9529d7b1419f5b6b546be
+pin-en,guest,en,chess.wiki.pin,pin,chess.wiki.pin,chess.wiki.pin.en.r1.c01,ollama,20.8,8711.2,7.31,4cb9372651d3d2891971909f900422b90a68a7134566eb7caf69ed2f13fc38d0
+pin-vi,guest,vi,chess.wiki.pin,ghim quân,chess.wiki.pin,chess.wiki.pin.vi.r1.c01,ollama,53.79,14255.46,8.06,a6c22f9ba0785888c0ef53328576d4f59c176d8cb61c57968bf038086230d936
+skewer-en,guest,en,chess.wiki.skewer,skewer explanation,chess.wiki.skewer,chess.wiki.skewer.en.r1.c01,ollama,48.46,6243.5,7.38,771018f590abfcc5bc64cad452251cb4c1061ac21af619656c15fe9bf09566ab
+skewer-vi,guest,vi,chess.wiki.skewer,đòn xiên giải thích,chess.wiki.skewer,chess.wiki.skewer.vi.r1.c01,ollama,43.96,9510.31,7.73,61ae8dc15a45b758e2074f39a27676217b001970e1d412461cb1fbd877339e93
+fork-en,guest,en,chess.wiki.fork,knight fork explanation,chess.wiki.fork,chess.wiki.fork.en.r2.c01,ollama,31.46,11554.37,7.28,245e25330a6b620cdf895d2aa9fb002efef7a3dc4f0191b45738cfd2ad24c173
+fork-vi,guest,vi,chess.wiki.fork,đòn chĩa mã giải thích,chess.wiki.fork,chess.wiki.fork.vi.r2.c01,ollama,57.35,10621.66,8.02,2dd1e45a568dc519d6f51e61aace85d9809e356a58ebb369e8207cae75061590
+stats-en,guest,en,,,,,fallback,,9.22,5.86,4b671a6788d329c24b19c4a65bfdd80ede3e96f0edf629e8c250769aa170d296
+stats-vi,guest,vi,,,,,fallback,,7.48,5.71,14cab94938d5c69088fd48ffe6d1eb5a9c86dbd4486000f859e5b7d2c5415c69
+castle-en,guest,en,,castling rules,,,fallback,30.84,37.15,8.06,d02c937ce575e9d3466eafcb7d36eb19e4752035c6640176f4b50ca8334d40a7
+castle-vi,guest,vi,,nhập thành luật,,,fallback,28.6,36.1,10.28,b4281e0a7656c15e7c986e9baf8c1527f534e88f6ac4c764de56c6abb155985a
+smother-en,signed,en,chess.wiki.smothered,smothered mate explanation,chess.wiki.smothered,chess.wiki.smothered.en.r1.c01,ollama,17.65,5424.74,9.11,5e14442b54ab221e2aed5f52a282433be6966aae068e82d463021d1051da5df5
+smother-vi,signed,vi,chess.wiki.smothered,chiếu hết ngạt giải thích,chess.wiki.smothered,chess.wiki.smothered.vi.r1.c01,ollama,16.48,4565.27,10.45,330785f11e906f75c43ec7fda7dbd8f1d7043ec302ef13744bebd16a2fc33ff6
+discovery-en,signed,en,chess.wiki.discovery,discovered check,chess.wiki.discovery,chess.wiki.discovery.en.r1.c01,ollama,27.08,4205.96,8.72,c79d31052d777c98d5fd38134906eac8754a12ac73e188f30443a592f62cc4a9
+discovery-vi,signed,vi,chess.wiki.discovery,chiếu mở,chess.wiki.discovery,chess.wiki.discovery.vi.r1.c01,ollama,25.43,4559.33,11.29,c991e0646e34251fdddb7a25d4265030bd5ea59f97bf4080f95e84ae79f2f1d7
+intermediate-en,signed,en,chess.wiki.zwischenzug,zwischenzug explanation,chess.wiki.zwischenzug,chess.wiki.zwischenzug.en.r2.c01,ollama,23.39,8870.42,11.22,30023daa2b08b241131ee79147e6fa0475379704d4fe2f5df253a00262e41fec
+intermediate-vi,signed,vi,chess.wiki.zwischenzug,nước trung gian giải thích,chess.wiki.zwischenzug,chess.wiki.zwischenzug.vi.r2.c01,ollama,23.98,9077.7,10.93,6bccbe774abfa032f69256c6e2f2e2e2adb6d7f6bf439bee3bd42d5b133d648d
+promotion-en,signed,en,lichess.puzzle.3030317735,Lichess 001w5,lichess.puzzle.3030317735,lichess.puzzle.3030317735.en.r4.c01,ollama,25.84,6325.42,7.93,e00c121e5d1f06ab29ec36aa296503f483e643eb313ddcf4e87a705ab3cbdf68
+promotion-vi,signed,vi,lichess.puzzle.3030317735,Lichess 001w5,lichess.puzzle.3030317735,,fallback,20.27,57.66,7.54,32aab6270ac5c8792d9300eab7e574c3effbb4205e741f15b54b18ba55545aeb
+defense-en,signed,en,,Scholar's Mate defense,,,fallback,17.12,43.62,10.43,d02c937ce575e9d3466eafcb7d36eb19e4752035c6640176f4b50ca8334d40a7
+defense-vi,signed,vi,,chiếu hết bốn nước phòng thủ,,,fallback,15.69,41.03,8.97,b4281e0a7656c15e7c986e9baf8c1527f534e88f6ac4c764de56c6abb155985a
+passed-en,signed,en,,passed pawn definition,,,fallback,16.91,51.21,7.95,d02c937ce575e9d3466eafcb7d36eb19e4752035c6640176f4b50ca8334d40a7
+passed-vi,signed,vi,,tốt thông định nghĩa,,,fallback,16.79,37.83,9.68,4aa91143c7d517106eaf82bf311f1b22d0e54952cb87e0a470a9c90df42158d3

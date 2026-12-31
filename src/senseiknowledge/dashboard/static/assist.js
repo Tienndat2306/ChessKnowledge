@@ -1,4 +1,23 @@
 'use strict';
+function advicePanel(a,canCopy=false){
+ if(!a)return '';
+ const level={standard:'reviewStandard',watch:'reviewWatch',check:'reviewCheck',blocked:'reviewBlocked'}[a.level];
+ const flags=a.flags.map(k=>t(k));
+ const facts=[];
+ if(a.line)facts.push([t('verifiedLine'),a.line],[t('legalReplies'),a.replies]);
+ if(a.mates?.length)facts.push([t('mateOptions'),a.mates.join(', ')]);
+ if(a.squares?.length)facts.push([t('differentSquares'),a.squares.join(', ')]);
+ if(a.ranks)facts.push(['E5 · EN → VI / VI → EN',a.ranks.join(' / ')]);
+ if(a.engine)facts.push([a.engine.name+' · '+t('savedAnalysis'),t('differentMoves',a.engine.differences)+' / '+a.engine.moves]);
+ const draft=a.note?.[ui]||(a.line?`${t('verifiedLine')} · ${a.line}. ${flags[0]||t('compareReason')}`:'');
+ return `<aside class="screening ${e(a.level)}">
+  <div class="line"><b>${t('screening')}</b><strong>${t(level)}</strong></div>
+  ${facts.length?details(facts):''}
+  ${flags.length?`<ul>${flags.map(f=>'<li>'+e(f)+'</li>').join('')}</ul>`:''}
+  ${draft?`<small>${a.note?t('aiDraft'):t('machineDraft')}</small><p class="draft-note">${e(draft)}</p>`:''}
+  ${canCopy&&draft&&draft.length<=500?btn('useAdvice',t('insertDraft')):''}
+  <small>${t('adviceOnly')}</small></aside>`;
+}
 function reviewTools(r){
  if(!r.payload||!r.eligible||r.status==='withdrawn')return '';
  const similarity=r.embedding?btn('assist',t('similarity'),'inspect','','similarity'):'';

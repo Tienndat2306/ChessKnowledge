@@ -1,0 +1,90 @@
+{
+  "chess.wiki.pin": {
+    "digests": [
+      "03fce0825f2793980bbc04d8e68c11cecedc40cfedeba052e1a5d878af0a4843",
+      "a5cf3b99a30c7b3cc2f2ce91a82ef10b1472f99736fff6bcf656a0fed00947c8"
+    ],
+    "en": "After Re1 every knight move from e7 would expose the king on e8. The queen comparison correctly says the move may be legal. Ask the student to identify the piece behind the knight first.",
+    "vi": "Sau Re1, mã e7 không thể rời cột e vì sẽ để vua e8 bị chiếu. Hai bản đều nói đúng rằng khi quân phía sau là hậu, mã có thể được phép đi. Nên hỏi học viên quân nào đứng sau mã trước."
+  },
+  "chess.wiki.smothered": {
+    "digests": [
+      "715590bb297122d453da82e887d9eebacaf8f7b4a5e50ceb3530167aebb6b921",
+      "d43cdcf67f252e30a7e98ad9db0a153220edcbbe669224e527f7aca04536a94e"
+    ],
+    "en": "The rook on g8 and the pawns on g7 and h7 take away all three escape squares. Nf7# is mate. Both editions explain why blocking or capturing fails.",
+    "vi": "Xe g8 và hai tốt g7, h7 chiếm cả ba ô thoát. Nf7# là chiếu hết. Cả hai bản đều giải thích vì sao không thể chắn chiếu hoặc bắt mã."
+  },
+  "chess.wiki.fork": {
+    "digests": [
+      "693fbeb9bcd191a48bfaa14e3b6ca3619b0a94efc4deaf4c8f6ee1ba8e1c3513",
+      "fd55406eb87193e703834cbfe426194e943c96a90b1a2a69ff4ec1c54b3a6b35"
+    ],
+    "en": "Nc7+ checks the king on e8 and attacks the queen on b5. Kd7 is one possible reply. Consider explicitly stating that the check must be answered before the queen can be saved.",
+    "vi": "Nc7+ vừa chiếu vua e8 vừa nhắm hậu b5. Kd7 là một phương án đáp. Nên nói rõ bên bị chiếu phải hóa giải nước chiếu trước khi tính chuyện cứu hậu."
+  },
+  "chess.wiki.discovery": {
+    "digests": [
+      "497abd322610d5a773d707d258fececeea296999824f721b41791d5707141384",
+      "c98d73f87a95b672ae1bc689aed9f7de2a8b8d3028984c18df980fa7330c4d5d"
+    ],
+    "en": "The bishop vacates e2 and attacks f7 from c4. The rook on e1 gives the check. Both versions distinguish the checking piece from the piece that moved.",
+    "vi": "Tượng rời e2 đến c4, nhắm hậu f7. Xe e1 mới là quân chiếu. Hai bản đều phân biệt đúng quân di chuyển với quân trực tiếp chiếu vua."
+  },
+  "chess.wiki.skewer": {
+    "digests": [
+      "06e7bed3dbc99cb9fa52534a6ee81f077b918998a3d4d5d73eb16166de5234ec",
+      "d10c70890425c0babc1b0a23b0608c59c2e3966559b0d3c67b06824a8489f6d4"
+    ],
+    "en": "Re1+ first attacks the king on e5. In the Kd5 line the queen on e8 is exposed. Both versions make the capture conditional on the reply. Retain that qualification.",
+    "vi": "Re1+ chiếu vua e5. Trong biến Kd5, xe có thể bắt hậu e8. Hai bản gắn kết quả với nước đáp cụ thể. Cần giữ điều kiện này khi giải thích."
+  },
+  "chess.wiki.zwischenzug": {
+    "digests": [
+      "d333d77ae2aa350f1a5ea2a8a3f5e1a50424e2e0b28184e70ce31ba58c1e4d7b",
+      "3285897370f257a38243f300b8dc5bdcfb94901e21fd80de1cfa9bbe8c8d8697"
+    ],
+    "en": "Qxd4 is legal immediately and remains legal after Re8+ Kh7. Both versions teach move order without claiming the check is forced. Ask where the rook ends up in each line.",
+    "vi": "Qxd4 hợp lệ ngay từ đầu và vẫn hợp lệ sau Re8+ Kh7. Hai bản minh họa thứ tự nước đi mà không coi nước chiếu là bắt buộc. Có thể hỏi vị trí xe sau mỗi biến."
+  },
+  "lichess.puzzle.3030314b52": {
+    "digests": [
+      "5eca75b60411bf93a377126c4200c160da20e1198c0103ae07a0130e7712ac28",
+      "b19ccf8e60309ba8483472e2539f60ea07ca8bcfb3305b11d1c8183b21b415ac"
+    ],
+    "en": "The knight on e6 guards d8 and f8. Both Rd8# and Rf8# end the game immediately. Keep both solutions even when the engine orders them differently.",
+    "vi": "Mã e6 bảo vệ d8 và f8. Cả Rd8# lẫn Rf8# đều chiếu hết ngay. Cần giữ cả hai lời giải dù động cơ xếp thứ tự khác nhau."
+  },
+  "lichess.puzzle.3030317735": {
+    "digests": [
+      "1939a3c6fea782e8772f6c9d87120a3efe4491897929e7961a3c10eebce16fb4",
+      "a6ef1be947cb92c4accab75d568e59d7e1fcd0edeaa6c9cda41b6b9ef8549111"
+    ],
+    "en": "After Qh7+ the only legal reply is Kxh7. It vacates g8 for g8=Q#. Both editions describe a forced reply. Verify the Vietnamese wording about the promotion square despite the low similarity rank.",
+    "vi": "Sau Qh7+, Đen chỉ có Kxh7, để trống g8 cho g8=Q#. Hai bản đều nêu đúng nước đáp bắt buộc. Cần kiểm tra thuật ngữ ô phong cấp vì hạng đối chiếu bản dịch thấp."
+  },
+  "lichess.puzzle.3030324876": {
+    "digests": [
+      "87628b1a502d2d3f0535ae5ff38824fc78b119594706e208da046f8b0463d2c6",
+      "f4b762671c9939fa7cc8541f8c01b33c90114b1c08a1b563f497142d05b122d8"
+    ],
+    "en": "At the end of the line f2 is one step from promotion and h5 needs three. Both versions count advances correctly. The count alone does not determine the winner.",
+    "vi": "Cuối biến, tốt f2 còn một bước và tốt h5 còn ba bước để phong cấp. Hai bản đều đếm đúng. Số bước này chưa đủ để kết luận bên nào thắng."
+  },
+  "lichess.puzzle.3030325466": {
+    "digests": [
+      "81ab9819eac80ed71aca04aadc156eeb7532b256e03bfc7ed2138f1625538b86",
+      "3dcf6adc005a837890b7c296843dbfac0143a7040ae231267bbf617913dbf981"
+    ],
+    "en": "After Qb4+ Nc3 Qxb2 the queen attacks a1 and c3. Both versions distinguish an attack from a guaranteed material gain. Preserve the warning about counterchecks.",
+    "vi": "Sau Qb4+ Nc3 Qxb2, hậu tấn công xe a1 và mã c3. Hai bản phân biệt đe dọa với thắng quân chắc chắn. Cần giữ lưu ý về các nước chiếu ngược."
+  },
+  "lichess.puzzle.3030333437": {
+    "digests": [
+      "28df96c5f4f1bc8d9e59b875be3119169d6d891d2b7e2bb0f7923c10b32a58e5",
+      "56fef5f359605253fa6d0ab734c9b57cd4b510f55862b9a0206b56a90bdc4156"
+    ],
+    "en": "The pawn on h4 blocks h3 and covers g3. After Kc4, Kd6 guards c5 and attacks d5. Both editions present the alternative as an engine comparison, not a material tally.",
+    "vi": "Tốt h4 chặn h3 và giữ g3. Sau Kc4, Kd6 bảo vệ c5 và tấn công d5. Hai bản dùng điểm động cơ để so sánh phương án. Cần tránh hiểu điểm này là số quân đã ăn."
+  }
+}

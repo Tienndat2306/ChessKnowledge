@@ -10,13 +10,13 @@ STOP = set("a an of to the in is can i how do against what and my for me con em 
 # Each family contains complete names, never isolated words from an intent.
 # These are lookup keys only. The SQL language and domain filters still apply.
 TACTICS = (
-    ("smothered mate", "smothered checkmate", "chiếu hết ngạt", "chiếu ngạt"),
-    ("knight fork", "fork", "forks", "đòn chĩa mã", "chĩa đôi", "đòn chĩa"),
+    ("smothered mate", "smothered checkmate", "smothered checkmates", "smothered mates", "chiếu hết ngạt", "chiếu ngạt"),
+    ("knight fork", "knight forks", "fork", "forks", "đòn chĩa mã", "chĩa đôi", "đòn chĩa"),
     ("pin", "pins", "pinned", "absolute pin", "relative pin", "ghim quân",
-     "ghim tuyệt đối", "ghim tương đối", "bị ghim"),
+     "ghim tuyệt đối", "ghim tương đối", "ghim", "bị ghim"),
     ("skewer", "skewers", "skewering", "đòn xiên", "xiên quân"),
-    ("discovered attack", "discovered check", "tấn công mở", "chiếu mở"),
-    ("zwischenzug", "intermediate move", "nước trung gian", "nước xen giữa"),
+    ("discovered attack", "discovered check", "discovered checks", "tấn công mở", "chiếu mở"),
+    ("zwischenzug", "intermediate move", "nước trung gian", "nước đi trung gian", "nước xen giữa"),
 )
 FAMILIES = TACTICS + (
     ("scholar's mate", "scholars mate", "four-move mate", "4-move mate",
@@ -59,8 +59,15 @@ UNSUPPORTED = re.compile(
     r"live game|ongoing game|van dang (?:choi|dau)|"
     r"(?:capture|take|capturing) (?:the |my |their |your |opponent s )?king|bat vua)\b")
 SQUARE = re.compile(r"(?:[kqrbn]?[a-h1-8]?x?)?([a-h][1-8])")
-PUZZLE = re.compile(r"(?:\b(?:lichess(?: puzzle| exercise)?|puzzle|exercise|bài tập) +|^)"
-                    r"([A-Za-z0-9]{5})(?=\b)", re.I)
+# Use the same pattern in Python and PostgreSQL. Square overlap alone can
+# retrieve a different tactic on the back rank when the puzzle is unpublished.
+PROMOTION = (r"(?:^|[^a-z0-9])(?:(?:under)?promot(?:e[ds]?|ing|ions?)|"
+             r"phong (?:cấp|cap|hậu|hau|xe|tượng|tuong|mã|ma)|"
+             r"(?:[a-h]x)?[a-h][18]=[qrbn])(?:[^a-z0-9]|$)")
+PUZZLE = re.compile(
+    r"(?:\b(?:lichess(?:\s+(?:puzzle|exercise))?|puzzle|exercise|bài tập|bai tap)\s+#?|^)"
+    r"((?-i:[A-Za-z0-9]{5}))(?=$|[\s.,;:!?)\]])", re.I)
+OTHER_CODE = re.compile(r"(?:\b(?:and|or|vs|và|hoặc|với)\b|[,/])\s*#?([A-Za-z0-9]{5})\b", re.I)
 NATURAL = (
     (r"examples|illustrate|minh hoa", "example"),
     (r"legal|allowed|khi nao|quy tac|an quan", "rules"),
@@ -98,7 +105,10 @@ def subject(phrase, raw=None):
             if name in NAMES:
                 return NAMES[name], intent
     padded = f" {phrase} "
-    family = next((group for name, group in NAMES.items() if f" {name} " in padded), ())
+    families = [group for group in FAMILIES if any(f" {fold(name)} " in padded for name in group)]
+    if sum(group in TACTICS for group in families) > 1:
+        return (), "unsupported"
+    family = families[0] if families else ()
     if has_defense(phrase, raw, family):
         return family, "defense"
     if family:
@@ -122,9 +132,14 @@ def parameters(query):
     coords = {word: m[1] for word in phrase.split() if (m := SQUARE.fullmatch(word))}
     squares = sorted(set(coords.values()))
     moves = sorted(word for word in coords if len(word) > 2)
-    codes = {m[1] for m in PUZZLE.finditer(query.strip())
+    raw = unicodedata.normalize("NFC", query.strip())
+    codes = {m[1] for m in PUZZLE.finditer(raw)
              if any(c.isdigit() for c in m[1]) or "lichess" in m[0].lower()}
+    if codes:
+        codes.update(code for code in OTHER_CODE.findall(raw) if any(c.isdigit() for c in code))
     puzzle = next(iter(codes)) if len(codes) == 1 else ""
+    if not puzzle and "lichess" in phrase.split():
+        intent = "unsupported"
     if squares and not titles and intent == "defense" and "chan" in phrase.split():
         intent = ""
     if "%" in query or len(codes) > 1:
@@ -141,6 +156,8 @@ def parameters(query):
         tsquery = " | ".join(terms)
     return dict(phrase=f" {phrase} ", terms=terms, query=tsquery, labels=labels, squares=squares,
                 moves=moves, puzzle=puzzle,
+                puzzle_concept="lichess.puzzle." + puzzle.encode("ascii").hex() if puzzle else "",
+                promotion=PROMOTION if re.search(PROMOTION, query.casefold()) else "",
                 theory=titles in TACTICS and not squares and not puzzle
                 and intent in ("", "explanation", "definition"),
                 alternative=bool(re.search(r"\b(alternative|sideline|bien khac|bien phu)\b", phrase)),

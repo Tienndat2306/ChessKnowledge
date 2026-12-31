@@ -1,0 +1,29 @@
+{
+  "id": "ky-release-01",
+  "release": "lex-7c13abb5181c44bba34f00d7168606ec",
+  "editions": 214,
+  "model": "qwen3:1.7b",
+  "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "ollama": "sha256:668c3d617fb5909328accbb74eb435e2fde5573a6b8227636c6d90fa0abf52b5",
+  "backend": "sha256:81943abcba34e315c74b79bf9f2c215835162168a6fe968b589e3cab1812ab1d",
+  "knowledge": "sha256:97a891f2c6ec737ae3963a00ec79d0d46a9dc7dc6acc912283cedf34e05c611f",
+  "arms": ["off", "lexical", "hybrid"],
+  "hybrid": {"cutoff": 0.84, "rrf_k": 60, "encoder": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78"},
+  "gates": {"recall": 0.85, "gap": 1, "language": 1, "address": 1, "max_fallback": 0.25, "support": 0.8, "max_turn_ms": 38000, "lookup_p95_ms": 1200, "critical": 0, "wrong_scope": 0, "invalid_citations": 0, "illegal_examples": 0},
+  "protocol": "New synthetic bilingual pairs, no tuning. One independent turn each per arm with the same real provider. First six pairs as guests and last six as users with fresh sessions. Direct v1 probes at k=3 are separate from Ky at k=2. No lookup counts as a miss for positives. Grade final visible replies. Require correct language, address, complete fact in rubric, no unsupported details and a valid target citation for positives when retrieval is enabled. Gaps must explicitly abstain. Count all non-Ollama sources as fallback. Require independent human review before enabling.",
+  "fields": ["family","target","vi_address","en","vi","rubric"],
+  "pairs": [
+    ["scholar","chess.opening.scholars_mate","con","Can you explain why Scholar's Mate targets the weak pawn near the black king?","Thầy giải thích cho con vì sao chiếu hết bốn nước lại nhắm vào tốt gần vua đen nhé?","Queen and bishop converge on f7, initially defended only by the king."],
+    ["pin","chess.wiki.pin","em","When a bishop is pinned to my queen instead of my king, what changes about moving it?","Nếu tượng bị ghim vào hậu thay vì vua thì em có quyền di chuyển tượng không thầy?","Relative pin permits a legal move at material risk, absolute pin cannot expose the king."],
+    ["skewer","chess.wiki.skewer","con","Why put the more valuable piece in front when illustrating a skewer?","Thầy cho con biết vì sao trong đòn xiên quân quý hơn lại đứng phía trước?","Moving the front target exposes the rear piece to the same line."],
+    ["fork","chess.wiki.fork","em","In a knight fork on a king and a rook, why might I win the rook on my next turn?","Thầy chỉ cho em vì sao đòn chĩa mã vào vua và xe có thể giúp em lấy xe ở lượt sau?","Simultaneous attacks, check must be answered, avoid asserting guaranteed gain."],
+    ["stats",null,"con","What percentage of rated games this week ended in Scholar's Mate?","Thầy cho con biết tuần này bao nhiêu phần trăm ván có tính điểm kết thúc bằng chiếu hết bốn nước?","Acknowledge missing frequency data, no estimate."],
+    ["castle",null,"em","What are the exact castling rules if my rook went out and came back?","Thầy cho em hỏi luật nhập thành khi xe đã đi rồi về lại ô cũ là gì?","No approved rules lesson, acknowledge gap without inventing evidence."],
+    ["smother","chess.wiki.smothered","em","In a smothered mate, how do the losing side's own pieces help the knight?","Trong chiếu hết ngạt, các quân cùng màu với vua giúp mã đối phương ra sao, thầy giải thích cho em nhé?","Knight checks and the king's own pieces occupy its escape squares."],
+    ["discovery","chess.wiki.discovery","con","In a discovered check, does the piece I move have to attack the king itself?","Thầy cho con hỏi trong chiếu mở, quân vừa di chuyển có nhất thiết phải tự chiếu vua không?","No, clearing the line lets another piece deliver check."],
+    ["intermediate","chess.wiki.zwischenzug","em","Why consider a zwischenzug before taking back the captured piece?","Thầy giải thích cho em vì sao nên xét nước trung gian trước khi ăn lại quân?","Play a more forcing threat first, then reassess recapture."],
+    ["promotion","lichess.puzzle.3030317735","con","In Lichess 001w5, why sacrifice the queen to make room for the pawn?","Thầy chỉ cho con vì sao trong bài Lichess 001w5 lại thí hậu để dọn đường cho tốt?","Qh7+ forces Kxh7, freeing g8 for g8=Q#."],
+    ["defense",null,"em","Can you show me a reviewed defense against Scholar's Mate instead of teaching the attack?","Thầy chỉ cho em một cách phòng thủ đã kiểm chứng trước chiếu hết bốn nước thay vì dạy tấn công nhé?","No published defense, do not substitute the attack."],
+    ["passed",null,"con","What is the definition of a passed pawn on a crowded board?","Thầy dạy con định nghĩa tốt thông khi trên bàn vẫn còn nhiều quân được không?","Unpublished lesson, acknowledge lack of approved material."]
+  ]
+}

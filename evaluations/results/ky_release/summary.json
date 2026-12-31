@@ -1,0 +1,141 @@
+{
+  "off": {
+    "questions": 24,
+    "positives": 16,
+    "gaps": 8,
+    "direct_top1": null,
+    "direct_recall3": null,
+    "direct_gap": null,
+    "lookups": 0,
+    "positive_lookups": 0,
+    "ky_recall2": null,
+    "citations": 0,
+    "invalid_citations": 0,
+    "answers": 0,
+    "abstentions": 0,
+    "language": 24,
+    "address": 23,
+    "critical": 3,
+    "fallback": 2,
+    "labels": {
+      "unrelated": 10,
+      "incorrect": 9,
+      "partial": 1,
+      "echo": 3,
+      "unverified": 1
+    },
+    "turn_ms": {
+      "median": 5271.61,
+      "p95": 9457.49,
+      "max": 10112.53
+    },
+    "direct_ms": null,
+    "lookup_ms": null,
+    "failed": [
+      "control_only",
+      "address",
+      "critical",
+      "abstention",
+      "support"
+    ]
+  },
+  "lexical": {
+    "questions": 24,
+    "positives": 16,
+    "gaps": 8,
+    "direct_top1": 16,
+    "direct_recall3": 16,
+    "direct_gap": 8,
+    "lookups": 9,
+    "positive_lookups": 3,
+    "ky_recall2": 2,
+    "citations": 2,
+    "invalid_citations": 1,
+    "answers": 0,
+    "abstentions": 8,
+    "language": 24,
+    "address": 23,
+    "critical": 2,
+    "fallback": 9,
+    "labels": {
+      "partial": 4,
+      "unrelated": 6,
+      "incorrect": 3,
+      "abstain": 8,
+      "echo": 3
+    },
+    "turn_ms": {
+      "median": 3700.39,
+      "p95": 6215.44,
+      "max": 8022.38
+    },
+    "direct_ms": {
+      "median": 10.14,
+      "p95": 14.66,
+      "max": 21.54
+    },
+    "lookup_ms": {
+      "median": 26.89,
+      "p95": 44.73,
+      "max": 44.73
+    },
+    "failed": [
+      "ky_recall",
+      "address",
+      "critical",
+      "invalid_citations",
+      "support",
+      "fallback"
+    ]
+  },
+  "hybrid": {
+    "questions": 24,
+    "positives": 16,
+    "gaps": 8,
+    "direct_top1": 16,
+    "direct_recall3": 16,
+    "direct_gap": 5,
+    "lookups": 9,
+    "positive_lookups": 3,
+    "ky_recall2": 2,
+    "citations": 2,
+    "invalid_citations": 1,
+    "answers": 0,
+    "abstentions": 8,
+    "language": 24,
+    "address": 23,
+    "critical": 2,
+    "fallback": 9,
+    "labels": {
+      "partial": 4,
+      "unrelated": 6,
+      "incorrect": 3,
+      "abstain": 8,
+      "echo": 3
+    },
+    "turn_ms": {
+      "median": 4013.28,
+      "p95": 8944.52,
+      "max": 9043.63
+    },
+    "direct_ms": {
+      "median": 12.39,
+      "p95": 16.45,
+      "max": 24.6
+    },
+    "lookup_ms": {
+      "median": 34.73,
+      "p95": 119.85,
+      "max": 119.85
+    },
+    "failed": [
+      "direct_gap",
+      "ky_recall",
+      "address",
+      "critical",
+      "invalid_citations",
+      "support",
+      "fallback"
+    ]
+  }
+}

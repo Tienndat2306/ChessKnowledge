@@ -8,7 +8,7 @@ from sqlalchemy import text
 from senseiknowledge import review
 from senseiknowledge.contracts import Hit
 from senseiknowledge.retrieval.evidence import preview
-from senseiknowledge.review import publication, quality
+from senseiknowledge.review import advice, publication, quality
 from senseiknowledge.ingest import Manifest, digest, store
 from senseiknowledge.retrieval.lexical import rank_rows
 
@@ -42,12 +42,12 @@ def lessons(conn, status, language, query, offset, preferred="vi", quality_filte
     # in the other language must not replace the title in the interface language.
     return rows(conn, """
         WITH latest AS (
-            SELECT d.*, r.revision, r.title, r.source_id, r.status,
+            SELECT d.*, r.revision, r.title, r.source_id, r.status, r.normalized_digest,
                    CASE r.status WHEN 'validated' THEN 1 WHEN 'draft' THEN 2 WHEN 'approved' THEN 3
                        WHEN 'quarantined' THEN 4 WHEN 'published' THEN 5 ELSE 6 END AS priority
             FROM documents d
             JOIN LATERAL (
-                SELECT revision, title, source_id, status FROM revisions
+                SELECT revision, title, source_id, status, normalized_digest FROM revisions
                 WHERE document_id=d.document_id ORDER BY revision DESC LIMIT 1
             ) r ON true
         )
@@ -63,6 +63,9 @@ def lessons(conn, status, language, query, offset, preferred="vi", quality_filte
         WHERE (r.language=:preferred OR p.document_id IS NULL)
           AND (:state='' OR :state IN (r.status,p.status))
           AND (:quality='' OR q.outcome=:quality OR (:quality='tracked' AND q.outcome IS NOT NULL)
+               OR (:quality='annotated' AND q.outcome IS NOT NULL
+                   AND r.normalized_digest=ANY(CAST(:notes AS text[]))
+                   AND p.normalized_digest=ANY(CAST(:notes AS text[])))
                OR (:quality='priority' AND q.priority AND q.outcome<>'ready'))
           AND (:lang='' OR :lang IN (r.language,p.language)
                OR (:lang='bilingual' AND p.document_id IS NOT NULL)
@@ -72,7 +75,9 @@ def lessons(conn, status, language, query, offset, preferred="vi", quality_filte
         ORDER BY CASE WHEN :quality<>'' AND q.outcome='revise' THEN 0
                       WHEN :quality<>'' AND q.priority THEN 1 ELSE 2 END,
                  least(r.priority,p.priority),r.concept_id LIMIT :limit OFFSET :offset
-    """, state=status, lang=language, preferred=preferred, quality=quality_filter, q=query, limit=PAGE, offset=offset)
+    """, state=status, lang=language, preferred=preferred, quality=quality_filter,
+         notes=advice.annotated_digests() if quality_filter == "annotated" else [],
+         q=query, limit=PAGE, offset=offset)
 
 
 def detail(conn, doc, rev):
@@ -114,6 +119,8 @@ def detail(conn, doc, rev):
         state = quality.case(conn,item["concept_id"])
         if state:
             item["teaching"] = dict(state)
+            if rev == state[item["language"] + "_revision"]:
+                item["teaching"]["advice"] = advice.screen(conn, state)
             if state["en_status"] == state["vi_status"] == "validated":
                 pair = publication.editions(conn, item["concept_id"])
                 if len(pair) == 2:

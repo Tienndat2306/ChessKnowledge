@@ -74,6 +74,9 @@ Keep bulk data outside Git under `D:\Data_Mining\SenseiKnowledgeData`. Ignore `.
 | SK-06.6 | [Evaluate retrieval on independent chess questions](docs/SK066.md). | Both trial modes failed citation, address, safety and abstention checks. Repeat on approved content before enabling any pilot. |
 | SK-06.7 | [Improve retrieval and verify cited excerpts](docs/SK067.md). | Require subject or position evidence, validate references, and abstain on ambiguous hits. Generated answers still require separate evaluation. |
 | SK-06.8 | [Review and publish bilingual chess lessons](docs/SK068.md). | Verify evidence, obtain human review and approvals for both versions, release selected pairs atomically and test rollback. |
+| SK-06.8A | [Assist bilingual reviewers](docs/SK068A.md). | Show revision-specific suggestions and flag conflicting evidence. Human assessment, approval and publication remain distinct. |
+| SK-06.9A | Route Master Ky topics in ChessSensei. | Test bilingual tactical cues and case-sensitive Lichess IDs against the released lessons. |
+| SK-06.9B | [Select supporting passages in SenseiKnowledge](docs/SK069B.md). | Preserve v1 evidence, review revised explanations and replay the same Ky questions against an isolated copy. |
 | SK-07 | Evaluate additional mentors for chess only. | Each chess mentor passes its own rights, policy, language and quality checks. |
 
 **First coding session.** Complete SK-01 and a failing SK-02 test for the opening example below. Do not change ChessSensei during SK-01. Record the implemented commands, contract version and remaining work in the new repository's `docs/PROGRESS.md` at each handoff.

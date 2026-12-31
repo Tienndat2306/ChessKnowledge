@@ -1,6 +1,6 @@
 # SenseiKnowledge
 
-> **Status: Active Development (Work in Progress)** — Core infrastructure, bilingual corpus tooling, automated chess collection, puzzle enrichment, evaluation harnesses, and the private reviewer dashboard are implemented through **SK-06.8**. Human bilingual review of the first 106 collected lesson pairs is pending, and the live **Master Ky** retrieval pilot in ChessSensei remains **disabled** until release quality gates are satisfied.
+> **SK-06.9B on the private demo.** [Current release and Master Ky results](docs/SK069B.md) cover 106 reviewed pairs and one demo lesson. The pilot remains disabled pending independent answer review.
 
 **SenseiKnowledge** is an independent, private bilingual (**English / Vietnamese**) chess knowledge base and retrieval service built for **ChessSensei**. It separates source-rights governance, document ingestion, chess move validation, human review, versioned releases, and evidence lookup from ChessSensei's gameplay engine, user accounts, and language model orchestration.
 
@@ -115,15 +115,18 @@ Detailed handoff logs are maintained in [`docs/PROGRESS.md`](docs/PROGRESS.md) a
 | **SK-04 / SK-04.1A–F** | Evaluated · Pilot Blocked | Compared retrieval-off, lexical, and E5/BGE-M3 hybrid; added intent-aware lexical ranking (`v2`) and 5 EN/VI foundation drafts. No LLM arm passed all gates. |
 | **SK-05** | Implemented (Synthetic) | Approved JSONL/PDF/HTML collectors, resumable byte/row checkpoints, quarantine, Parquet/DuckDB bulk games, and source revocation. |
 | **SK-06 / 06.2–06.4** | Implemented (Local Demo) | Bilingual EN/VI reviewer dashboard (`Admin` auth), multi-format import (DOC/DOCX/XLSX/CSV/PGN/OCR), local Argos/E5/Stockfish tools, and automated chess feeds. |
-| **SK-06.4I / SK-06.5** | Technical Checks Done · Review Pending | Enriched 100 Lichess puzzles to v3 + 6 Wikimedia reference pairs; built 4-criterion bilingual assessment queue (43 priority pairs). |
+| **SK-06.4I / SK-06.5** | Complete | The project owner reviewed 100 Lichess v3 pairs and six Wikimedia v1 references, including all 43 priority cases. |
 | **SK-06.6 / SK-06.7** | Evaluated · Pilot Blocked | Benchmarked RAG quality and added tactic/position matching + source-bound cited previews (36/36 rank-1 and 12/12 gap refusals on the 112-lesson regression set). |
-| **SK-06.8** | Rehearsed · Human Review Pending | Added explicit paired approval and transactional release selection on the dashboard; verified atomic publication & rollback on a restored DB clone. |
+| **SK-06.8** | Released on demo | [107 bilingual lessons](docs/SK06-release.csv). Replayed all 214 editions and tested rollback on a restored clone. |
+| **SK-06.8A** | Complete | [Reviewer suggestions](docs/SK068A.md), editable notes and explicit human decisions on all 106 collected pairs. |
+| **SK-06.9A** | Complete in ChessSensei | [Master Ky topic routing](docs/PROGRESS.md#sk-069a--chesssensei-routing-follow-up) for bilingual tactics and puzzle IDs. |
+| **SK-06.9B** | Released on demo | [Passage selection and regression results](docs/SK069B.md) for three revised pairs. |
 | **SK-07** | Planned | Independent evaluation for additional chess mentors (`co_linh`, `sensei_ma`, etc.). |
 
 ### Remaining Work Before Production / Live Pilot
 
-1. **Human bilingual review & publication:** Review and approve the 106 collected pairs in [`docs/SK068-results.csv`](docs/SK068-results.csv) (prioritizing the 43 flagged Lichess pairs and 6 Wikimedia reference lessons), and record real display permissions for the 5 foundation pairs if they are to be released.
-2. **End-to-end Ky evaluation on approved content:** Re-evaluate real Master Ky generation using fresh, independently authored EN/VI questions against an approved live release before enabling the ChessSensei feature flag.
+1. **Foundation lessons.** Record display permissions and complete human bilingual review for the five foundation pairs before publishing them.
+2. **Master Ky.** Check the completeness of cited answers and the Vietnamese form of address. Repeat the [bilingual evaluation](docs/KY-RELEASE.md) on new questions with independent review before enabling the ChessSensei feature flag.
 3. **Production hardening:** Provision a dedicated read-only PostgreSQL `SELECT` role separate from the Alembic migration owner, replace the in-process rate limiter with a shared limiter before running multiple replicas, and place cross-host access behind private HTTPS.
 
 ---

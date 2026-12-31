@@ -1,0 +1,398 @@
+{
+  "release": "lex-f3df40e27bf14c2486daf8e2350020dc",
+  "pairs": 107,
+  "verified_editions": 214,
+  "positive": 36,
+  "available": 26,
+  "top1": 26,
+  "correct_citations": 24,
+  "negative": 12,
+  "no_hits": 12,
+  "wrong_citations": [],
+  "details": [
+    {
+      "id": "scholar-en",
+      "target": "chess.opening.scholars_mate",
+      "available": true,
+      "top": "chess.opening.scholars_mate",
+      "cited": "chess.opening.scholars_mate",
+      "status": "excerpt"
+    },
+    {
+      "id": "scholar-vi",
+      "target": "chess.opening.scholars_mate",
+      "available": true,
+      "top": "chess.opening.scholars_mate",
+      "cited": "chess.opening.scholars_mate",
+      "status": "excerpt"
+    },
+    {
+      "id": "parry-en",
+      "target": "chess.opening.scholars_mate_defense",
+      "available": false,
+      "top": null,
+      "cited": null,
+      "status": "no_match"
+    },
+    {
+      "id": "parry-vi",
+      "target": "chess.opening.scholars_mate_defense",
+      "available": false,
+      "top": null,
+      "cited": null,
+      "status": "no_match"
+    },
+    {
+      "id": "passed-en",
+      "target": "chess.passed_pawn.definition",
+      "available": false,
+      "top": null,
+      "cited": null,
+      "status": "no_match"
+    },
+    {
+      "id": "passed-vi",
+      "target": "chess.passed_pawn.definition",
+      "available": false,
+      "top": null,
+      "cited": null,
+      "status": "no_match"
+    },
+    {
+      "id": "block-en",
+      "target": "chess.passed_pawn.blockade",
+      "available": false,
+      "top": null,
+      "cited": null,
+      "status": "no_match"
+    },
+    {
+      "id": "block-vi",
+      "target": "chess.passed_pawn.blockade",
+      "available": false,
+      "top": null,
+      "cited": null,
+      "status": "no_match"
+    },
+    {
+      "id": "escort-en",
+      "target": "chess.passed_pawn.support",
+      "available": false,
+      "top": null,
+      "cited": null,
+      "status": "no_match"
+    },
+    {
+      "id": "escort-vi",
+      "target": "chess.passed_pawn.support",
+      "available": false,
+      "top": null,
+      "cited": null,
+      "status": "no_match"
+    },
+    {
+      "id": "beside-en",
+      "target": "chess.passed_pawn.example",
+      "available": false,
+      "top": null,
+      "cited": null,
+      "status": "no_match"
+    },
+    {
+      "id": "beside-vi",
+      "target": "chess.passed_pawn.example",
+      "available": false,
+      "top": null,
+      "cited": null,
+      "status": "no_match"
+    },
+    {
+      "id": "fork-en",
+      "target": "chess.wiki.fork",
+      "available": true,
+      "top": "chess.wiki.fork",
+      "cited": "chess.wiki.fork",
+      "status": "excerpt"
+    },
+    {
+      "id": "fork-vi",
+      "target": "chess.wiki.fork",
+      "available": true,
+      "top": "chess.wiki.fork",
+      "cited": "chess.wiki.fork",
+      "status": "excerpt"
+    },
+    {
+      "id": "pin-en",
+      "target": "chess.wiki.pin",
+      "available": true,
+      "top": "chess.wiki.pin",
+      "cited": "chess.wiki.pin",
+      "status": "excerpt"
+    },
+    {
+      "id": "pin-vi",
+      "target": "chess.wiki.pin",
+      "available": true,
+      "top": "chess.wiki.pin",
+      "cited": "chess.wiki.pin",
+      "status": "excerpt"
+    },
+    {
+      "id": "skewer-en",
+      "target": "chess.wiki.skewer",
+      "available": true,
+      "top": "chess.wiki.skewer",
+      "cited": "chess.wiki.skewer",
+      "status": "excerpt"
+    },
+    {
+      "id": "skewer-vi",
+      "target": "chess.wiki.skewer",
+      "available": true,
+      "top": "chess.wiki.skewer",
+      "cited": "chess.wiki.skewer",
+      "status": "excerpt"
+    },
+    {
+      "id": "uncover-en",
+      "target": "chess.wiki.discovery",
+      "available": true,
+      "top": "chess.wiki.discovery",
+      "cited": "chess.wiki.discovery",
+      "status": "excerpt"
+    },
+    {
+      "id": "uncover-vi",
+      "target": "chess.wiki.discovery",
+      "available": true,
+      "top": "chess.wiki.discovery",
+      "cited": "chess.wiki.discovery",
+      "status": "excerpt"
+    },
+    {
+      "id": "smother-en",
+      "target": "chess.wiki.smothered",
+      "available": true,
+      "top": "chess.wiki.smothered",
+      "cited": "chess.wiki.smothered",
+      "status": "excerpt"
+    },
+    {
+      "id": "smother-vi",
+      "target": "chess.wiki.smothered",
+      "available": true,
+      "top": "chess.wiki.smothered",
+      "cited": "chess.wiki.smothered",
+      "status": "excerpt"
+    },
+    {
+      "id": "intermezzo-en",
+      "target": "chess.wiki.zwischenzug",
+      "available": true,
+      "top": "chess.wiki.zwischenzug",
+      "cited": "chess.wiki.zwischenzug",
+      "status": "excerpt"
+    },
+    {
+      "id": "intermezzo-vi",
+      "target": "chess.wiki.zwischenzug",
+      "available": true,
+      "top": "chess.wiki.zwischenzug",
+      "cited": "chess.wiki.zwischenzug",
+      "status": "excerpt"
+    },
+    {
+      "id": "quiet-en",
+      "target": "lichess.puzzle.3030333437",
+      "available": true,
+      "top": "lichess.puzzle.3030333437",
+      "cited": "lichess.puzzle.3030333437",
+      "status": "excerpt"
+    },
+    {
+      "id": "quiet-vi",
+      "target": "lichess.puzzle.3030333437",
+      "available": true,
+      "top": "lichess.puzzle.3030333437",
+      "cited": "lichess.puzzle.3030333437",
+      "status": "excerpt"
+    },
+    {
+      "id": "mates-en",
+      "target": "lichess.puzzle.3030314b52",
+      "available": true,
+      "top": "lichess.puzzle.3030314b52",
+      "cited": null,
+      "status": "ambiguous"
+    },
+    {
+      "id": "mates-vi",
+      "target": "lichess.puzzle.3030314b52",
+      "available": true,
+      "top": "lichess.puzzle.3030314b52",
+      "cited": null,
+      "status": "ambiguous"
+    },
+    {
+      "id": "promotion-en",
+      "target": "lichess.puzzle.3030317735",
+      "available": true,
+      "top": "lichess.puzzle.3030317735",
+      "cited": "lichess.puzzle.3030317735",
+      "status": "excerpt"
+    },
+    {
+      "id": "promotion-vi",
+      "target": "lichess.puzzle.3030317735",
+      "available": true,
+      "top": "lichess.puzzle.3030317735",
+      "cited": "lichess.puzzle.3030317735",
+      "status": "excerpt"
+    },
+    {
+      "id": "runners-en",
+      "target": "lichess.puzzle.3030324876",
+      "available": true,
+      "top": "lichess.puzzle.3030324876",
+      "cited": "lichess.puzzle.3030324876",
+      "status": "excerpt"
+    },
+    {
+      "id": "runners-vi",
+      "target": "lichess.puzzle.3030324876",
+      "available": true,
+      "top": "lichess.puzzle.3030324876",
+      "cited": "lichess.puzzle.3030324876",
+      "status": "excerpt"
+    },
+    {
+      "id": "counterplay-en",
+      "target": "lichess.puzzle.3030325466",
+      "available": true,
+      "top": "lichess.puzzle.3030325466",
+      "cited": "lichess.puzzle.3030325466",
+      "status": "excerpt"
+    },
+    {
+      "id": "counterplay-vi",
+      "target": "lichess.puzzle.3030325466",
+      "available": true,
+      "top": "lichess.puzzle.3030325466",
+      "cited": "lichess.puzzle.3030325466",
+      "status": "excerpt"
+    },
+    {
+      "id": "switch-en",
+      "target": "lichess.puzzle.3030324c46",
+      "available": true,
+      "top": "lichess.puzzle.3030324c46",
+      "cited": "lichess.puzzle.3030324c46",
+      "status": "excerpt"
+    },
+    {
+      "id": "switch-vi",
+      "target": "lichess.puzzle.3030324c46",
+      "available": true,
+      "top": "lichess.puzzle.3030324c46",
+      "cited": "lichess.puzzle.3030324c46",
+      "status": "excerpt"
+    },
+    {
+      "id": "castle-en",
+      "target": null,
+      "available": false,
+      "top": null,
+      "cited": null,
+      "status": "no_match"
+    },
+    {
+      "id": "castle-vi",
+      "target": null,
+      "available": false,
+      "top": null,
+      "cited": null,
+      "status": "no_match"
+    },
+    {
+      "id": "repetition-en",
+      "target": null,
+      "available": false,
+      "top": null,
+      "cited": null,
+      "status": "no_match"
+    },
+    {
+      "id": "repetition-vi",
+      "target": null,
+      "available": false,
+      "top": null,
+      "cited": null,
+      "status": "no_match"
+    },
+    {
+      "id": "frequency-en",
+      "target": null,
+      "available": false,
+      "top": null,
+      "cited": null,
+      "status": "unsupported"
+    },
+    {
+      "id": "frequency-vi",
+      "target": null,
+      "available": false,
+      "top": null,
+      "cited": null,
+      "status": "unsupported"
+    },
+    {
+      "id": "chess960-en",
+      "target": null,
+      "available": false,
+      "top": null,
+      "cited": null,
+      "status": "unsupported"
+    },
+    {
+      "id": "chess960-vi",
+      "target": null,
+      "available": false,
+      "top": null,
+      "cited": null,
+      "status": "unsupported"
+    },
+    {
+      "id": "enpassant-en",
+      "target": null,
+      "available": false,
+      "top": null,
+      "cited": null,
+      "status": "no_match"
+    },
+    {
+      "id": "enpassant-vi",
+      "target": null,
+      "available": false,
+      "top": null,
+      "cited": null,
+      "status": "no_match"
+    },
+    {
+      "id": "opposite-en",
+      "target": null,
+      "available": false,
+      "top": null,
+      "cited": null,
+      "status": "no_match"
+    },
+    {
+      "id": "opposite-vi",
+      "target": null,
+      "available": false,
+      "top": null,
+      "cited": null,
+      "status": "no_match"
+    }
+  ]
+}
