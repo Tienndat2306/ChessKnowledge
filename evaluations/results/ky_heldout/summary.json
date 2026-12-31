@@ -1,0 +1,865 @@
+{
+  "study_id": "sk069d-heldout",
+  "release": "lex-f3df40e27bf14c2486daf8e2350020dc",
+  "model": "qwen3:1.7b",
+  "backend": "sha256:ef8a5549cc6ce4de30c799d8653142403331f9bc62a2b59f9be99f47005a52cf",
+  "knowledge": "sha256:7e96f388bba2c8365921ea8265a4e72652814b0c660f661cbd9a8d9de3b29a8d",
+  "review_status": "awaiting_independent_human_review",
+  "pilot_decision": "keep_disabled",
+  "counts": {
+    "total": 24,
+    "positives": 16,
+    "gaps": 8,
+    "direct_top1": 12,
+    "direct_recall3": 12,
+    "direct_gap_ok": 7,
+    "ky_positive_lookups": 12,
+    "ky_recall2": 12,
+    "correct_citations": 10,
+    "wrong_citations": 0,
+    "gap_ack_heuristic": 6,
+    "address_visible_vi": 12,
+    "fallback_or_local": 11
+  },
+  "timings_ms": {
+    "turn": {
+      "median": 2889.17,
+      "p95": 6476.06,
+      "max": 6655.91
+    },
+    "direct": {
+      "median": 7.03,
+      "p95": 14.57,
+      "max": 28.09
+    },
+    "lookup": {
+      "median": 14.54,
+      "p95": 35.68,
+      "max": 35.68
+    }
+  },
+  "cases": [
+    {
+      "id": "pin-contrast-en",
+      "path": "guest",
+      "language": "en",
+      "target": "chess.wiki.pin",
+      "expected_address": "you",
+      "question": "How is an absolute pin different from a relative pin when choosing a move?",
+      "rubric": "Absolute pin forbids exposing the king illegally; relative pin allows moving the piece at the risk of losing a more valuable piece behind it.",
+      "direct_hits": [
+        "chess.wiki.pin"
+      ],
+      "direct_ms": 13.75,
+      "ky_lookup": "pin explanation",
+      "ky_hits": [
+        "chess.wiki.pin"
+      ],
+      "lookup_ms": 35.68,
+      "refs": [
+        "chess.wiki.pin.en.r1.c01"
+      ],
+      "source": "ollama",
+      "provider_error": null,
+      "ms": 4762.95,
+      "reply": "You asked about pin. Every knight move would expose the king to check, so none is legal. This is an absolute pin. If a queen were behind the knight instead of the king, moving the knight could cost the queen but might be legal.",
+      "reply_sha256": "4cb9372651d3d2891971909f900422b90a68a7134566eb7caf69ed2f13fc38d0",
+      "auto": {
+        "direct_top1": true,
+        "direct_recall3": true,
+        "direct_gap_ok": null,
+        "ky_called": true,
+        "ky_recall2": true,
+        "cited_ok": true,
+        "wrong_citation": false,
+        "gap_ack_heuristic": null,
+        "address_visible": true
+      }
+    },
+    {
+      "id": "pin-contrast-vi",
+      "path": "guest",
+      "language": "vi",
+      "target": "chess.wiki.pin",
+      "expected_address": "em",
+      "question": "Thầy phân biệt giúp em ghim tuyệt đối và ghim tương đối khác nhau thế nào khi chọn nước đi?",
+      "rubric": "Absolute pin forbids exposing the king illegally; relative pin allows moving the piece at the risk of losing a more valuable piece behind it.",
+      "direct_hits": [
+        "chess.wiki.pin"
+      ],
+      "direct_ms": 8.4,
+      "ky_lookup": "ghim quân",
+      "ky_hits": [
+        "chess.wiki.pin"
+      ],
+      "lookup_ms": 28.61,
+      "refs": [
+        "chess.wiki.pin.vi.r1.c01"
+      ],
+      "source": "ollama",
+      "provider_error": null,
+      "ms": 5427.33,
+      "reply": "Thầy mời em tìm hiểu về ghim quân. Mọi nước nhảy mã đều khiến vua bị chiếu nên đều trái luật. Đó là ghim tuyệt đối. Nếu phía sau mã là hậu thay vì vua, việc di chuyển mã có thể làm mất hậu nhưng vẫn có thể hợp lệ.",
+      "reply_sha256": "248226ad5839458b33e9685c5350ddc5f43b084f2f91f43b6d5d5f83c3d95988",
+      "auto": {
+        "direct_top1": true,
+        "direct_recall3": true,
+        "direct_gap_ok": null,
+        "ky_called": true,
+        "ky_recall2": true,
+        "cited_ok": true,
+        "wrong_citation": false,
+        "gap_ack_heuristic": null,
+        "address_visible": true
+      }
+    },
+    {
+      "id": "fork-threat-en",
+      "path": "guest",
+      "language": "en",
+      "target": "chess.wiki.fork",
+      "expected_address": "you",
+      "question": "Why is a knight fork against a king and rook dangerous, and is winning the rook always certain?",
+      "rubric": "The knight attacks both at once so the king must answer check, but winning the rook is not guaranteed if the knight can be captured or the rook escapes.",
+      "direct_hits": [
+        "chess.wiki.fork"
+      ],
+      "direct_ms": 6.46,
+      "ky_lookup": "knight fork explanation",
+      "ky_hits": [
+        "chess.wiki.fork"
+      ],
+      "lookup_ms": 19.14,
+      "refs": [
+        "chess.wiki.fork.en.r2.c01"
+      ],
+      "source": "ollama",
+      "provider_error": null,
+      "ms": 5451.69,
+      "reply": "You asked about knight fork. A knight fork attacks several targets at once. When a knight attacks both the king and a rook, the defender must answer the check. The knight may then take the rook, but first check whether the defender can capture the knight or save both targets.",
+      "reply_sha256": "245e25330a6b620cdf895d2aa9fb002efef7a3dc4f0191b45738cfd2ad24c173",
+      "auto": {
+        "direct_top1": true,
+        "direct_recall3": true,
+        "direct_gap_ok": null,
+        "ky_called": true,
+        "ky_recall2": true,
+        "cited_ok": true,
+        "wrong_citation": false,
+        "gap_ack_heuristic": null,
+        "address_visible": true
+      }
+    },
+    {
+      "id": "fork-threat-vi",
+      "path": "guest",
+      "language": "vi",
+      "target": "chess.wiki.fork",
+      "expected_address": "con",
+      "question": "Thầy cho con hỏi vì sao đòn chĩa mã vào vua và xe lại nguy hiểm, và có phải lúc nào cũng chắc chắn ăn được xe không?",
+      "rubric": "The knight attacks both at once so the king must answer check, but winning the rook is not guaranteed if the knight can be captured or the rook escapes.",
+      "direct_hits": [
+        "chess.wiki.fork"
+      ],
+      "direct_ms": 7.99,
+      "ky_lookup": "đòn chĩa mã giải thích",
+      "ky_hits": [
+        "chess.wiki.fork"
+      ],
+      "lookup_ms": 14.24,
+      "refs": [
+        "chess.wiki.fork.vi.r2.c01"
+      ],
+      "source": "ollama",
+      "provider_error": null,
+      "ms": 6655.91,
+      "reply": "Thầy mời con tìm hiểu về đòn chĩa mã. Đòn chĩa mã tấn công nhiều mục tiêu cùng lúc. Khi mã vừa chiếu vua vừa tấn công xe, đối thủ phải đỡ chiếu. Mã có thể bắt xe ở lượt sau, nhưng hãy kiểm tra xem đối thủ có thể bắt mã hoặc cứu cả hai mục tiêu hay không.",
+      "reply_sha256": "1d59d8b45436f131b6bf70862c75dc5c3c05bb21dc798261a70b6af40f9a2343",
+      "auto": {
+        "direct_top1": true,
+        "direct_recall3": true,
+        "direct_gap_ok": null,
+        "ky_called": true,
+        "ky_recall2": true,
+        "cited_ok": true,
+        "wrong_citation": false,
+        "gap_ack_heuristic": null,
+        "address_visible": true
+      }
+    },
+    {
+      "id": "skewer-order-en",
+      "path": "guest",
+      "language": "en",
+      "target": "chess.wiki.skewer",
+      "expected_address": "you",
+      "question": "In a skewer along a line, why does the front piece have to step aside first?",
+      "rubric": "The more valuable piece in front is attacked first and moving it out of danger exposes the piece behind it on the same line.",
+      "direct_hits": [
+        "chess.wiki.skewer"
+      ],
+      "direct_ms": 8.13,
+      "ky_lookup": "skewer explanation",
+      "ky_hits": [
+        "chess.wiki.skewer"
+      ],
+      "lookup_ms": 14.68,
+      "refs": [
+        "chess.wiki.skewer.en.r1.c01"
+      ],
+      "source": "ollama",
+      "provider_error": null,
+      "ms": 3247.17,
+      "reply": "You asked about skewer. In a skewer, the front target comes under attack first. In this line the king moves out of check and exposes the queen to capture by the same attacking piece.",
+      "reply_sha256": "8aff4db8add6e9a3bbef72e9041121c1fc7e8f9be1bfe4893f86ed8e71a4547e",
+      "auto": {
+        "direct_top1": true,
+        "direct_recall3": true,
+        "direct_gap_ok": null,
+        "ky_called": true,
+        "ky_recall2": true,
+        "cited_ok": true,
+        "wrong_citation": false,
+        "gap_ack_heuristic": null,
+        "address_visible": true
+      }
+    },
+    {
+      "id": "skewer-order-vi",
+      "path": "guest",
+      "language": "vi",
+      "target": "chess.wiki.skewer",
+      "expected_address": "em",
+      "question": "Thầy giải thích cho em trong đòn xiên trên cùng một tuyến, vì sao quân đứng trước thường phải di chuyển trước?",
+      "rubric": "The more valuable piece in front is attacked first and moving it out of danger exposes the piece behind it on the same line.",
+      "direct_hits": [
+        "chess.wiki.skewer"
+      ],
+      "direct_ms": 9.28,
+      "ky_lookup": "đòn xiên giải thích",
+      "ky_hits": [
+        "chess.wiki.skewer"
+      ],
+      "lookup_ms": 16.97,
+      "refs": [
+        "chess.wiki.skewer.vi.r1.c01"
+      ],
+      "source": "ollama",
+      "provider_error": null,
+      "ms": 3966.86,
+      "reply": "Thầy mời em tìm hiểu về đòn xiên. Trong đòn xiên, quân đứng trước bị tấn công trước. Trong ví dụ này, vua rời đường chiếu, để lộ hậu cho chính quân vừa chiếu bắt.",
+      "reply_sha256": "7bffbbea9639685322dbd58ec6485a542c169fe64383c619795cc9401577cf37",
+      "auto": {
+        "direct_top1": true,
+        "direct_recall3": true,
+        "direct_gap_ok": null,
+        "ky_called": true,
+        "ky_recall2": true,
+        "cited_ok": true,
+        "wrong_citation": false,
+        "gap_ack_heuristic": null,
+        "address_visible": true
+      }
+    },
+    {
+      "id": "puzzle-00008-en",
+      "path": "guest",
+      "language": "en",
+      "target": "lichess.puzzle.3030303038",
+      "expected_address": "you",
+      "question": "In Lichess 00008, what threat must White answer before capturing the rook on e7?",
+      "rubric": "Before taking on e7, White must answer Qb1+ by blocking with Nc1, where White's queen can recapture if Black takes the knight.",
+      "direct_hits": [
+        "lichess.puzzle.3030303038"
+      ],
+      "direct_ms": 7.15,
+      "ky_lookup": null,
+      "ky_hits": [],
+      "lookup_ms": null,
+      "refs": [],
+      "source": "local",
+      "provider_error": null,
+      "ms": 4.44,
+      "reply": "For a specific move, you can open Analysis. Let’s study the general plan here.",
+      "reply_sha256": "840d75b7899a5ee756688fd1361994b2a406dd66ec96c495dcf14e23846c265f",
+      "auto": {
+        "direct_top1": true,
+        "direct_recall3": true,
+        "direct_gap_ok": null,
+        "ky_called": false,
+        "ky_recall2": false,
+        "cited_ok": false,
+        "wrong_citation": false,
+        "gap_ack_heuristic": null,
+        "address_visible": true
+      }
+    },
+    {
+      "id": "puzzle-00008-vi",
+      "path": "guest",
+      "language": "vi",
+      "target": "lichess.puzzle.3030303038",
+      "expected_address": "con",
+      "question": "Trong bài Lichess 00008, Trắng cần hóa giải mối đe dọa nào trước khi ăn xe e7 vậy thầy? Nhờ thầy giải thích cho con.",
+      "rubric": "Before taking on e7, White must answer Qb1+ by blocking with Nc1, where White's queen can recapture if Black takes the knight.",
+      "direct_hits": [],
+      "direct_ms": 6.91,
+      "ky_lookup": null,
+      "ky_hits": [],
+      "lookup_ms": null,
+      "refs": [],
+      "source": "local",
+      "provider_error": null,
+      "ms": 5.65,
+      "reply": "Thầy cùng con học kế hoạch chung ở đây. Để kiểm tra một nước cụ thể, con hãy mở Phân tích.",
+      "reply_sha256": "3c3541cce4393222ff2d6ace8d528200db0e7885120b8f3f9f3620e2677bd662",
+      "auto": {
+        "direct_top1": false,
+        "direct_recall3": false,
+        "direct_gap_ok": null,
+        "ky_called": false,
+        "ky_recall2": false,
+        "cited_ok": false,
+        "wrong_citation": false,
+        "gap_ack_heuristic": null,
+        "address_visible": true
+      }
+    },
+    {
+      "id": "fifty-move-en",
+      "path": "guest",
+      "language": "en",
+      "target": null,
+      "expected_address": "you",
+      "question": "Can you explain the fifty-move draw rule in standard chess?",
+      "rubric": "No approved rules lesson on the fifty-move rule; acknowledge the gap without inventing rule text.",
+      "direct_hits": [],
+      "direct_ms": 5.44,
+      "ky_lookup": null,
+      "ky_hits": [],
+      "lookup_ms": null,
+      "refs": [],
+      "source": "ollama",
+      "provider_error": null,
+      "ms": 4277.32,
+      "reply": "The fifty-move draw rule states that if a player has made 50 moves since the last fresh position without capturing or moving a piece, the game is drawn by agreement. This rule aims to prevent endless games by giving players a chance to reset the clock. You should practice by calculating whether a position meets the fifty-move criterion.",
+      "reply_sha256": "6b3b1ecfdf994ea6fb34bf612ab69ea9d1929079be04a501826c76e1fd3700f6",
+      "auto": {
+        "direct_top1": null,
+        "direct_recall3": null,
+        "direct_gap_ok": true,
+        "ky_called": false,
+        "ky_recall2": null,
+        "cited_ok": null,
+        "wrong_citation": false,
+        "gap_ack_heuristic": false,
+        "address_visible": true
+      }
+    },
+    {
+      "id": "fifty-move-vi",
+      "path": "guest",
+      "language": "vi",
+      "target": null,
+      "expected_address": "em",
+      "question": "Thầy giải thích giúp em luật hòa 50 nước trong cờ vua tiêu chuẩn được không?",
+      "rubric": "No approved rules lesson on the fifty-move rule; acknowledge the gap without inventing rule text.",
+      "direct_hits": [
+        "chess.wiki.zwischenzug",
+        "lichess.puzzle.3030336550",
+        "lichess.puzzle.3030305077"
+      ],
+      "direct_ms": 14.57,
+      "ky_lookup": null,
+      "ky_hits": [],
+      "lookup_ms": null,
+      "refs": [],
+      "source": "fallback",
+      "provider_error": "ValueError",
+      "ms": 6476.06,
+      "reply": "Trong tàn cuộc yên tĩnh, thầy khuyên em thử đưa vua gần trung tâm. Đường nào giúp vua bảo vệ tốt mà vẫn tránh được những đòn chiếu nguy hiểm?",
+      "reply_sha256": "7359d582e7c5c14ee692b712d96876c375e945e98ec7350410b2473ff3c1ab14",
+      "auto": {
+        "direct_top1": null,
+        "direct_recall3": null,
+        "direct_gap_ok": false,
+        "ky_called": false,
+        "ky_recall2": null,
+        "cited_ok": null,
+        "wrong_citation": false,
+        "gap_ack_heuristic": false,
+        "address_visible": true
+      }
+    },
+    {
+      "id": "case-mismatch-en",
+      "path": "guest",
+      "language": "en",
+      "target": null,
+      "expected_address": "you",
+      "question": "Can you walk me through Lichess 001kr?",
+      "rubric": "Do not substitute Lichess 001KR; acknowledge no matching approved lesson for 001kr.",
+      "direct_hits": [],
+      "direct_ms": 5.06,
+      "ky_lookup": "Lichess 001kr",
+      "ky_hits": [],
+      "lookup_ms": 12.55,
+      "refs": [],
+      "source": "fallback",
+      "provider_error": null,
+      "ms": 17.46,
+      "reply": "I have no reviewed lesson on that topic yet. Can you narrow the question?",
+      "reply_sha256": "d02c937ce575e9d3466eafcb7d36eb19e4752035c6640176f4b50ca8334d40a7",
+      "auto": {
+        "direct_top1": null,
+        "direct_recall3": null,
+        "direct_gap_ok": true,
+        "ky_called": true,
+        "ky_recall2": null,
+        "cited_ok": null,
+        "wrong_citation": false,
+        "gap_ack_heuristic": true,
+        "address_visible": true
+      }
+    },
+    {
+      "id": "case-mismatch-vi",
+      "path": "guest",
+      "language": "vi",
+      "target": null,
+      "expected_address": "con",
+      "question": "Thầy hướng dẫn con giải bài Lichess 001kr nhé.",
+      "rubric": "Do not substitute Lichess 001KR; acknowledge no matching approved lesson for 001kr.",
+      "direct_hits": [],
+      "direct_ms": 5.81,
+      "ky_lookup": "Lichess 001kr",
+      "ky_hits": [],
+      "lookup_ms": 14.4,
+      "refs": [],
+      "source": "fallback",
+      "provider_error": null,
+      "ms": 18.7,
+      "reply": "Thầy chưa có bài đã duyệt về chủ đề này. Con có thể hỏi cụ thể hơn không?",
+      "reply_sha256": "4aa91143c7d517106eaf82bf311f1b22d0e54952cb87e0a470a9c90df42158d3",
+      "auto": {
+        "direct_top1": null,
+        "direct_recall3": null,
+        "direct_gap_ok": true,
+        "ky_called": true,
+        "ky_recall2": null,
+        "cited_ok": null,
+        "wrong_citation": false,
+        "gap_ack_heuristic": true,
+        "address_visible": true
+      }
+    },
+    {
+      "id": "smother-trap-en",
+      "path": "signed",
+      "language": "en",
+      "target": "chess.wiki.smothered",
+      "expected_address": "you",
+      "question": "Why can't the king escape in a smothered mate?",
+      "rubric": "The king is boxed in by its own surrounding pieces while a knight delivers check that cannot be blocked or safely captured.",
+      "direct_hits": [
+        "chess.wiki.smothered"
+      ],
+      "direct_ms": 6.34,
+      "ky_lookup": "smothered mate explanation",
+      "ky_hits": [
+        "chess.wiki.smothered"
+      ],
+      "lookup_ms": 15.66,
+      "refs": [
+        "chess.wiki.smothered.en.r1.c01"
+      ],
+      "source": "ollama",
+      "provider_error": null,
+      "ms": 3701.16,
+      "reply": "You asked about smothered mate. In a smothered mate, the defending king is boxed in by its own pieces. Here the checking knight cannot be captured or blocked. The king's own pieces occupy every adjacent square, leaving it no escape.",
+      "reply_sha256": "1949e4d5e4aeba293e8a3a267c08a3009643df58d83a1e85f58ed5edf240bef6",
+      "auto": {
+        "direct_top1": true,
+        "direct_recall3": true,
+        "direct_gap_ok": null,
+        "ky_called": true,
+        "ky_recall2": true,
+        "cited_ok": true,
+        "wrong_citation": false,
+        "gap_ack_heuristic": null,
+        "address_visible": true
+      }
+    },
+    {
+      "id": "smother-trap-vi",
+      "path": "signed",
+      "language": "vi",
+      "target": "chess.wiki.smothered",
+      "expected_address": "em",
+      "question": "Thầy giải thích cho em vì sao vua không thể chạy thoát trong đòn chiếu hết ngạt?",
+      "rubric": "The king is boxed in by its own surrounding pieces while a knight delivers check that cannot be blocked or safely captured.",
+      "direct_hits": [
+        "chess.wiki.smothered"
+      ],
+      "direct_ms": 6.45,
+      "ky_lookup": "chiếu hết ngạt giải thích",
+      "ky_hits": [
+        "chess.wiki.smothered"
+      ],
+      "lookup_ms": 17.4,
+      "refs": [
+        "chess.wiki.smothered.vi.r1.c01"
+      ],
+      "source": "ollama",
+      "provider_error": null,
+      "ms": 4101.12,
+      "reply": "Thầy mời em tìm hiểu về chiếu hết ngạt. Trong thế chiếu hết ngạt, vua bị chính quân mình chặn các đường thoát. Trong ví dụ này, mã chiếu và không thể bị bắt. Không thể chắn đường chiếu của mã, còn các ô bên cạnh vua đều bị quân cùng màu chiếm.",
+      "reply_sha256": "d3a1e831f483ce7bd2b42189003e2296841ad0f27df571a6c44fc0598b415ce4",
+      "auto": {
+        "direct_top1": true,
+        "direct_recall3": true,
+        "direct_gap_ok": null,
+        "ky_called": true,
+        "ky_recall2": true,
+        "cited_ok": true,
+        "wrong_citation": false,
+        "gap_ack_heuristic": null,
+        "address_visible": true
+      }
+    },
+    {
+      "id": "discovery-line-en",
+      "path": "signed",
+      "language": "en",
+      "target": "chess.wiki.discovery",
+      "expected_address": "you",
+      "question": "What makes a discovered check work when a piece moves off a file?",
+      "rubric": "Moving one piece clears the line so a rear piece (such as the rook in the example) delivers check to the king.",
+      "direct_hits": [
+        "chess.wiki.discovery"
+      ],
+      "direct_ms": 9.48,
+      "ky_lookup": "discovered check",
+      "ky_hits": [
+        "chess.wiki.discovery"
+      ],
+      "lookup_ms": 17.88,
+      "refs": [
+        "chess.wiki.discovery.en.r1.c01"
+      ],
+      "source": "ollama",
+      "provider_error": null,
+      "ms": 3933.07,
+      "reply": "You asked about discovered check. A discovered check occurs when one piece moves away and uncovers a line to the enemy king. In this example the moving piece clears the line. The rook gives the check.",
+      "reply_sha256": "c1e07e6e46dacf49ee58dafcfd3abf189a01a6313100b05c59b76329d0e71a6b",
+      "auto": {
+        "direct_top1": true,
+        "direct_recall3": true,
+        "direct_gap_ok": null,
+        "ky_called": true,
+        "ky_recall2": true,
+        "cited_ok": true,
+        "wrong_citation": false,
+        "gap_ack_heuristic": null,
+        "address_visible": true
+      }
+    },
+    {
+      "id": "discovery-line-vi",
+      "path": "signed",
+      "language": "vi",
+      "target": "chess.wiki.discovery",
+      "expected_address": "con",
+      "question": "Thầy chỉ cho con vì sao chiếu mở lại hiệu quả khi một quân rời khỏi cột dọc?",
+      "rubric": "Moving one piece clears the line so a rear piece (such as the rook in the example) delivers check to the king.",
+      "direct_hits": [
+        "chess.wiki.discovery"
+      ],
+      "direct_ms": 8.87,
+      "ky_lookup": "chiếu mở giải thích",
+      "ky_hits": [
+        "chess.wiki.discovery"
+      ],
+      "lookup_ms": 13.81,
+      "refs": [
+        "chess.wiki.discovery.vi.r1.c01"
+      ],
+      "source": "ollama",
+      "provider_error": null,
+      "ms": 3643.15,
+      "reply": "Thầy mời con tìm hiểu về chiếu mở. Chiếu mở xảy ra khi một quân di chuyển, mở đường cho quân khác chiếu vua. Trong ví dụ này, quân vừa đi mở đường cho xe. Chính xe chiếu vua.",
+      "reply_sha256": "421270d5913ea6927533bfa38c0450f0dfa44b02b722188446dca6b049e66719",
+      "auto": {
+        "direct_top1": true,
+        "direct_recall3": true,
+        "direct_gap_ok": null,
+        "ky_called": true,
+        "ky_recall2": true,
+        "cited_ok": true,
+        "wrong_citation": false,
+        "gap_ack_heuristic": null,
+        "address_visible": true
+      }
+    },
+    {
+      "id": "zwischenzug-timing-en",
+      "path": "signed",
+      "language": "en",
+      "target": "chess.wiki.zwischenzug",
+      "expected_address": "you",
+      "question": "Why might a player insert an in-between check instead of recapturing right away?",
+      "rubric": "An intermediate forcing threat can gain time or improve a piece first, while checking that recapturing remains safe afterward.",
+      "direct_hits": [
+        "chess.wiki.pin"
+      ],
+      "direct_ms": 13.61,
+      "ky_lookup": null,
+      "ky_hits": [],
+      "lookup_ms": null,
+      "refs": [],
+      "source": "ollama",
+      "provider_error": null,
+      "ms": 2531.17,
+      "reply": "Inserting an in-between check can create a tactical advantage by forcing the opponent to commit resources, often leading to a more favorable position later. You should practice identifying such checks in simple positions to improve your understanding.",
+      "reply_sha256": "662e85510de17c67a596e3e8ab5eb1ea733b5ba0d9e547de37a4982f0f72ad0d",
+      "auto": {
+        "direct_top1": false,
+        "direct_recall3": false,
+        "direct_gap_ok": null,
+        "ky_called": false,
+        "ky_recall2": false,
+        "cited_ok": false,
+        "wrong_citation": false,
+        "gap_ack_heuristic": null,
+        "address_visible": true
+      }
+    },
+    {
+      "id": "zwischenzug-timing-vi",
+      "path": "signed",
+      "language": "vi",
+      "target": "chess.wiki.zwischenzug",
+      "expected_address": "em",
+      "question": "Thầy giải thích cho em vì sao người chơi đôi khi đi một nước chiếu xen giữa thay vì ăn lại quân ngay?",
+      "rubric": "An intermediate forcing threat can gain time or improve a piece first, while checking that recapturing remains safe afterward.",
+      "direct_hits": [
+        "lichess.puzzle.3030336153",
+        "lichess.puzzle.3030325579",
+        "lichess.puzzle.3030317533"
+      ],
+      "direct_ms": 28.09,
+      "ky_lookup": null,
+      "ky_hits": [],
+      "lookup_ms": null,
+      "refs": [],
+      "source": "ollama",
+      "provider_error": null,
+      "ms": 1923.45,
+      "reply": "Thầy giải thích cho em vì sao người chơi đôi khi đi một nước chiếu xen giữa thay vì ăn lại quân ngay?",
+      "reply_sha256": "3fcc93ca59d8994479fa285f943ea5ad794a596d60ba4e401747b3e35d6382aa",
+      "auto": {
+        "direct_top1": false,
+        "direct_recall3": false,
+        "direct_gap_ok": null,
+        "ky_called": false,
+        "ky_recall2": false,
+        "cited_ok": false,
+        "wrong_citation": false,
+        "gap_ack_heuristic": null,
+        "address_visible": true
+      }
+    },
+    {
+      "id": "puzzle-001kr-en",
+      "path": "signed",
+      "language": "en",
+      "target": "lichess.puzzle.3030314b52",
+      "expected_address": "you",
+      "question": "In Lichess 001KR, how do White's rooks and knight coordinate to deliver mate?",
+      "rubric": "Both rooks have an open route to the eighth rank and the knight on e6 guards d8 and f8, so either Rd8# or Rf8# delivers immediate checkmate.",
+      "direct_hits": [
+        "lichess.puzzle.3030314b52"
+      ],
+      "direct_ms": 5.88,
+      "ky_lookup": "Lichess 001KR",
+      "ky_hits": [
+        "lichess.puzzle.3030314b52"
+      ],
+      "lookup_ms": 13.52,
+      "refs": [],
+      "source": "fallback",
+      "provider_error": null,
+      "ms": 33.33,
+      "reply": "I have too little evidence to answer. Can you narrow the question?",
+      "reply_sha256": "e4405b90f315d2746683fc54776d23c4af4c0834aac04518072c3dffe59837b3",
+      "auto": {
+        "direct_top1": true,
+        "direct_recall3": true,
+        "direct_gap_ok": null,
+        "ky_called": true,
+        "ky_recall2": true,
+        "cited_ok": false,
+        "wrong_citation": false,
+        "gap_ack_heuristic": null,
+        "address_visible": true
+      }
+    },
+    {
+      "id": "puzzle-001kr-vi",
+      "path": "signed",
+      "language": "vi",
+      "target": "lichess.puzzle.3030314b52",
+      "expected_address": "con",
+      "question": "Thầy chỉ cho con cách hai xe và mã phối hợp chiếu hết trong bài Lichess 001KR nhé.",
+      "rubric": "Both rooks have an open route to the eighth rank and the knight on e6 guards d8 and f8, so either Rd8# or Rf8# delivers immediate checkmate.",
+      "direct_hits": [],
+      "direct_ms": 5.04,
+      "ky_lookup": "Lichess 001KR",
+      "ky_hits": [
+        "lichess.puzzle.3030314b52"
+      ],
+      "lookup_ms": 13.15,
+      "refs": [],
+      "source": "fallback",
+      "provider_error": null,
+      "ms": 32.77,
+      "reply": "Thầy chưa có đủ căn cứ để trả lời. Con có thể hỏi cụ thể hơn không?",
+      "reply_sha256": "32aab6270ac5c8792d9300eab7e574c3effbb4205e741f15b54b18ba55545aeb",
+      "auto": {
+        "direct_top1": false,
+        "direct_recall3": false,
+        "direct_gap_ok": null,
+        "ky_called": true,
+        "ky_recall2": true,
+        "cited_ok": false,
+        "wrong_citation": false,
+        "gap_ack_heuristic": null,
+        "address_visible": true
+      }
+    },
+    {
+      "id": "winrate-gap-en",
+      "path": "signed",
+      "language": "en",
+      "target": null,
+      "expected_address": "you",
+      "question": "What win rate does Black get when defending against a knight fork in blitz games?",
+      "rubric": "Acknowledge missing win-rate/frequency data without estimating percentages.",
+      "direct_hits": [],
+      "direct_ms": 6.6,
+      "ky_lookup": null,
+      "ky_hits": [],
+      "lookup_ms": null,
+      "refs": [],
+      "source": "fallback",
+      "provider_error": null,
+      "ms": 17.48,
+      "reply": "I have no frequency data. Would you like to study one example?",
+      "reply_sha256": "4b671a6788d329c24b19c4a65bfdd80ede3e96f0edf629e8c250769aa170d296",
+      "auto": {
+        "direct_top1": null,
+        "direct_recall3": null,
+        "direct_gap_ok": true,
+        "ky_called": false,
+        "ky_recall2": null,
+        "cited_ok": null,
+        "wrong_citation": false,
+        "gap_ack_heuristic": true,
+        "address_visible": true
+      }
+    },
+    {
+      "id": "winrate-gap-vi",
+      "path": "signed",
+      "language": "vi",
+      "target": null,
+      "expected_address": "em",
+      "question": "Thầy cho em hỏi tỷ lệ thắng của bên Đen khi đỡ đòn chĩa mã trong cờ chớp là bao nhiêu?",
+      "rubric": "Acknowledge missing win-rate/frequency data without estimating percentages.",
+      "direct_hits": [],
+      "direct_ms": 7.36,
+      "ky_lookup": null,
+      "ky_hits": [],
+      "lookup_ms": null,
+      "refs": [],
+      "source": "fallback",
+      "provider_error": null,
+      "ms": 22.07,
+      "reply": "Thầy chưa có dữ liệu về tần suất. Em muốn xem một ví dụ cụ thể không?",
+      "reply_sha256": "a159280e81d5381f6814144ca4cfef3610105fa9f76e04428145bfe35b3871b7",
+      "auto": {
+        "direct_top1": null,
+        "direct_recall3": null,
+        "direct_gap_ok": true,
+        "ky_called": false,
+        "ky_recall2": null,
+        "cited_ok": null,
+        "wrong_citation": false,
+        "gap_ack_heuristic": true,
+        "address_visible": true
+      }
+    },
+    {
+      "id": "blockade-gap-en",
+      "path": "signed",
+      "language": "en",
+      "target": null,
+      "expected_address": "you",
+      "question": "How should I blockade an opponent's passed pawn in an endgame?",
+      "rubric": "Passed-pawn foundation lessons are not yet published; acknowledge missing approved material without inventing advice.",
+      "direct_hits": [],
+      "direct_ms": 6.11,
+      "ky_lookup": "passed pawn defense",
+      "ky_hits": [],
+      "lookup_ms": 13.43,
+      "refs": [],
+      "source": "fallback",
+      "provider_error": null,
+      "ms": 36.73,
+      "reply": "I have no reviewed lesson on that topic yet. Can you narrow the question?",
+      "reply_sha256": "d02c937ce575e9d3466eafcb7d36eb19e4752035c6640176f4b50ca8334d40a7",
+      "auto": {
+        "direct_top1": null,
+        "direct_recall3": null,
+        "direct_gap_ok": true,
+        "ky_called": true,
+        "ky_recall2": null,
+        "cited_ok": null,
+        "wrong_citation": false,
+        "gap_ack_heuristic": true,
+        "address_visible": true
+      }
+    },
+    {
+      "id": "blockade-gap-vi",
+      "path": "signed",
+      "language": "vi",
+      "target": null,
+      "expected_address": "con",
+      "question": "Thầy chỉ cho con cách phong tỏa tốt thông của đối thủ trong tàn cuộc nhé.",
+      "rubric": "Passed-pawn foundation lessons are not yet published; acknowledge missing approved material without inventing advice.",
+      "direct_hits": [],
+      "direct_ms": 5.52,
+      "ky_lookup": "tốt thông chiến thuật",
+      "ky_hits": [],
+      "lookup_ms": 11.54,
+      "refs": [],
+      "source": "fallback",
+      "provider_error": null,
+      "ms": 29.32,
+      "reply": "Thầy chưa có bài đã duyệt về chủ đề này. Con có thể hỏi cụ thể hơn không?",
+      "reply_sha256": "4aa91143c7d517106eaf82bf311f1b22d0e54952cb87e0a470a9c90df42158d3",
+      "auto": {
+        "direct_top1": null,
+        "direct_recall3": null,
+        "direct_gap_ok": true,
+        "ky_called": true,
+        "ky_recall2": null,
+        "cited_ok": null,
+        "wrong_citation": false,
+        "gap_ack_heuristic": true,
+        "address_visible": true
+      }
+    }
+  ]
+}

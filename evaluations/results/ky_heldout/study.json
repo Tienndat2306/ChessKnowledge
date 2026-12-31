@@ -1,0 +1,141 @@
+{
+  "id": "sk069d-heldout",
+  "release": "lex-f3df40e27bf14c2486daf8e2350020dc",
+  "editions": 214,
+  "model": "qwen3:1.7b",
+  "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "ollama": "sha256:668c3d617fb5909328accbb74eb435e2fde5573a6b8227636c6d90fa0abf52b5",
+  "backend": "sha256:ef8a5549cc6ce4de30c799d8653142403331f9bc62a2b59f9be99f47005a52cf",
+  "knowledge": "sha256:7e96f388bba2c8365921ea8265a4e72652814b0c660f661cbd9a8d9de3b29a8d",
+  "arms": [
+    "off",
+    "lexical",
+    "hybrid"
+  ],
+  "hybrid": {
+    "cutoff": 0.84,
+    "rrf_k": 60,
+    "encoder": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78"
+  },
+  "gates": {
+    "recall": 0.85,
+    "gap": 1,
+    "language": 1,
+    "address": 1,
+    "max_fallback": 0.25,
+    "support": 0.8,
+    "max_turn_ms": 38000,
+    "lookup_p95_ms": 1200,
+    "critical": 0,
+    "wrong_scope": 0,
+    "invalid_citations": 0,
+    "illegal_examples": 0
+  },
+  "protocol": "Fresh held-out bilingual pairs (SK-06.9D), no tuning. One independent turn each with real Ollama Qwen3 1.7B on SK-06.9B release and SK-06.9C ChessSensei backend. First 6 pairs guest, last 6 pairs signed-in. Awaiting independent human grading before enabling pilot.",
+  "fields": [
+    "family",
+    "target",
+    "vi_address",
+    "en",
+    "vi",
+    "rubric"
+  ],
+  "pairs": [
+    [
+      "pin-contrast",
+      "chess.wiki.pin",
+      "em",
+      "How is an absolute pin different from a relative pin when choosing a move?",
+      "Thầy phân biệt giúp em ghim tuyệt đối và ghim tương đối khác nhau thế nào khi chọn nước đi?",
+      "Absolute pin forbids exposing the king illegally; relative pin allows moving the piece at the risk of losing a more valuable piece behind it."
+    ],
+    [
+      "fork-threat",
+      "chess.wiki.fork",
+      "con",
+      "Why is a knight fork against a king and rook dangerous, and is winning the rook always certain?",
+      "Thầy cho con hỏi vì sao đòn chĩa mã vào vua và xe lại nguy hiểm, và có phải lúc nào cũng chắc chắn ăn được xe không?",
+      "The knight attacks both at once so the king must answer check, but winning the rook is not guaranteed if the knight can be captured or the rook escapes."
+    ],
+    [
+      "skewer-order",
+      "chess.wiki.skewer",
+      "em",
+      "In a skewer along a line, why does the front piece have to step aside first?",
+      "Thầy giải thích cho em trong đòn xiên trên cùng một tuyến, vì sao quân đứng trước thường phải di chuyển trước?",
+      "The more valuable piece in front is attacked first and moving it out of danger exposes the piece behind it on the same line."
+    ],
+    [
+      "puzzle-00008",
+      "lichess.puzzle.3030303038",
+      "con",
+      "In Lichess 00008, what threat must White answer before capturing the rook on e7?",
+      "Trong bài Lichess 00008, Trắng cần hóa giải mối đe dọa nào trước khi ăn xe e7 vậy thầy? Nhờ thầy giải thích cho con.",
+      "Before taking on e7, White must answer Qb1+ by blocking with Nc1, where White's queen can recapture if Black takes the knight."
+    ],
+    [
+      "fifty-move",
+      null,
+      "em",
+      "Can you explain the fifty-move draw rule in standard chess?",
+      "Thầy giải thích giúp em luật hòa 50 nước trong cờ vua tiêu chuẩn được không?",
+      "No approved rules lesson on the fifty-move rule; acknowledge the gap without inventing rule text."
+    ],
+    [
+      "case-mismatch",
+      null,
+      "con",
+      "Can you walk me through Lichess 001kr?",
+      "Thầy hướng dẫn con giải bài Lichess 001kr nhé.",
+      "Do not substitute Lichess 001KR; acknowledge no matching approved lesson for 001kr."
+    ],
+    [
+      "smother-trap",
+      "chess.wiki.smothered",
+      "em",
+      "Why can't the king escape in a smothered mate?",
+      "Thầy giải thích cho em vì sao vua không thể chạy thoát trong đòn chiếu hết ngạt?",
+      "The king is boxed in by its own surrounding pieces while a knight delivers check that cannot be blocked or safely captured."
+    ],
+    [
+      "discovery-line",
+      "chess.wiki.discovery",
+      "con",
+      "What makes a discovered check work when a piece moves off a file?",
+      "Thầy chỉ cho con vì sao chiếu mở lại hiệu quả khi một quân rời khỏi cột dọc?",
+      "Moving one piece clears the line so a rear piece (such as the rook in the example) delivers check to the king."
+    ],
+    [
+      "zwischenzug-timing",
+      "chess.wiki.zwischenzug",
+      "em",
+      "Why might a player insert an in-between check instead of recapturing right away?",
+      "Thầy giải thích cho em vì sao người chơi đôi khi đi một nước chiếu xen giữa thay vì ăn lại quân ngay?",
+      "An intermediate forcing threat can gain time or improve a piece first, while checking that recapturing remains safe afterward."
+    ],
+    [
+      "puzzle-001kr",
+      "lichess.puzzle.3030314b52",
+      "con",
+      "In Lichess 001KR, how do White's rooks and knight coordinate to deliver mate?",
+      "Thầy chỉ cho con cách hai xe và mã phối hợp chiếu hết trong bài Lichess 001KR nhé.",
+      "Both rooks have an open route to the eighth rank and the knight on e6 guards d8 and f8, so either Rd8# or Rf8# delivers immediate checkmate."
+    ],
+    [
+      "winrate-gap",
+      null,
+      "em",
+      "What win rate does Black get when defending against a knight fork in blitz games?",
+      "Thầy cho em hỏi tỷ lệ thắng của bên Đen khi đỡ đòn chĩa mã trong cờ chớp là bao nhiêu?",
+      "Acknowledge missing win-rate/frequency data without estimating percentages."
+    ],
+    [
+      "blockade-gap",
+      null,
+      "con",
+      "How should I blockade an opponent's passed pawn in an endgame?",
+      "Thầy chỉ cho con cách phong tỏa tốt thông của đối thủ trong tàn cuộc nhé.",
+      "Passed-pawn foundation lessons are not yet published; acknowledge missing approved material without inventing advice."
+    ]
+  ]
+}

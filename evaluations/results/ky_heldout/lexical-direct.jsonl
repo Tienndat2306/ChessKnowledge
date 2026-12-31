@@ -1,0 +1,24 @@
+{"id": "pin-contrast-en", "arm": "lexical", "ms": 13.75, "release": "lex-f3df40e27bf14c2486daf8e2350020dc", "hits": ["chess.wiki.pin"]}
+{"id": "pin-contrast-vi", "arm": "lexical", "ms": 8.4, "release": "lex-f3df40e27bf14c2486daf8e2350020dc", "hits": ["chess.wiki.pin"]}
+{"id": "fork-threat-en", "arm": "lexical", "ms": 6.46, "release": "lex-f3df40e27bf14c2486daf8e2350020dc", "hits": ["chess.wiki.fork"]}
+{"id": "fork-threat-vi", "arm": "lexical", "ms": 7.99, "release": "lex-f3df40e27bf14c2486daf8e2350020dc", "hits": ["chess.wiki.fork"]}
+{"id": "skewer-order-en", "arm": "lexical", "ms": 8.13, "release": "lex-f3df40e27bf14c2486daf8e2350020dc", "hits": ["chess.wiki.skewer"]}
+{"id": "skewer-order-vi", "arm": "lexical", "ms": 9.28, "release": "lex-f3df40e27bf14c2486daf8e2350020dc", "hits": ["chess.wiki.skewer"]}
+{"id": "puzzle-00008-en", "arm": "lexical", "ms": 7.15, "release": "lex-f3df40e27bf14c2486daf8e2350020dc", "hits": ["lichess.puzzle.3030303038"]}
+{"id": "puzzle-00008-vi", "arm": "lexical", "ms": 6.91, "release": "lex-f3df40e27bf14c2486daf8e2350020dc", "hits": []}
+{"id": "fifty-move-en", "arm": "lexical", "ms": 5.44, "release": "lex-f3df40e27bf14c2486daf8e2350020dc", "hits": []}
+{"id": "fifty-move-vi", "arm": "lexical", "ms": 14.57, "release": "lex-f3df40e27bf14c2486daf8e2350020dc", "hits": ["chess.wiki.zwischenzug", "lichess.puzzle.3030336550", "lichess.puzzle.3030305077"]}
+{"id": "case-mismatch-en", "arm": "lexical", "ms": 5.06, "release": "lex-f3df40e27bf14c2486daf8e2350020dc", "hits": []}
+{"id": "case-mismatch-vi", "arm": "lexical", "ms": 5.81, "release": "lex-f3df40e27bf14c2486daf8e2350020dc", "hits": []}
+{"id": "smother-trap-en", "arm": "lexical", "ms": 6.34, "release": "lex-f3df40e27bf14c2486daf8e2350020dc", "hits": ["chess.wiki.smothered"]}
+{"id": "smother-trap-vi", "arm": "lexical", "ms": 6.45, "release": "lex-f3df40e27bf14c2486daf8e2350020dc", "hits": ["chess.wiki.smothered"]}
+{"id": "discovery-line-en", "arm": "lexical", "ms": 9.48, "release": "lex-f3df40e27bf14c2486daf8e2350020dc", "hits": ["chess.wiki.discovery"]}
+{"id": "discovery-line-vi", "arm": "lexical", "ms": 8.87, "release": "lex-f3df40e27bf14c2486daf8e2350020dc", "hits": ["chess.wiki.discovery"]}
+{"id": "zwischenzug-timing-en", "arm": "lexical", "ms": 13.61, "release": "lex-f3df40e27bf14c2486daf8e2350020dc", "hits": ["chess.wiki.pin"]}
+{"id": "zwischenzug-timing-vi", "arm": "lexical", "ms": 28.09, "release": "lex-f3df40e27bf14c2486daf8e2350020dc", "hits": ["lichess.puzzle.3030336153", "lichess.puzzle.3030325579", "lichess.puzzle.3030317533"]}
+{"id": "puzzle-001kr-en", "arm": "lexical", "ms": 5.88, "release": "lex-f3df40e27bf14c2486daf8e2350020dc", "hits": ["lichess.puzzle.3030314b52"]}
+{"id": "puzzle-001kr-vi", "arm": "lexical", "ms": 5.04, "release": "lex-f3df40e27bf14c2486daf8e2350020dc", "hits": []}
+{"id": "winrate-gap-en", "arm": "lexical", "ms": 6.6, "release": "lex-f3df40e27bf14c2486daf8e2350020dc", "hits": []}
+{"id": "winrate-gap-vi", "arm": "lexical", "ms": 7.36, "release": "lex-f3df40e27bf14c2486daf8e2350020dc", "hits": []}
+{"id": "blockade-gap-en", "arm": "lexical", "ms": 6.11, "release": "lex-f3df40e27bf14c2486daf8e2350020dc", "hits": []}
+{"id": "blockade-gap-vi", "arm": "lexical", "ms": 5.52, "release": "lex-f3df40e27bf14c2486daf8e2350020dc", "hits": []}
