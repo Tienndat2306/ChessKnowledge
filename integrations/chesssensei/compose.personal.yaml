@@ -14,6 +14,7 @@ services:
       SENSEI_KNOWLEDGE_ENABLED: "1"
       SENSEI_KNOWLEDGE_BASE_URL: http://senseiknowledge-api:8091
       SENSEI_KNOWLEDGE_TIMEOUT_MS: "1200"
+      SENSEI_LIBRARY_MENTORS: "co_linh,sensei_ma,sensei_huyen"
     networks:
       default: {}
       ky: {}

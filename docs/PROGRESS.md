@@ -42,7 +42,7 @@ Updated 2027-01-01. [Setup and verification commands](../README.md) · [Design](
 | SK-06.9N | Verified baseline for SK-07 | [Trial report and recovery](SK069N.md). 106 pairs, 60 fresh prompts, 52 target citations and 8 correct abstentions per AI assessment. No player rollout. |
 | SK-06.9O | Personal 8080 enabled | [Deployment and rollback](SK069O.md) · [Open Master Ky](http://localhost:8080/#academy/ky). Local use only. Public release deferred. |
 | SK-06.9P | Public release ready | [Public readiness, merged K+L+M+credits and hardened Compose](SK069P.md) · [Decision](SK069P-public-decision.json) · [Public Compose](../integrations/chesssensei/compose.public.yaml). Owner endorsed SK-06.9N assessment and 106-pair public scope. |
-| SK-07 | Shared library in local trial | [Open the four-mentor Academy](http://ky.localhost:8081/#academy) · [Verification and rollback](SK07.md). Independent mentor evaluations remain open. The personal release on 8080 is unchanged. |
+| SK-07 | Enabled on personal 8080 | [Open the four-mentor Academy](http://localhost:8080/#academy) · [Verification and rollback](SK07.md). Shared 106-pair library, local board image solver and Journey fair-play lock are live for all four mentors (`Thầy Kỳ`, `Cô Linh`, `Thầy Mã`, `Thầy Huyền`); 8081 trial stopped. |
 
 ## SK-06.9L · Teaching quality and standardized 106-pair local corpus
 
