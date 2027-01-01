@@ -41,6 +41,7 @@ Updated 2027-01-01. [Setup and verification commands](../README.md) · [Design](
 | SK-06.9M | Isolated regression passed, player rollout disabled | [10 regression turns, source review and remaining decisions](SK069M.md). The 60-turn AI assessment concerns the previous build. |
 | SK-06.9N | Personal trial running on 8081 | [Trial report and recovery](SK069N.md) · [Open Academy](http://ky.localhost:8081/#academy/ky). 106 pairs, 60 fresh prompts, 52 target citations and 8 correct abstentions per AI assessment. No player rollout. |
 | SK-06.9O | Personal 8080 enabled | [Deployment and rollback](SK069O.md) · [Open Master Ky](http://localhost:8080/#academy/ky). Local use only. Public release deferred. |
+| SK-06.9P | Public release ready | [Public readiness, merged K+L+M+credits and hardened Compose](SK069P.md) · [Decision](SK069P-public-decision.json) · [Public Compose](../integrations/chesssensei/compose.public.yaml). Owner endorsed SK-06.9N assessment and 106-pair public scope. |
 | SK-07 | Planned | Evaluate additional chess mentors independently. The project scope stays chess only. |
 
 ## SK-06.9L · Teaching quality and standardized 106-pair local corpus

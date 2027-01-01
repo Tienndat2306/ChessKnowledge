@@ -1,0 +1,48 @@
+{
+  "date": "2027-01-01",
+  "phase": "SK-06.9P",
+  "scope": "public_release_ready",
+  "public_scope_confirmed": true,
+  "owner_confirmed_review": true,
+  "review_basis": "owner_endorsed_ai_assessment",
+  "blind_third_party_human_review": false,
+  "review_source": "evaluations/results/SK069N-AI-review.json",
+  "review_source_sha256": "e221f519bc10466a9aaa0f441eefbe51533390601b7dd399163ddba27ce03c3e",
+  "review_run": "f3655a2aceae05c08de8421b8e800bfe1b56e165019630bc188211b7df4e87f8",
+  "review_summary": {
+    "questions": 60,
+    "supported": 52,
+    "abstentions": 8,
+    "language": 60,
+    "address": 60,
+    "critical": 0,
+    "provider_errors": 0,
+    "failed": []
+  },
+  "owner_confirmation_note": "On 2027-01-01 the project owner confirmed in chat that they reviewed and agreed with the 60-turn SK-06.9N AI assessment and authorized keeping all 106 bilingual pairs (100 Lichess CC0 and 6 Wikimedia CC BY-SA 4.0) for future public deployment.",
+  "inventory": "docs/SK069M-scope.csv",
+  "inventory_sha256": "ea72974b7f97b36ac51c66ce9d49019a3c9fac927f62cc69ade716aa1a77e9b9",
+  "pairs": 106,
+  "editions": 212,
+  "sources_summary": {
+    "lichess_cc0_pairs": 100,
+    "wikimedia_cc_by_sa_4_pairs": 6,
+    "demo_pairs": 0
+  },
+  "permitted_runtime": {
+    "search_mode": "lexical",
+    "model": "qwen3:1.7b",
+    "cloud": false,
+    "training": false,
+    "db_read_only": true
+  },
+  "chesssensei_patches_merged": [
+    "SK069K.patch",
+    "SK069L.patch",
+    "SK069M.patch"
+  ],
+  "public_attribution_ui": "frontend/src/lib/kySources.ts",
+  "public_compose": "integrations/chesssensei/compose.public.yaml",
+  "public_proxy_example": "integrations/chesssensei/Caddyfile.public.example",
+  "public_deployment_ready": true
+}
