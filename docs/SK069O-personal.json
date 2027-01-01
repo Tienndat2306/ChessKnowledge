@@ -9,7 +9,7 @@
   "editions": 212,
   "parent": "lex-0fd892bdf48346ce90313743666f4215",
   "release": "lex-0f0dbf6f04aa40939a06b1ee47a51391",
-  "backend": "sha256:2282f0038e9fe35afb7c5bacdea1626b41e45ee171629eee2424e7e28c5e2771",
-  "frontend": "sha256:c82a79167da6529d41ffb5d78f13bd51d14bf194ff7e12d8cf3066f4500ae612",
+  "backend": "sha256:4857b7fa79aa6df198b818d4d2748807dcff6e3b4ef6e15b416af8e402c10a3c",
+  "frontend": "sha256:2a8ee556a50aeaf2052df3aa4265a26d30d47656fa67047bcf65571089abf1f2",
   "knowledge": "sha256:c80cc667c320fdbddfad6a3ce7adb328c5175717df2ff1c867e6251d6d48d4b8"
 }
