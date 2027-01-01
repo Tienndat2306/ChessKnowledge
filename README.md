@@ -11,8 +11,6 @@
 
 It cleanly separates source-rights governance, document ingestion, chess move validation, human bilingual review, atomic versioned releases, and cited evidence lookup from ChessSensei's gameplay engine, user accounts, and language model orchestration.
 
-> **Project Complete · SK-06.9P & SK-07:** The reviewed **106-pair (212-edition) bilingual corpus** is live on `localhost:8080` powering all four Academy mentors (**Master Ky**, **Mentor Linh**, **Master Ma**, **Master Huyen**), alongside merged patches (`K + L + M + P`), open-source attribution UI, hardened public Docker Compose deployment, and TLS reverse-proxy templates ([SK-06.9P](docs/SK069P.md) · [SK-07](docs/SK07.md)).
-
 ---
 
 ## Table of Contents
