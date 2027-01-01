@@ -1,8 +1,8 @@
-# SenseiKnowledge
+# ChessKnowledge (SenseiKnowledge)
 
-> **SK-06.9O / SK-06.9P.** Personal Master Ky RAG (106 bilingual pairs) is running locally on [localhost:8080](http://localhost:8080/#academy/ky) ([SK-06.9O](docs/SK069O.md)). Public release readiness, merged `K+L+M` patches, attribution UI and hardened Compose/TLS templates are recorded in [SK-06.9P](docs/SK069P.md).
+> **SK-07 · Live on 8080.** Shared 106-pair bilingual chess knowledge base for all four Academy mentors (`Master Ky`, `Mentor Linh`, `Master Ma`, `Master Huyen`) is running locally on [localhost:8080](http://localhost:8080/#academy) ([SK-06.9O](docs/SK069O.md) · [SK-07](docs/SK07.md)). Public release readiness, merged `K+L+M` patches, attribution UI and hardened Compose/TLS templates are recorded in [SK-06.9P](docs/SK069P.md).
 
-**SenseiKnowledge** is an independent, private bilingual (**English / Vietnamese**) chess knowledge base and retrieval service built for **ChessSensei**. It separates source-rights governance, document ingestion, chess move validation, human review, versioned releases, and evidence lookup from ChessSensei's gameplay engine, user accounts, and language model orchestration.
+**ChessKnowledge** (internal package/service name: `senseiknowledge`) is an independent, private bilingual (**English / Vietnamese**) chess knowledge base and retrieval service built for **ChessSensei**. It separates source-rights governance, document ingestion, chess move validation, human review, versioned releases, and evidence lookup from ChessSensei's gameplay engine, user accounts, and language model orchestration.
 
 - **Stack:** Python 3.11 · FastAPI · SQLAlchemy 2 · psycopg 3 · PostgreSQL 16 · Alembic (`sk065_review`) · `python-chess` · DuckDB · Docker Compose
 - **Read API Contract:** Frozen [`v1.0`](contracts/v1/openapi.json) (stateless, read-only, lexical retrieval; no text generation)
