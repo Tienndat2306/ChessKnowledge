@@ -1,6 +1,6 @@
 # SenseiKnowledge
 
-> **SK-06.9K acceptance.** [Results, review and rollback](docs/SK069K.md) · [Try the SK-06.9J personal trial](http://ky.localhost:8081/#academy/ky) · [Pilot commands](docs/SK069G.md). The patched candidate runs in isolation. Retrieval remains disabled on the normal installation.
+> **SK-06.9O / SK-06.9P.** Personal Master Ky RAG (106 bilingual pairs) is running locally on [localhost:8080](http://localhost:8080/#academy/ky) ([SK-06.9O](docs/SK069O.md)). Public release readiness, merged `K+L+M` patches, attribution UI and hardened Compose/TLS templates are recorded in [SK-06.9P](docs/SK069P.md).
 
 **SenseiKnowledge** is an independent, private bilingual (**English / Vietnamese**) chess knowledge base and retrieval service built for **ChessSensei**. It separates source-rights governance, document ingestion, chess move validation, human review, versioned releases, and evidence lookup from ChessSensei's gameplay engine, user accounts, and language model orchestration.
 
@@ -132,13 +132,16 @@ Detailed handoff logs are maintained in [`docs/PROGRESS.md`](docs/PROGRESS.md) a
 | **SK-06.9K** | Player rollout blocked | [Acceptance and integration rehearsal](docs/SK069K.md) with separate records for the original run and the candidate. |
 | **SK-06.9L** | Ready build passed technical gates · Official release blocked | [106-pair local corpus, teaching patch and 60-turn evaluation](docs/SK069L.md) · [Review form](evaluations/results/SK069L-ready-review.html). |
 | **SK-06.9M** | Isolated regression passed · Player rollout disabled | [Ten bilingual regression turns, AI assessment and source review](docs/SK069M.md). |
+| **SK-06.9N** | Personal trial verified (stopped to free resources) | [60-turn evaluation on 106-pair corpus](docs/SK069N.md) (52/52 target citations, 8/8 abstentions, verified backups). |
+| **SK-06.9O** | Personal 8080 enabled | [Local deployment and rollback on 127.0.0.1:8080](docs/SK069O.md) using dedicated read-only corpus DB (`lex-0f0dbf6f04aa40939a06b1ee47a51391`). |
+| **SK-06.9P** | Public release ready | [Merged K+L+M+credits UI in ChessSensei, owner-endorsed review, hardened public Compose and TLS proxy](docs/SK069P.md). |
 | **SK-07** | Planned | Independent evaluation for additional chess mentors (`co_linh`, `sensei_ma`, etc.). |
 
-### Remaining Work Before Production / Live Pilot
+### Remaining Work Before Public Host Launch & Next Phase
 
-1. **Foundation lessons.** Record display permissions and complete human bilingual review for the five foundation pairs before publishing them.
-2. **Master Ky.** Check the completeness of cited answers and the Vietnamese form of address. Repeat the [bilingual evaluation](docs/KY-RELEASE.md) on new questions with independent review before enabling the ChessSensei feature flag.
-3. **Production hardening:** Provision a dedicated read-only PostgreSQL `SELECT` role separate from the Alembic migration owner, replace the in-process rate limiter with a shared limiter before running multiple replicas, and place cross-host access behind private HTTPS.
+1. **Public host deployment:** Deploy [`integrations/chesssensei/compose.public.yaml`](integrations/chesssensei/compose.public.yaml) behind TLS ([`Caddyfile.public.example`](integrations/chesssensei/Caddyfile.public.example)) on the target public server with strong secrets, automated backups, and a shared rate limiter if scaling beyond one replica.
+2. **Optional corpus expansion:** Record display permissions and complete human bilingual review for the five foundation pairs ([`docs/FOUNDATIONS.md`](docs/FOUNDATIONS.md)), or collect additional unseen Lichess puzzles via SK-06.
+3. **SK-07:** Evaluate additional chess mentors independently while keeping project scope strictly chess-only.
 
 ---
 
@@ -268,4 +271,4 @@ Always back up PostgreSQL, source permission records, manifests, and `SK_DATA_RO
 | **Architecture & Tracking** | [`IMPLEMENTATION.md`](IMPLEMENTATION.md) · [`docs/PROGRESS.md`](docs/PROGRESS.md) |
 | **Corpus & Operations** | [`docs/CORPUS.md`](docs/CORPUS.md) · [`docs/FOUNDATIONS.md`](docs/FOUNDATIONS.md) · [`docs/COLLECTION.md`](docs/COLLECTION.md) · [`docs/INTAKE.md`](docs/INTAKE.md) · [`docs/PROCESSING.md`](docs/PROCESSING.md) · [`docs/FEEDS.md`](docs/FEEDS.md) |
 | **Dashboard & Review** | [`docs/DASHBOARD.md`](docs/DASHBOARD.md) · [`docs/SK064I.md`](docs/SK064I.md) · [`docs/SK065.md`](docs/SK065.md) · [`docs/SK068.md`](docs/SK068.md) |
-| **Evaluations & Audits** | [`evaluations/README.md`](evaluations/README.md) · [`docs/SK04.md`](docs/SK04.md) · [`docs/SK041F.md`](docs/SK041F.md) · [`docs/SK066.md`](docs/SK066.md) · [`docs/SK067.md`](docs/SK067.md) · [`docs/SK068-results.csv`](docs/SK068-results.csv) · [`docs/SK069F.md`](docs/SK069F.md) · [`docs/SK069G.md`](docs/SK069G.md) · [`docs/SK069H.md`](docs/SK069H.md) · [`docs/SK069K.md`](docs/SK069K.md) · [`docs/SK069L.md`](docs/SK069L.md) |
+| **Evaluations & Audits** | [`evaluations/README.md`](evaluations/README.md) · [`docs/SK04.md`](docs/SK04.md) · [`docs/SK041F.md`](docs/SK041F.md) · [`docs/SK066.md`](docs/SK066.md) · [`docs/SK067.md`](docs/SK067.md) · [`docs/SK068-results.csv`](docs/SK068-results.csv) · [`docs/SK069F.md`](docs/SK069F.md) · [`docs/SK069G.md`](docs/SK069G.md) · [`docs/SK069H.md`](docs/SK069H.md) · [`docs/SK069K.md`](docs/SK069K.md) · [`docs/SK069L.md`](docs/SK069L.md) · [`docs/SK069M.md`](docs/SK069M.md) · [`docs/SK069N.md`](docs/SK069N.md) · [`docs/SK069O.md`](docs/SK069O.md) · [`docs/SK069P.md`](docs/SK069P.md) |

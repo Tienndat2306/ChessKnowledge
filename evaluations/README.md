@@ -1,5 +1,25 @@
 # Reproducing RAG evaluations
 
+## SK-06.9P
+
+Run `python -m evaluations.ky_release.public_release --compose` to verify the owner-endorsed review decision ([SK069P-public-decision.json](../docs/SK069P-public-decision.json)), 106-pair scope, public Compose hardening, Caddy TLS template, and public attribution UI in `ChessSensei`. See [SK069P.md](../docs/SK069P.md).
+
+## SK-06.9O
+
+Run `python -m evaluations.ky_release.personal verify` to check the local `127.0.0.1:8080` personal installation or `rollback` to restore the prior images. See [SK069O.md](../docs/SK069O.md).
+
+## SK-06.9N
+
+Run `python -m evaluations.ky_release.sk069n` to verify the frozen 60-turn run `f3655a2aceae` (52/52 target citations, 8/8 abstentions) against [SK069N-AI-review.json](results/SK069N-AI-review.json) and regenerate [SK069N-review.html](results/SK069N-review.html). See [SK069N.md](../docs/SK069N.md).
+
+## SK-06.9M
+
+Run `python -m evaluations.ky_release.sk069m --chess-root D:/Game/ChessSensei` to replay the 10 focused regression turns against a clean checkout. See [SK069M.md](../docs/SK069M.md) and [SK069M-scope.csv](../docs/SK069M-scope.csv).
+
+## SK-06.9L
+
+Run `python -m evaluations.ky_release.sk069l --edition ready` to verify the frozen 106-pair local corpus and `ready` run (`3b625f272954`). See [SK069L.md](../docs/SK069L.md).
+
 ## SK-06.9K
 
 Run `python -m evaluations.ky_release.sk069k` for the frozen initial result or add `--replay` for the integration candidate. See [instructions, evidence and remaining gates](../docs/SK069K.md). Use the matching offline form. A grade packet from another run cannot be reused. The rehearsal runs only on disposable databases and never deploys the candidate.
