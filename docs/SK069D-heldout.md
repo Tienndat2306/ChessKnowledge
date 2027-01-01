@@ -1,5 +1,7 @@
 # SK-06.9D · Đánh giá Held-out độc lập cho Master Ky
 
+> Đây là báo cáo đợt 1. Xem [tổng hợp hai đợt và cách tính ngưỡng nghiệm thu](SK069D.md) cùng [phiếu chấm chưa điền sẵn](../evaluations/results/SK069D-review.html).
+
 **31/12/2026 · Pilot Master Ky tiếp tục giữ TẮT.** Kết quả chạy thực tế 24 lượt held-out hoàn toàn mới trên bản phát hành `lex-f3df40e27bf14c2486daf8e2350020dc` (SK-06.9B) và backend ChessSensei SK-06.9C cho thấy vẫn còn 4 nhóm lỗi chưa đạt cổng phát hành. Không thay đổi dữ liệu kho, container đang phục vụ hay feature flag.
 
 [Phiếu chấm độc lập (HTML)](../evaluations/results/ky_heldout/review.html) · [Bộ 12 cặp câu hỏi](../evaluations/ky_release/heldout_questions.json) · [Tổng hợp chỉ số](../evaluations/results/ky_heldout/summary.json) · [Snapshot ảnh Docker](SK069D-snapshot.json)

@@ -1,0 +1,134 @@
+{
+  "lichess.puzzle.3030305663": {
+    "fen": "8/8/4k1p1/2KpP2P/5P2/8/8/8 b - - 0 53",
+    "moves": [
+      "g6h5",
+      "f4f5",
+      "e6e5",
+      "f5f6",
+      "e5f6"
+    ],
+    "san": [
+      "gxh5",
+      "f5+",
+      "Kxe5",
+      "f6",
+      "Kxf6"
+    ],
+    "source": "Lichess Open Database"
+  },
+  "lichess.puzzle.3030305a6f": {
+    "fen": "4r3/1k6/pp3P2/1b5p/3R1p2/P1R2P2/1P4PP/6K1 b - - 0 35",
+    "moves": [
+      "e8e1",
+      "g1f2",
+      "e1f1"
+    ],
+    "san": [
+      "Re1+",
+      "Kf2",
+      "Rf1#"
+    ],
+    "source": "Lichess Open Database"
+  },
+  "lichess.puzzle.3030306159": {
+    "fen": "r4rk1/pp2Bppp/2n1b3/q1pp4/8/P1Q2NP1/1PP1PP1P/2KR3R b - - 1 15",
+    "moves": [
+      "a5c3",
+      "b2c3",
+      "c6e7"
+    ],
+    "san": [
+      "Qxc3",
+      "bxc3",
+      "Nxe7"
+    ],
+    "source": "Lichess Open Database"
+  },
+  "lichess.puzzle.3030306830": {
+    "fen": "5rk1/p5p1/3bRr1p/1Pp4q/3p4/1P1Q1N2/P4PPP/4R1K1 b - - 0 22",
+    "moves": [
+      "f6f3",
+      "g2f3",
+      "h5h2",
+      "g1f1",
+      "h2h3",
+      "f1e2",
+      "h3e6"
+    ],
+    "san": [
+      "Rxf3",
+      "gxf3",
+      "Qxh2+",
+      "Kf1",
+      "Qh3+",
+      "Ke2",
+      "Qxe6+"
+    ],
+    "source": "Lichess Open Database"
+  },
+  "lichess.puzzle.3030306866": {
+    "fen": "r1bq3r/pp1nbkp1/2p1p2p/8/2BP4/1PN3P1/P3QP1P/3R1RK1 w - - 0 20",
+    "moves": [
+      "e2e6",
+      "f7f8",
+      "e6f7"
+    ],
+    "san": [
+      "Qxe6+",
+      "Kf8",
+      "Qf7#"
+    ],
+    "source": "Lichess Open Database"
+  },
+  "lichess.puzzle.3030306a72": {
+    "fen": "6k1/1p4pp/p5n1/5Q2/3BpP2/1P2PP1K/P1q4P/7r w - - 2 34",
+    "moves": [
+      "f5d5",
+      "g8f8",
+      "d4c5",
+      "c2c5",
+      "d5c5"
+    ],
+    "san": [
+      "Qd5+",
+      "Kf8",
+      "Bc5+",
+      "Qxc5",
+      "Qxc5+"
+    ],
+    "source": "Lichess Open Database"
+  },
+  "lichess.puzzle.303030724f": {
+    "fen": "3R4/8/8/KB2b3/1p6/1P2k3/3p4/8 b - - 0 58",
+    "moves": [
+      "e5c7",
+      "a5b4",
+      "c7d8"
+    ],
+    "san": [
+      "Bc7+",
+      "Kxb4",
+      "Bxd8"
+    ],
+    "source": "Lichess Open Database"
+  },
+  "lichess.puzzle.3030313752": {
+    "fen": "r2qk2r/pp2ppbp/1n1p2p1/3P4/2n5/2NBBP1P/PP3P2/R2QK2R w KQkq - 0 13",
+    "moves": [
+      "d3c4",
+      "b6c4",
+      "d1a4",
+      "d8d7",
+      "a4c4"
+    ],
+    "san": [
+      "Bxc4",
+      "Nxc4",
+      "Qa4+",
+      "Qd7",
+      "Qxc4"
+    ],
+    "source": "Lichess Open Database"
+  }
+}

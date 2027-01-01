@@ -1,0 +1,125 @@
+--- a/docs/PROGRESS.md
++++ b/docs/PROGRESS.md
+@@ -1,4 +1,10 @@
+ # ChessSensei progress
++
++## 2026-12-31 · SK-06.9K Integration candidate
++
++This patch is for a local integration rehearsal only. The eight v1 contract files match SenseiKnowledge. The frozen demo release is `lex-420b3f1dfa274405ae4d43711d1004cc`. Recognize Vietnamese knight forks by the named target and separate questions about the published line from new requests for defense or rules. Include all defenders of the checking queen when several pieces protect it.
++
++The initial unseen run cited 48 of 52 expected lessons. All four missing references were Vietnamese. See SenseiKnowledge `docs/SK069K.md` for the separate regression, review form, eligibility checks and rollback. Keep player retrieval off pending a fresh independent evaluation, a release with permission for the intended audience and an explicit deployment decision.
+ 
+ ## 2026-12-31 · SK-06.9J Follow-up questions
+ 
+--- a/backend/app/coach/intent.py
++++ b/backend/app/coach/intent.py
+@@ -12,7 +12,8 @@
+ # Specific tactics take precedence over generic checkmate or opening labels.
+ TACTICS = (
+     (r"smothered (?:check)?mates?|chieu (?:het )?ngat", "smothered mate", "chiếu hết ngạt"),
+-    (r"knight forks?|don chia(?: ma)?|chia doi|ma chia doi", "knight fork", "đòn chĩa mã"),
++    (r"knight forks?|don chia(?: ma)?|chia doi|ma chia (?:vao )?(?:vua|hau|xe|tuong|ma|tot)",
++     "knight fork", "đòn chĩa mã"),
+     (r"pins?|pinned|pinning|ghim", "pin", "ghim quân"),
+     (r"skewers?|skewering|skewered|don xien|xien quan", "skewer", "đòn xiên"),
+     (r"discovered checks?|chieu mo", "discovered check", "chiếu mở"),
+@@ -209,6 +210,11 @@
+         text = re.sub(r"\b(?:dem|tinh) (?:cac )?quan phong thu\b", "dem quan", text)
+         text = re.sub(r"\bsau khi (?:da )?chan (?:duoc )?chieu\b", "sau do", text)
+         text = re.sub(r"\bafter the block\b", "afterwards", text)
++        # Asking about a piece's role or an unavailable escape in a puzzle
++        # describes the line. Preserve separate defense and rule requests.
++        text = re.sub(r"\blam gi de doi pho\b", "giai thich", text)
++        text = re.sub(r"\bkhong (?:the )?tranh sang\b", "khong di sang", text)
++        text = re.sub(r"\ban quan nao\b", "giai thich bat gi", text)
+     intent = classify(text, en, popular)
+     if codes and public_capture(question) and not popular:
+         intent = "explanation"
+--- a/backend/app/coach/puzzle_detail.py
++++ b/backend/app/coach/puzzle_detail.py
+@@ -26,13 +26,24 @@
+         return ""
+ 
+     vi = language == "vi"
+-    # A king cannot take an adjacent checking queen if a knight guards it.
++    # A king cannot take an adjacent checking queen on a protected square.
+     last_square = moves[-1].to_square
+     king = board.king(board.turn)
+-    if ((not follow_up or matches(r"queen|hau|protects?|guards?|bao ve|square|quan nao", follow_up))
++    if ((not follow_up or matches(r"queen|hau|protects?|guards?|covers?|bao ve|square|quan nao", follow_up))
+             and last_square in board.checkers() and board.piece_type_at(last_square) == chess.QUEEN
+             and chess.square_distance(king, last_square) == 1):
+-        guards = board.attackers(not board.turn, last_square) & board.pieces(chess.KNIGHT, not board.turn)
++        defenders = board.attackers(not board.turn, last_square)
++        if len(defenders) > 1:
++            square = chess.square_name(last_square)
++            names = []
++            for src in defenders:
++                piece, loc = board.piece_type_at(src), chess.square_name(src)
++                label = ("", "tốt", "mã", "tượng", "xe", "hậu", "vua")[piece] if vi else chess.piece_name(piece)
++                names.append(f"{label} ở {loc}" if vi else f"the {label} on {loc}")
++            group = ", ".join(names[:-1]) + (" và " if vi else " and ") + names[-1]
++            return (f"Sau {san[-1]}, {group} cùng bảo vệ ô {square}. Vua không thể bắt hậu ở đó."
++                    if vi else f"After {san[-1]}, {group} protect {square}. The king cannot take the queen there.")
++        guards = defenders & board.pieces(chess.KNIGHT, not board.turn)
+         if guards:
+             knight = chess.square_name(next(iter(guards)))
+             square = chess.square_name(last_square)
+--- a/backend/tests/test_ky_topics.py
++++ b/backend/tests/test_ky_topics.py
+@@ -16,6 +16,8 @@
+     ("Tượng bị ghim vào hậu", "pin", "ghim quân"),
+     ("Knight forks", "knight fork", "đòn chĩa mã"),
+     ("Đòn chĩa mã", "knight fork", "đòn chĩa mã"),
++    ("Mã chĩa vua và xe", "knight fork", "đòn chĩa mã"),
++    ("Ma chia hau va tuong", "knight fork", "đòn chĩa mã"),
+     ("Skewering the king and queen", "skewer", "đòn xiên"),
+     ("Đòn xiên vua và hậu", "skewer", "đòn xiên"),
+     ("Discovered check", "discovered check", "chiếu mở"),
+@@ -27,6 +29,12 @@
+     for lang, expected in (("en", en), ("vi", vi)):
+         subject = topic(unicodedata.normalize("NFD", question), lang)
+         assert subject and subject.query == subject.lookup_query(lang) == expected
++
++
++def test_fork_needs_chess_context():
++    assert topic("Mã chia sẻ", "vi") is None
++    assert topic("Mã chĩa vào vua và hậu trong ván đang chơi", "vi").lookup_query("vi") is None
++    assert topic("Mã chĩa vua và xe có chắc ăn được xe không?", "vi").lookup_query("vi") == "đòn chĩa mã"
+ 
+ 
+ @pytest.mark.parametrize("question,lang,query", [
+--- a/backend/tests/test_ky_teaching.py
++++ b/backend/tests/test_ky_teaching.py
+@@ -32,6 +32,31 @@
+     assert "Rxf3" not in replay_detail(changed, lang)
+     bad = SAC.model_copy(update={"moves_uci": SAC.moves_uci + ["a1a8"]})
+     assert not replay_detail(bad, lang)
++
++
++@pytest.mark.parametrize("question", [
++    "Mã thứ hai làm gì để đối phó với nước chiếu của xe trong bài Lichess 001uD?",
++    "Vì sao vua không thể tránh sang bên khi hậu chiếu ở bài Lichess 001wb?",
++    "Trong bài Lichess 001wr hậu có thể ăn quân nào sau nước chiếu?",
++])
++def test_asking_about_the_published_line(question):
++    assert topic(question, "vi").intent == "explanation"
++
++
++def test_puzzle_still_distinguishes_defense_and_rules():
++    assert topic("Làm thế nào để đối phó với nước chiếu ở Lichess 001uD?", "vi").intent == "defense"
++    assert topic("Luật ăn quân nào áp dụng ở Lichess 001wr?", "vi").intent == "rules"
++
++
++@pytest.mark.parametrize("lang,question,guards", [
++    ("en", "which pieces cover that queen", ("bishop on h2", "knight on h5")),
++    ("vi", "nhung quan nao giu o den cua hau do", ("tượng ở h2", "mã ở h5")),
++])
++def test_multiple_guards_on_a_checking_queen(lang, question, guards):
++    from app.coach.puzzle_detail import replay_detail
++    line = example("1qr2rk1/1p1p1ppp/pB2p1n1/7n/2P1P3/1Q2NP1P/PP2BKPb/3R1R2 b - - 2 20", "b8g3")
++    detail = replay_detail(line, lang, follow_up=question).lower()
++    assert "g3" in detail and all(g in detail for g in guards)
+ 
+ 
+ def test_retroactive_block_and_new_defense_are_distinct():

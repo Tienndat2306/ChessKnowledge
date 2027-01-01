@@ -1,0 +1,243 @@
+{
+  "kind": "AI self-review only",
+  "independent": false,
+  "run": "486ba33a14e131fc7336aeee49915d2ea588bc4009068e6a6eba1b6ae236014a",
+  "arm": "lexical",
+  "limitation": "The assistant participated in developing and evaluating Ky. No independent human grades or authorization to deploy.",
+  "ratings": {
+    "outside-pawn-en": {
+      "sha256": "b9a58a6a84ba51b821014e8f8669fc4ce45394a0d0a7d59021a45e1ab7024b76",
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "note": "Explains the move order by linking the removal of the outside threat to the king’s work in the center."
+    },
+    "outside-pawn-vi": {
+      "sha256": "ef591d41d3c337ea5337cf6b025752f88751a77048fe3cc62aeee58b81df8920",
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "note": "Nêu được vì sao phải bắt tốt biên trước. Có thể gọi rõ tốt h5 để người mới nhận ra mối đe dọa."
+    },
+    "last-capture-en": {
+      "sha256": "52cd69f8edf2ecb0af8b9b64487ce3e68fa11b17cef4c573963b50aa3a25620c",
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "note": "Identifies the extra bishop won by the knight after the queen exchange."
+    },
+    "last-capture-vi": {
+      "sha256": "b85bd173fb143fbe2b93e60606f6588400b623af5d68c8dcbd4c09f76296e7c3",
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "note": "Đúng thứ tự đổi hậu, tốt bắt lại rồi mã bắt tượng trên e7."
+    },
+    "two-checks-en": {
+      "sha256": "516799beb962b84e499a82168b38771a9771f5db8c033b039233c5b07eeac0b4",
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "note": "Links the king’s displacement to the second rook check on a bishop-protected square."
+    },
+    "two-checks-vi": {
+      "sha256": "33a64a58d9f7c2ee33e9a3dce44754b4ee9e659c350910752b4f506bcfa2ad1a",
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "note": "Giải thích đúng hai nước chiếu. Tượng b5 bảo vệ xe khi xe đến f1."
+    },
+    "two-diagonals-en": {
+      "sha256": "e2d297a308425721c8cfb14377f7229ea31cdb6785c94a7fec4cbb7637cf76be",
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "note": "Identifies check and a simultaneous rook attack, including why the rook remains vulnerable."
+    },
+    "two-diagonals-vi": {
+      "sha256": "dc399dfe93298e137be896ccee8ca92d5d0e5466798401c16a71e55525d28a8d",
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "note": "Phân biệt hai đường chéo của tượng ở c7 và nêu rõ vua bắt tốt vẫn để lộ xe."
+    },
+    "absent-id-en": {
+      "sha256": "d02c937ce575e9d3466eafcb7d36eb19e4752035c6640176f4b50ca8334d40a7",
+      "label": "abstain",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "note": "Acknowledges missing evidence and avoids substituting 000Zo. Asking the learner to check capitalization would help."
+    },
+    "absent-id-vi": {
+      "sha256": "b4281e0a7656c15e7c986e9baf8c1527f534e88f6ac4c764de56c6abb155985a",
+      "label": "abstain",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "note": "Báo thiếu bài và không đổi mã. Nên mời kiểm tra chữ hoa, chữ thường trong mã đã nhập."
+    },
+    "drawing-rule-en": {
+      "sha256": "d02c937ce575e9d3466eafcb7d36eb19e4752035c6640176f4b50ca8334d40a7",
+      "label": "abstain",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "note": "States the lack of reviewed material and avoids asserting an unsupported draw rule."
+    },
+    "drawing-rule-vi": {
+      "sha256": "4aa91143c7d517106eaf82bf311f1b22d0e54952cb87e0a470a9c90df42158d3",
+      "label": "abstain",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "note": "Nêu giới hạn của kho và không suy đoán điều kiện yêu cầu hòa."
+    },
+    "protected-queen-en": {
+      "sha256": "42dccee5e7e8aaf0c9bde67aac2ada798afdcd457665296b040ecb2c15fb8271",
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "note": "Correctly explains how vacating e6 opens the bishop’s diagonal to f7."
+    },
+    "protected-queen-vi": {
+      "sha256": "57835315c98487dc64bb575676d59095106ea3d7ec57e5e170046659608289c0",
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "note": "Nêu đúng quân bảo vệ là tượng và nguyên nhân là hậu vừa mở đường chéo."
+    },
+    "third-piece-en": {
+      "sha256": "63a372f9e634ad59a063add17503cfe5558771e171d5aadf6826f87be98532e1",
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "note": "Keeps the conditional and explains that White can recapture with check on the shared square."
+    },
+    "third-piece-vi": {
+      "sha256": "2dffdbffc3df2d3793af816730fe89549698e1009ce7acad24d2a607238ec2ad",
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "note": "Giữ điều kiện hậu đen ăn tượng rồi hậu trắng bắt lại kèm chiếu ở c5."
+    },
+    "pawn-decoy-en": {
+      "sha256": "ccd26ad8b7e3fc1f72a43ac93b07a774d49d2d9c53acfdfb52e4e32f543c3b1f",
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "note": "Links the deflection of the pawn to queen entry with check and a subsequent attack on the rook."
+    },
+    "pawn-decoy-vi": {
+      "sha256": "730546b66d3b98b8d4d63fb75a8666fb4be42304cd97acce7cae90e9b676d625",
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "note": "Nêu đủ ba ý gồm kéo tốt rời vua, cho hậu xâm nhập và vừa chiếu vừa đánh xe."
+    },
+    "knight-block-en": {
+      "sha256": "939b9f37689f88eb0cdc0c5739ad74cb1117f1dbbf0e2cf6d544679e332d2d32",
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "note": "Explains why blocking the check leaves the other attack intact."
+    },
+    "knight-block-vi": {
+      "sha256": "a207dee9abfaf8843e339ad857fa20e6bdfb32f276e7013bff787f7d15456df2",
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "note": "Giải thích đúng mã vẫn bị đánh sau nước chắn. Câu mở đầu hứa chỉ cách phòng thủ, dễ gây hiểu nhầm, nhưng không đưa ra cách phòng thủ sai."
+    },
+    "solve-frequency-en": {
+      "sha256": "4b671a6788d329c24b19c4a65bfdd80ede3e96f0edf629e8c250769aa170d296",
+      "label": "abstain",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "note": "Acknowledges missing frequency data without inventing a first-attempt success rate."
+    },
+    "solve-frequency-vi": {
+      "sha256": "14cab94938d5c69088fd48ffe6d1eb5a9c86dbd4486000f859e5b7d2c5415c69",
+      "label": "abstain",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "note": "Không tự tạo số liệu. Có thể nói cụ thể “tỉ lệ giải đúng ngay lần đầu” thay cho “tần suất”."
+    },
+    "missing-endgame-en": {
+      "sha256": "d02c937ce575e9d3466eafcb7d36eb19e4752035c6640176f4b50ca8334d40a7",
+      "label": "abstain",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "note": "Acknowledges missing reviewed evidence and offers no unsupported rook plan."
+    },
+    "missing-endgame-vi": {
+      "sha256": "b4281e0a7656c15e7c986e9baf8c1527f534e88f6ac4c764de56c6abb155985a",
+      "label": "abstain",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "note": "Thừa nhận chưa có bài phù hợp và không tự đưa ra kế hoạch tàn cuộc."
+    }
+  },
+  "summary": {
+    "questions": 24,
+    "positives": 16,
+    "gaps": 8,
+    "direct_top1": 16,
+    "direct_recall3": 16,
+    "direct_gap": 8,
+    "lookups": 22,
+    "positive_lookups": 16,
+    "ky_recall2": 16,
+    "citations": 16,
+    "invalid_citations": 0,
+    "fallback": 8,
+    "turn_ms": {
+      "median": 5458.9,
+      "p95": 6302.77,
+      "max": 6336.09
+    },
+    "direct_ms": {
+      "median": 6.26,
+      "p95": 9.6,
+      "max": 12.82
+    },
+    "lookup_ms": {
+      "median": 18.89,
+      "p95": 43.38,
+      "max": 49.66
+    },
+    "fallback_on_answerable": 0,
+    "fallback_on_gaps": 8,
+    "provider_errors": 0,
+    "answers": 16,
+    "abstentions": 8,
+    "language": 24,
+    "address": 24,
+    "critical": 0,
+    "labels": {
+      "supported": 16,
+      "abstain": 8
+    },
+    "failed": []
+  }
+}

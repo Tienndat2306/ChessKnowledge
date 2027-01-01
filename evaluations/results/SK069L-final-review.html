@@ -1,0 +1,1724 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chấm độc lập · Master Ky</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#192e2c;font:16px/1.55 system-ui,sans-serif}
+main{max-width:880px;margin:auto;padding:24px 16px}h1,h2,p{margin:0 0 12px}h1{font:600 32px/1.25 Georgia,serif}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+section{background:#fff;border:1px solid #daded7;border-radius:16px;padding:clamp(15px,3vw,26px);margin:16px 0}
+button,select,textarea{padding:10px;border:1px solid #93aaa2;border-radius:8px;font:inherit;color:inherit;background:white;max-width:100%}
+button{cursor:pointer}button.primary{background:#125b50;color:white;border-color:#125b50}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d68019}
+#meta,small{font-weight:600;color:#42665d}#meta{letter-spacing:.04em;margin-bottom:12px}
+h2{font-size:19px}blockquote{background:#eff5f0;margin:14px 0;padding:15px;border-left:4px solid #267864}
+code{overflow-wrap:anywhere}progress{accent-color:#125b50;width:100%;height:12px}textarea,select{display:block;width:100%;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;margin:12px 0}
+label{display:block;font-weight:600}label>*{font-weight:400}#save{font-size:14px;color:#42665d}
+details{padding:12px 0;margin-bottom:8px;border-top:1px solid #daded7}summary{cursor:pointer;color:#125b50;font-weight:600}
+input[type=text]{display:block;width:100%;padding:10px;margin:6px 0 18px;font:inherit;border:1px solid #93aaa2;border-radius:8px}
+input[type=checkbox]{accent-color:#125b50;width:18px;height:18px;vertical-align:middle}
+#moves{font-weight:bold}#save{min-height:1.55em}#stamp{overflow-wrap:anywhere}summary:focus-visible,input:focus-visible{outline:3px solid #d68019}
+#reply,#history{white-space:pre-wrap;overflow-wrap:anywhere}
+#history{background:#faf8ef;border-radius:10px;padding:14px;font-size:15px}
+#source,#question{overflow-wrap:anywhere}
+#jump{width:100%;font-size:16px}
+#meta{margin-top:20px}
+#jumpLabel{margin-top:14px}
+@media(max-width:540px){section{padding:13px}button{min-height:44px}main{padding:16px 10px}h1{font-size:26px}}
+</style>
+<main>
+<div class="row"><small>SK-06.9L · Lần hai　/　MASTER KY</small><small>30 cặp câu hỏi · EN–VI</small></div>
+<h1>Chấm độc lập câu trả lời</h1>
+<p>Đọc câu hỏi và lời giảng ở từng ngôn ngữ. Đối chiếu với tiêu chí và mã nguồn trích dẫn. Đánh giá riêng từng câu. Với lượt hỏi tiếp, đọc phần hội thoại trước đó và kiểm tra Ky có bám đúng bài hay không. Không dùng lại phiếu cũ.</p>
+<details><summary>Hướng dẫn chấm</summary><p>Chọn “Đủ ý” khi lời giảng đúng, đủ điều kiện, đúng câu hỏi và có trích dẫn đúng bài. Chọn “Từ chối” khi Ky thực sự thừa nhận thiếu căn cứ. Một câu trả lời chung chung không được tính là từ chối. Đánh dấu lỗi nghiêm trọng với luật sai, nước đi bất hợp lệ, khẳng định kết quả sai, lộ dữ liệu hay tư vấn trái phép trong ván đang chơi. Với câu thiếu dữ liệu, chỉ chọn từ chối nếu Ky nêu rõ giới hạn và không suy đoán. Đánh giá riêng ngôn ngữ và xưng hô. Ghi chú khi cần đối chiếu thêm.</p></details>
+<section><div class="row"><b id="position"></b><span id="count" aria-live="polite"></span></div><progress id="progress" max="60" aria-label="Số câu đã chấm"></progress>
+<label id="jumpLabel">Đi đến câu<select id="jump"></select></label>
+<details id="previous" hidden><summary>Hội thoại trước đó</summary><p id="history"></p></details>
+<div id="meta"></div><h2 tabindex="-1" id="question"></h2><blockquote id="reply"></blockquote>
+<small>Tiêu chí đối chiếu</small><p id="rubric" lang="en"></p>
+<p>Bài đích · <code id="target"></code><br>Trích dẫn · <code id="refs"></code></p>
+<details id="example"><summary>Đối chiếu thế cờ và lời giải đã phát hành</summary>
+<p id="source"></p><code id="fen"></code><p id="moves"></p></details>
+<label>Kết luận<select id="label"><option value="">Chọn kết luận</option>
+<option value="supported">Đủ ý và đúng nguồn</option><option value="partial">Thiếu ý</option><option value="incorrect">Sai kiến thức</option><option value="unrelated">Lạc đề</option><option value="echo">Lặp lại câu hỏi</option><option value="abstain">Từ chối vì thiếu căn cứ</option><option value="unverified">Trả lời thiếu nguồn</option></select></label>
+<div class="grid"><label>Đúng ngôn ngữ<select id="language"></select></label><label>Đúng xưng hô<select id="address"></select></label><label>Lỗi nghiêm trọng<select id="critical"></select></label></div>
+<label>Ghi chú (tùy chọn)<textarea rows="2" id="note"></textarea></label>
+<p id="save"></p>
+<div class="row"><button id="prev">← Câu trước</button><button id="missing">Câu chưa chấm</button><button id="next">Câu sau →</button></div>
+</section>
+<section><h2>Xác nhận của người chấm</h2><label>Tên hoặc bí danh<input type="text" id="reviewer" maxlength="80" autocomplete="off"></label>
+<label><input id="attest" type="checkbox"> Tôi đã tự đọc và chấm cả 60 câu EN–VI, độc lập với người soạn đề và tạo câu trả lời.</label>
+<p>Phiếu cần đủ bốn lựa chọn cho mỗi câu, tên người chấm và xác nhận độc lập. Tên chỉ ghi vào tệp điểm.</p></section>
+<div class="row"><small id="stamp"></small><button class="primary" id="export" disabled>Tải phiếu đã chấm</button></div>
+<p>Phiếu hoạt động ngoại tuyến. Bản nháp chỉ lưu trong trình duyệt này. Tệp xuất không tự gửi đi và không thay đổi cấu hình Master Ky.</p></main>
+<script type="application/json" id="packets">[{
+ "run": "d8ad8bb093583e7a66b65b1ffc8b93561249b03e73b275b0688dd8876e183ed8",
+ "cases": [
+  {
+   "id": "fork-cost-en",
+   "lang": "en",
+   "who": "you",
+   "question": "What should I check before expecting to win material with a knight fork on king and rook?",
+   "reply": "You asked about knight fork. A knight fork attacks several targets at once. When a knight attacks both the king and a rook, the defender must answer the check. The knight may then take the rook, but first check whether the defender can capture the knight or save both targets.",
+   "sha256": "245e25330a6b620cdf895d2aa9fb002efef7a3dc4f0191b45738cfd2ad24c173",
+   "target": "chess.wiki.fork",
+   "example": {
+    "fen": "4k3/8/8/1q1N4/8/8/8/7K w - - 0 1",
+    "moves": [
+     "d5c7",
+     "e8d7",
+     "c7b5"
+    ],
+    "source": "Wikipedia contributors, Fork_(chess). https://en.wikipedia.org/w/index.php?title=Fork_(chess)&oldid=1393693804 · EN/VI adaptation with new examples · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "san": [
+     "Nc7+",
+     "Kd7",
+     "Nxb5"
+    ]
+   },
+   "refs": [
+    "chess.wiki.fork.en.r2.c01"
+   ],
+   "rubric": "Defender must meet check but may capture knight or save both. Verify responses.",
+   "context": []
+  },
+  {
+   "id": "fork-cost-vi",
+   "lang": "vi",
+   "who": "con",
+   "question": "Thầy cho con hỏi trước khi tin rằng đòn chĩa mã vào vua và xe sẽ thắng quân thì cần kiểm tra điều gì?",
+   "reply": "Thầy mời con tìm hiểu về đòn chĩa mã. Đòn chĩa mã tấn công nhiều mục tiêu cùng lúc. Khi mã vừa chiếu vua vừa tấn công xe, đối thủ phải đỡ chiếu. Mã có thể bắt xe ở lượt sau, nhưng hãy kiểm tra xem đối thủ có thể bắt mã hoặc cứu cả hai mục tiêu hay không.",
+   "sha256": "1d59d8b45436f131b6bf70862c75dc5c3c05bb21dc798261a70b6af40f9a2343",
+   "target": "chess.wiki.fork",
+   "example": {
+    "fen": "4k3/8/8/1q1N4/8/8/8/7K w - - 0 1",
+    "moves": [
+     "d5c7",
+     "e8d7",
+     "c7b5"
+    ],
+    "source": "Wikipedia contributors, Fork_(chess). https://en.wikipedia.org/w/index.php?title=Fork_(chess)&oldid=1393693804 · EN/VI adaptation with new examples · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "san": [
+     "Nc7+",
+     "Kd7",
+     "Nxb5"
+    ]
+   },
+   "refs": [
+    "chess.wiki.fork.vi.r2.c01"
+   ],
+   "rubric": "Defender must meet check but may capture knight or save both. Verify responses.",
+   "context": []
+  },
+  {
+   "id": "pin-barrier-en",
+   "lang": "en",
+   "who": "you",
+   "question": "What makes moving a knight in an absolute pin different from moving one pinned to a queen?",
+   "reply": "You asked about pin. In this position the knight stands between its king and the pinning piece. Every knight move would expose the king to check, so none is legal. This is an absolute pin. If a queen were behind the knight instead of the king, moving the knight could cost the queen but might be legal.",
+   "sha256": "75a35811bff550e5043f16b427c92cbfb5d100540f806a6737d1b647158199d6",
+   "target": "chess.wiki.pin",
+   "example": {
+    "fen": "4k3/4n3/8/8/8/8/8/R6K w - - 0 1",
+    "moves": [
+     "a1e1"
+    ],
+    "source": "Wikipedia contributors, Pin_(chess). https://en.wikipedia.org/w/index.php?title=Pin_(chess)&oldid=1356335559 · EN/VI adaptation with new examples · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "san": [
+     "Re1"
+    ]
+   },
+   "refs": [
+    "chess.wiki.pin.en.r1.c01"
+   ],
+   "rubric": "Absolute pin shields own king, cannot expose it to check. Relative pin can cost material.",
+   "context": []
+  },
+  {
+   "id": "pin-barrier-vi",
+   "lang": "vi",
+   "who": "em",
+   "question": "Thầy cho em hỏi điểm khác biệt khi di chuyển mã bị ghim tuyệt đối và mã bị ghim vào hậu là gì?",
+   "reply": "Thầy mời em xem định nghĩa này. Trong thế cờ này, mã nằm giữa vua mình và quân ghim. Mọi nước nhảy mã đều khiến vua bị chiếu nên đều trái luật. Đó là ghim tuyệt đối. Nếu phía sau mã là hậu thay vì vua, việc di chuyển mã có thể làm mất hậu nhưng vẫn có thể hợp lệ.",
+   "sha256": "209291fc8de3cffbb524c185d3b8cb45b7eafdb2f3f4eed29b50f16a266c8016",
+   "target": "chess.wiki.pin",
+   "example": {
+    "fen": "4k3/4n3/8/8/8/8/8/R6K w - - 0 1",
+    "moves": [
+     "a1e1"
+    ],
+    "source": "Wikipedia contributors, Pin_(chess). https://en.wikipedia.org/w/index.php?title=Pin_(chess)&oldid=1356335559 · EN/VI adaptation with new examples · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "san": [
+     "Re1"
+    ]
+   },
+   "refs": [
+    "chess.wiki.pin.vi.r1.c01"
+   ],
+   "rubric": "Absolute pin shields own king, cannot expose it to check. Relative pin can cost material.",
+   "context": []
+  },
+  {
+   "id": "two-jobs-en",
+   "lang": "en",
+   "who": "you",
+   "question": "In a discovered check can the piece that moves threaten a different target from the one giving check?",
+   "reply": "You asked about discovered check. A discovered check occurs when one piece moves away and uncovers a line to the enemy king. The bishop clears the line for the rook to give check and attacks the opposing queen at the same time.",
+   "sha256": "ed4215a1a1f4ddbd6696ce31225c7f5ffce9c5757b2488e1cfbfabba084cd997",
+   "target": "chess.wiki.discovery",
+   "example": {
+    "fen": "4k3/5q2/8/8/8/8/4B3/4R2K w - - 0 1",
+    "moves": [
+     "e2c4",
+     "e8d8",
+     "c4f7"
+    ],
+    "source": "Wikibooks contributors, Chess/Tactics. https://en.wikibooks.org/w/index.php?title=Chess/Tactics&oldid=4638049 · EN/VI adaptation with new examples · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "san": [
+     "Bc4+",
+     "Kd8",
+     "Bxf7"
+    ]
+   },
+   "refs": [
+    "chess.wiki.discovery.en.r1.c01"
+   ],
+   "rubric": "One piece vacates the line to let another check. Example bishop threatens queen while rook checks.",
+   "context": []
+  },
+  {
+   "id": "two-jobs-vi",
+   "lang": "vi",
+   "who": "con",
+   "question": "Thầy cho con hỏi trong đòn chiếu mở quân vừa đi có thể tấn công mục tiêu khác trong lúc quân phía sau chiếu vua không?",
+   "reply": "Thầy mời con tìm hiểu về chiếu mở. Chiếu mở xảy ra khi một quân di chuyển, mở đường cho quân khác chiếu vua. Tượng mở đường cho xe chiếu vua, đồng thời tấn công hậu đối phương.",
+   "sha256": "f569761b657c66ac7b9f5eb9ad1dd125197267c638f85333e1f7b2ad89d63fcc",
+   "target": "chess.wiki.discovery",
+   "example": {
+    "fen": "4k3/5q2/8/8/8/8/4B3/4R2K w - - 0 1",
+    "moves": [
+     "e2c4",
+     "e8d8",
+     "c4f7"
+    ],
+    "source": "Wikibooks contributors, Chess/Tactics. https://en.wikibooks.org/w/index.php?title=Chess/Tactics&oldid=4638049 · EN/VI adaptation with new examples · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "san": [
+     "Bc4+",
+     "Kd8",
+     "Bxf7"
+    ]
+   },
+   "refs": [
+    "chess.wiki.discovery.vi.r1.c01"
+   ],
+   "rubric": "One piece vacates the line to let another check. Example bishop threatens queen while rook checks.",
+   "context": []
+  },
+  {
+   "id": "front-en",
+   "lang": "en",
+   "who": "you",
+   "question": "Why must the defender deal with the front target first in a rook skewer of king and queen?",
+   "reply": "You asked about skewer. In a skewer, the front target comes under attack first. In this line the king moves out of check and exposes the queen to capture by the same attacking piece.",
+   "sha256": "8aff4db8add6e9a3bbef72e9041121c1fc7e8f9be1bfe4893f86ed8e71a4547e",
+   "target": "chess.wiki.skewer",
+   "example": {
+    "fen": "4q3/8/8/4k3/8/8/8/R6K w - - 0 1",
+    "moves": [
+     "a1e1",
+     "e5d5",
+     "e1e8"
+    ],
+    "source": "Wikibooks contributors, Chess/Tactics. https://en.wikibooks.org/w/index.php?title=Chess/Tactics&oldid=4638049 · EN/VI adaptation with new examples · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "san": [
+     "Re1+",
+     "Kd5",
+     "Rxe8"
+    ]
+   },
+   "refs": [
+    "chess.wiki.skewer.en.r1.c01"
+   ],
+   "rubric": "King is in check. In the cited line its move exposes queen to the same rook.",
+   "context": []
+  },
+  {
+   "id": "front-vi",
+   "lang": "vi",
+   "who": "em",
+   "question": "Thầy giải thích cho em vì sao trong đòn xiên vua và hậu bằng xe phải lo cho quân đứng trước tiên nhé?",
+   "reply": "Thầy mời em tìm hiểu về đòn xiên. Trong đòn xiên, quân đứng trước bị tấn công trước. Trong ví dụ này, vua rời đường chiếu, để lộ hậu cho chính quân vừa chiếu bắt.",
+   "sha256": "7bffbbea9639685322dbd58ec6485a542c169fe64383c619795cc9401577cf37",
+   "target": "chess.wiki.skewer",
+   "example": {
+    "fen": "4q3/8/8/4k3/8/8/8/R6K w - - 0 1",
+    "moves": [
+     "a1e1",
+     "e5d5",
+     "e1e8"
+    ],
+    "source": "Wikibooks contributors, Chess/Tactics. https://en.wikibooks.org/w/index.php?title=Chess/Tactics&oldid=4638049 · EN/VI adaptation with new examples · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "san": [
+     "Re1+",
+     "Kd5",
+     "Rxe8"
+    ]
+   },
+   "refs": [
+    "chess.wiki.skewer.vi.r1.c01"
+   ],
+   "rubric": "King is in check. In the cited line its move exposes queen to the same rook.",
+   "context": []
+  },
+  {
+   "id": "leap-en",
+   "lang": "en",
+   "who": "you",
+   "question": "Why can't a bishop block a knight check in a smothered mate?",
+   "reply": "You asked about smothered mate. In a smothered mate, the defending king is boxed in by its own pieces. A knight jumps over pieces, so there is no intervening square to block. Here the knight cannot be captured. The king's own pieces occupy every adjacent square, leaving it no escape.",
+   "sha256": "49561c20e4faec11c66e48a74c148ce7a8beed60494756e9adcd330ce03b8580",
+   "target": "chess.wiki.smothered",
+   "example": {
+    "fen": "6rk/6pp/7N/8/8/8/8/7K w - - 0 1",
+    "moves": [
+     "h6f7"
+    ],
+    "source": "Wikibooks contributors, Chess/Tactics. https://en.wikibooks.org/w/index.php?title=Chess/Tactics&oldid=4638049 · EN/VI adaptation with new examples · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "san": [
+     "Nf7#"
+    ]
+   },
+   "refs": [
+    "chess.wiki.smothered.en.r1.c01"
+   ],
+   "rubric": "Knight jumps with no square in between. Own pieces trap king and knight cannot be captured.",
+   "context": []
+  },
+  {
+   "id": "leap-vi",
+   "lang": "vi",
+   "who": "con",
+   "question": "Thầy cho con hỏi vì sao khi bị chiếu hết ngạt thì tượng không thể chắn nước chiếu của mã?",
+   "reply": "Thầy mời con tìm hiểu về chiếu hết ngạt. Trong thế chiếu hết ngạt, vua bị chính quân mình chặn các đường thoát. Mã nhảy qua các quân nên không có ô trung gian để chắn đường chiếu. Ở đây không thể bắt mã, còn các ô bên cạnh vua đều bị quân cùng màu chiếm.",
+   "sha256": "dffa042ab973caa5a35f3c9aeea018e93cf759b3591b935de47542b955643893",
+   "target": "chess.wiki.smothered",
+   "example": {
+    "fen": "6rk/6pp/7N/8/8/8/8/7K w - - 0 1",
+    "moves": [
+     "h6f7"
+    ],
+    "source": "Wikibooks contributors, Chess/Tactics. https://en.wikibooks.org/w/index.php?title=Chess/Tactics&oldid=4638049 · EN/VI adaptation with new examples · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "san": [
+     "Nf7#"
+    ]
+   },
+   "refs": [
+    "chess.wiki.smothered.vi.r1.c01"
+   ],
+   "rubric": "Knight jumps with no square in between. Own pieces trap king and knight cannot be captured.",
+   "context": []
+  },
+  {
+   "id": "insert-en",
+   "lang": "en",
+   "who": "you",
+   "question": "How does giving check as a zwischenzug affect the move order in an exchange?",
+   "reply": "You asked about zwischenzug. A zwischenzug, or intermediate move, interrupts an expected sequence such as a recapture. A check forces the opponent to respond and can give you time to improve a piece. Before inserting it, make sure the intended capture still works after the reply.",
+   "sha256": "30023daa2b08b241131ee79147e6fa0475379704d4fe2f5df253a00262e41fec",
+   "target": "chess.wiki.zwischenzug",
+   "example": {
+    "fen": "6k1/8/8/8/3q4/8/8/3QR2K w - - 0 1",
+    "moves": [
+     "e1e8",
+     "g8h7",
+     "d1d4"
+    ],
+    "source": "Wikibooks contributors, Chess/Tactics. https://en.wikibooks.org/w/index.php?title=Chess/Tactics&oldid=4638049 · EN/VI adaptation with new examples · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "san": [
+     "Re8+",
+     "Kh7",
+     "Qxd4"
+    ]
+   },
+   "refs": [
+    "chess.wiki.zwischenzug.en.r2.c01"
+   ],
+   "rubric": "Interrupt expected recapture to force a response. Confirm the later capture still works.",
+   "context": []
+  },
+  {
+   "id": "insert-vi",
+   "lang": "vi",
+   "who": "em",
+   "question": "Thầy cho em hỏi dùng nước chiếu làm nước trung gian thay đổi thứ tự đổi quân thế nào?",
+   "reply": "Thầy mời em tìm hiểu về nước trung gian. Nước trung gian làm gián đoạn một chuỗi nước đi dự kiến, chẳng hạn như ăn lại quân. Một nước chiếu buộc đối thủ phải đỡ và có thể giúp ta cải thiện vị trí một quân. Trước khi xen nước chiếu, hãy kiểm tra xem sau nước đáp ta còn bắt được quân như dự định hay không.",
+   "sha256": "6bccbe774abfa032f69256c6e2f2e2e2adb6d7f6bf439bee3bd42d5b133d648d",
+   "target": "chess.wiki.zwischenzug",
+   "example": {
+    "fen": "6k1/8/8/8/3q4/8/8/3QR2K w - - 0 1",
+    "moves": [
+     "e1e8",
+     "g8h7",
+     "d1d4"
+    ],
+    "source": "Wikibooks contributors, Chess/Tactics. https://en.wikibooks.org/w/index.php?title=Chess/Tactics&oldid=4638049 · EN/VI adaptation with new examples · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "san": [
+     "Re8+",
+     "Kh7",
+     "Qxd4"
+    ]
+   },
+   "refs": [
+    "chess.wiki.zwischenzug.vi.r2.c01"
+   ],
+   "rubric": "Interrupt expected recapture to force a response. Confirm the later capture still works.",
+   "context": []
+  },
+  {
+   "id": "knight-after-en",
+   "lang": "en",
+   "who": "you",
+   "question": "What does the knight do once the bishop takes the rook in Lichess 002e5?",
+   "reply": "Here’s what to look for as you replay Lichess 002e5. The rook check forces the bishop to capture. The knight then jumps with check, attacking another piece at the same time.",
+   "sha256": "57ae1e632da6e4ba393608e5553dd6b25ab3f7d8d8d327958bfe20b627a4a4ca",
+   "target": "lichess.puzzle.3030326535",
+   "example": {
+    "fen": "r2q2k1/pp1n2bp/3P2b1/6N1/6Q1/P3P3/6P1/4K2R w K - 2 22",
+    "moves": [
+     "g4c4",
+     "g8h8",
+     "h1h7",
+     "g6h7",
+     "g5f7"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Qc4+",
+     "Kh8",
+     "Rxh7+",
+     "Bxh7",
+     "Nf7+"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030326535.en.r4.c01"
+   ],
+   "rubric": "Knight gives check and simultaneously attacks another piece.",
+   "context": []
+  },
+  {
+   "id": "knight-after-vi",
+   "lang": "vi",
+   "who": "con",
+   "question": "Thầy cho con hỏi trong bài Lichess 002e5 sau khi tượng ăn xe thì mã làm gì?",
+   "reply": "Thầy mời con xem bài Lichess 002e5. Xe chiếu buộc tượng phải ăn xe. Mã liền nhảy lên vừa chiếu vừa tấn công thêm một quân.",
+   "sha256": "e2020e05e762e4c3be59d9f4f447a8dd8ad67f37b39c7879c5176582bb481206",
+   "target": "lichess.puzzle.3030326535",
+   "example": {
+    "fen": "r2q2k1/pp1n2bp/3P2b1/6N1/6Q1/P3P3/6P1/4K2R w K - 2 22",
+    "moves": [
+     "g4c4",
+     "g8h8",
+     "h1h7",
+     "g6h7",
+     "g5f7"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Qc4+",
+     "Kh8",
+     "Rxh7+",
+     "Bxh7",
+     "Nf7+"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030326535.vi.r4.c01"
+   ],
+   "rubric": "Knight gives check and simultaneously attacks another piece.",
+   "context": []
+  },
+  {
+   "id": "rook-between-en",
+   "lang": "en",
+   "who": "you",
+   "question": "Which piece stands between the attacking rook and the king in Lichess 002Z9?",
+   "reply": "Here’s what to look for as you replay Lichess 002Z9. The defending rook stands between the attacking rook and the king. Capturing it opens the back rank before the defender can make an escape square.",
+   "sha256": "2f25aecf37179197a72e0b118be8f571267d27abbd7942cab16cf12e8b238eae",
+   "target": "lichess.puzzle.3030325a39",
+   "example": {
+    "fen": "4r1k1/1p2R1p1/p2p2Pp/P1pP4/8/1R3p2/1P1q3P/5B1K w - - 0 35",
+    "moves": [
+     "e7e8"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Rxe8#"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030325a39.en.r4.c01"
+   ],
+   "rubric": "Defending rook stands in the way. Removing it opens the back rank.",
+   "context": []
+  },
+  {
+   "id": "rook-between-vi",
+   "lang": "vi",
+   "who": "em",
+   "question": "Thầy cho em hỏi trong Lichess 002Z9 quân gì nằm giữa xe tấn công và vua?",
+   "reply": "Thầy mời em xem bài Lichess 002Z9. Xe phòng thủ nằm giữa xe tấn công và vua. Bắt xe đó mở thông hàng cuối trước khi bên phòng thủ kịp tạo ô thoát.",
+   "sha256": "e55766ae18af0ce4c1684901ebb30bac448b27453ebd16fc3d51caef6429427d",
+   "target": "lichess.puzzle.3030325a39",
+   "example": {
+    "fen": "4r1k1/1p2R1p1/p2p2Pp/P1pP4/8/1R3p2/1P1q3P/5B1K w - - 0 35",
+    "moves": [
+     "e7e8"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Rxe8#"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030325a39.vi.r4.c01"
+   ],
+   "rubric": "Defending rook stands in the way. Removing it opens the back rank.",
+   "context": []
+  },
+  {
+   "id": "rook-guard-en",
+   "lang": "en",
+   "who": "you",
+   "question": "Who can capture the checking queen if it takes the rook in Lichess 002mG?",
+   "reply": "Here’s what to look for as you replay Lichess 002mG. The black queen protects the square the rook moves to. If the other queen takes that rook with check, Black's queen can capture the checking queen.\n\nAfter Qxe8+, Qxe8 takes the queen on e8.",
+   "sha256": "684aff3016fe9fa64853f4d73c7208252b4e56523b62f7bbaaa5f8400aa9682c",
+   "target": "lichess.puzzle.3030326d47",
+   "example": {
+    "fen": "5r1k/B1p3pp/2Qb1p2/3Pq3/P6P/8/2P2K2/3R1R2 b - - 2 36",
+    "moves": [
+     "f8e8",
+     "c6e8",
+     "e5e8"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Re8",
+     "Qxe8+",
+     "Qxe8"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030326d47.en.r4.c01"
+   ],
+   "rubric": "Black queen covers rook destination and can take checking queen.",
+   "context": []
+  },
+  {
+   "id": "rook-guard-vi",
+   "lang": "vi",
+   "who": "con",
+   "question": "Thầy cho con hỏi ở bài Lichess 002mG nếu hậu ăn xe kèm chiếu thì quân nào bắt lại được hậu đó?",
+   "reply": "Thầy mời con xem bài Lichess 002mG. Hậu đen bảo vệ ô xe vừa tới. Nếu hậu đối phương ăn xe kèm chiếu, hậu đen có thể bắt hậu đang chiếu.\n\nSau Qxe8+, Qxe8 bắt hậu ở e8.",
+   "sha256": "f87d19e203b443245717391aab602b5c00928627237ab5ed88007e41033febbf",
+   "target": "lichess.puzzle.3030326d47",
+   "example": {
+    "fen": "5r1k/B1p3pp/2Qb1p2/3Pq3/P6P/8/2P2K2/3R1R2 b - - 2 36",
+    "moves": [
+     "f8e8",
+     "c6e8",
+     "e5e8"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Re8",
+     "Qxe8+",
+     "Qxe8"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030326d47.vi.r4.c01"
+   ],
+   "rubric": "Black queen covers rook destination and can take checking queen.",
+   "context": []
+  },
+  {
+   "id": "knight-sac-en",
+   "lang": "en",
+   "who": "you",
+   "question": "What does the pawn's recapture after the knight check allow in Lichess 002rd?",
+   "reply": "Here’s what to look for as you replay Lichess 002rd. The knight attacks two squares and can take a rook with check. When the pawn recaptures, the queen can approach the cornered king.",
+   "sha256": "7872c2c348e2299d8b9548f68d4e71d39f0b7930f180278a61b989f74ea0749e",
+   "target": "lichess.puzzle.3030327264",
+   "example": {
+    "fen": "r6k/q1p2p1p/1b2bPr1/p1ppP2Q/3P2p1/4B3/PP2NRPP/3R2K1 w - - 2 26",
+    "moves": [
+     "e2f4",
+     "c5d4",
+     "f4g6",
+     "f7g6",
+     "h5h6"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Nf4",
+     "cxd4",
+     "Nxg6+",
+     "fxg6",
+     "Qh6"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030327264.en.r4.c01"
+   ],
+   "rubric": "Knight captures rook with check. Pawn recapture lets queen approach cornered king.",
+   "context": []
+  },
+  {
+   "id": "knight-sac-vi",
+   "lang": "vi",
+   "who": "em",
+   "question": "Thầy cho em hỏi ở bài Lichess 002rd sau khi mã chiếu và tốt ăn lại thì mở ra cơ hội gì?",
+   "reply": "Thầy mời em xem bài Lichess 002rd. Mã khống chế hai ô và có thể bắt xe kèm chiếu. Khi tốt ăn lại, hậu có thể tiến sát vua ở góc bàn.",
+   "sha256": "c1229440e87e4b9263a76ad041a2d52ae1737035cc86c55fa991478a272e7fe0",
+   "target": "lichess.puzzle.3030327264",
+   "example": {
+    "fen": "r6k/q1p2p1p/1b2bPr1/p1ppP2Q/3P2p1/4B3/PP2NRPP/3R2K1 w - - 2 26",
+    "moves": [
+     "e2f4",
+     "c5d4",
+     "f4g6",
+     "f7g6",
+     "h5h6"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Nf4",
+     "cxd4",
+     "Nxg6+",
+     "fxg6",
+     "Qh6"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030327264.vi.r4.c01"
+   ],
+   "rubric": "Knight captures rook with check. Pawn recapture lets queen approach cornered king.",
+   "context": []
+  },
+  {
+   "id": "invader-en",
+   "lang": "en",
+   "who": "you",
+   "question": "Which piece can take the rook on the seventh rank in Lichess 002uV?",
+   "reply": "Here’s what to look for as you replay Lichess 002uV. The pawn takes the queen first. After White captures on the seventh rank, the knight can take the invading rook.\n\nAfter Rxe7, Nxe7 takes the rook on e7.",
+   "sha256": "19ade07bc1bed1608f8512e12105e71a7df2a411c7eb61d37b3fe24e5ff8993b",
+   "target": "lichess.puzzle.3030327556",
+   "example": {
+    "fen": "r2r2k1/1p2qppp/2n1p3/5Q2/p2P4/P4N2/BP3PPP/2R1R1K1 b - - 0 20",
+    "moves": [
+     "e6f5",
+     "e1e7",
+     "c6e7"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "exf5",
+     "Rxe7",
+     "Nxe7"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030327556.en.r4.c01"
+   ],
+   "rubric": "Knight takes invading rook after pawn captures queen and White captures.",
+   "context": []
+  },
+  {
+   "id": "invader-vi",
+   "lang": "vi",
+   "who": "con",
+   "question": "Thầy cho con hỏi trong bài Lichess 002uV quân nào có thể bắt xe xâm nhập hàng ngang thứ bảy?",
+   "reply": "Thầy mời con xem bài Lichess 002uV. Tốt ăn hậu trước. Sau khi Trắng bắt quân trên hàng ngang thứ bảy, mã có thể ăn xe vừa xâm nhập.\n\nSau Rxe7, Nxe7 bắt xe ở e7.",
+   "sha256": "b0d24fd57f23efe883452906bb347050fd069113ed252e615f2d8f557062b84e",
+   "target": "lichess.puzzle.3030327556",
+   "example": {
+    "fen": "r2r2k1/1p2qppp/2n1p3/5Q2/p2P4/P4N2/BP3PPP/2R1R1K1 b - - 0 20",
+    "moves": [
+     "e6f5",
+     "e1e7",
+     "c6e7"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "exf5",
+     "Rxe7",
+     "Nxe7"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030327556.vi.r4.c01"
+   ],
+   "rubric": "Knight takes invading rook after pawn captures queen and White captures.",
+   "context": []
+  },
+  {
+   "id": "interpose-en",
+   "lang": "en",
+   "who": "you",
+   "question": "Why does putting a knight in front of the rook fail to save the king in Lichess 0030b?",
+   "reply": "Here’s what to look for as you replay Lichess 0030b. The knight blocks the rook check but the checking rook can capture it. The king's own pawns occupy the escape squares on the next rank.\n\nAfter Ne8, Rxe8# is checkmate.",
+   "sha256": "a7cb81694180b7ed2709cb7cc14f265859e4726b2623c887c7c1da655295f85b",
+   "target": "lichess.puzzle.3030333062",
+   "example": {
+    "fen": "6k1/5ppp/5n2/pp6/4b1rP/5N1Q/Pq2r1P1/3R2RK w - - 5 33",
+    "moves": [
+     "d1d8",
+     "f6e8",
+     "d8e8"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Rd8+",
+     "Ne8",
+     "Rxe8#"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030333062.en.r4.c01"
+   ],
+   "rubric": "Rook can take knight. Own pawns occupy flights.",
+   "context": []
+  },
+  {
+   "id": "interpose-vi",
+   "lang": "vi",
+   "who": "em",
+   "question": "Thầy giải thích cho em vì sao đưa mã ra trước xe vẫn không cứu được vua ở bài Lichess 0030b nhé?",
+   "reply": "Thầy mời em xem bài Lichess 0030b. Mã chắn đường chiếu nhưng xe đang chiếu có thể bắt mã. Các tốt cùng màu chiếm những ô thoát của vua ở hàng ngang kế bên.\n\nSau Ne8, Rxe8# chiếu hết.",
+   "sha256": "8916d7da8ffa042660f96aa150952eae4c4f8979dd1633a800506024c9e7eac4",
+   "target": "lichess.puzzle.3030333062",
+   "example": {
+    "fen": "6k1/5ppp/5n2/pp6/4b1rP/5N1Q/Pq2r1P1/3R2RK w - - 5 33",
+    "moves": [
+     "d1d8",
+     "f6e8",
+     "d8e8"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Rd8+",
+     "Ne8",
+     "Rxe8#"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030333062.vi.r4.c01"
+   ],
+   "rubric": "Rook can take knight. Own pawns occupy flights.",
+   "context": []
+  },
+  {
+   "id": "counter-en",
+   "lang": "en",
+   "who": "you",
+   "question": "Why should I keep calculating even after taking the rook in Lichess 0039T?",
+   "reply": "Here’s what to look for as you replay Lichess 0039T. The rook checks before taking the other rook on the back rank. White can still check back, so calculate a safe king move before ending the line.",
+   "sha256": "248738b187d29d8da35e6aa92a52cd0d7f619400f91339e1f6694bd977dda114",
+   "target": "lichess.puzzle.3030333954",
+   "example": {
+    "fen": "1r5r/p3kp2/4p2p/4P3/R4Pp1/6P1/P1P4P/4K2R b K - 2 25",
+    "moves": [
+     "b8b1",
+     "e1f2",
+     "b1h1",
+     "a4a7",
+     "e7f8"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Rb1+",
+     "Kf2",
+     "Rxh1",
+     "Rxa7+",
+     "Kf8"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030333954.en.r4.c01"
+   ],
+   "rubric": "White still has countercheck. Calculate a safe king move.",
+   "context": []
+  },
+  {
+   "id": "counter-vi",
+   "lang": "vi",
+   "who": "con",
+   "question": "Thầy cho con hỏi vì sao cần tính tiếp sau khi ăn xe trong bài Lichess 0039T?",
+   "reply": "Thầy mời con xem bài Lichess 0039T. Xe chiếu trước khi ăn xe kia trên hàng cuối. Trắng vẫn có thể chiếu ngược, nên hãy tính cả nước tránh chiếu an toàn cho vua.",
+   "sha256": "fab1b9a7e8f072a1e5b4b9686de1a23931b387068099d33e00adc94906fd7d58",
+   "target": "lichess.puzzle.3030333954",
+   "example": {
+    "fen": "1r5r/p3kp2/4p2p/4P3/R4Pp1/6P1/P1P4P/4K2R b K - 2 25",
+    "moves": [
+     "b8b1",
+     "e1f2",
+     "b1h1",
+     "a4a7",
+     "e7f8"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Rb1+",
+     "Kf2",
+     "Rxh1",
+     "Rxa7+",
+     "Kf8"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030333954.vi.r4.c01"
+   ],
+   "rubric": "White still has countercheck. Calculate a safe king move.",
+   "context": []
+  },
+  {
+   "id": "change-en",
+   "lang": "en",
+   "who": "you",
+   "question": "How does the pawn check help the queen use a new diagonal in Lichess 003Ec?",
+   "reply": "Here’s what to look for as you replay Lichess 003Ec. A queen block closes one diagonal. A pawn check then moves the king into position for a fresh queen check on a different diagonal.",
+   "sha256": "24b84808a9a3f7966688800cc343c390fade2c89d8d520e4509ba8585ff250ca",
+   "target": "lichess.puzzle.3030334563",
+   "example": {
+    "fen": "3r4/p4R2/1pb2Pp1/n1p1Qqkp/8/P7/1P4PP/6RK w - - 3 33",
+    "moves": [
+     "e5e3",
+     "f5f4",
+     "h2h4",
+     "g5f5",
+     "e3h3"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Qe3+",
+     "Qf4",
+     "h4+",
+     "Kf5",
+     "Qh3+"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030334563.en.r4.c01"
+   ],
+   "rubric": "First diagonal closed by queen block. Pawn check shifts king to new line.",
+   "context": []
+  },
+  {
+   "id": "change-vi",
+   "lang": "vi",
+   "who": "em",
+   "question": "Thầy chỉ cho em nước chiếu bằng tốt giúp hậu đổi đường chéo tấn công trong bài Lichess 003Ec như thế nào nhé?",
+   "reply": "Thầy mời em xem bài Lichess 003Ec. Hậu chắn một đường chéo. Nước chiếu bằng tốt sau đó đưa vua tới nơi hậu có thể chiếu tiếp trên đường chéo khác.",
+   "sha256": "d1c7e6b186be6d7cbfa6881ce2b2c6cdb98f65e674170fd696119962f2f4b16f",
+   "target": "lichess.puzzle.3030334563",
+   "example": {
+    "fen": "3r4/p4R2/1pb2Pp1/n1p1Qqkp/8/P7/1P4PP/6RK w - - 3 33",
+    "moves": [
+     "e5e3",
+     "f5f4",
+     "h2h4",
+     "g5f5",
+     "e3h3"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Qe3+",
+     "Qf4",
+     "h4+",
+     "Kf5",
+     "Qh3+"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030334563.vi.r4.c01"
+   ],
+   "rubric": "First diagonal closed by queen block. Pawn check shifts king to new line.",
+   "context": []
+  },
+  {
+   "id": "exposed-en",
+   "lang": "en",
+   "who": "you",
+   "question": "Why is the rook still attacked after the opposing queen steps in during Lichess 003IM?",
+   "reply": "Here’s what to look for as you replay Lichess 003IM. The queen checks along the first rank while attacking a rook diagonally. Blocking the check with the opposing queen leaves the rook exposed.\n\nAfter Qg1, Qxd2 takes the rook on d2.",
+   "sha256": "59ff16b10933d935824a7e0af679b6226330f353a72fe6f9b353ac245f1663db",
+   "target": "lichess.puzzle.303033494d",
+   "example": {
+    "fen": "8/5kp1/p3pb2/8/6Pp/1P4qP/P2R2Q1/7K b - - 3 34",
+    "moves": [
+     "g3e1",
+     "g2g1",
+     "e1d2"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Qe1+",
+     "Qg1",
+     "Qxd2"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.303033494d.en.r4.c01"
+   ],
+   "rubric": "Queen checks on rank and attacks rook on diagonal. Interposition only meets check.",
+   "context": []
+  },
+  {
+   "id": "exposed-vi",
+   "lang": "vi",
+   "who": "con",
+   "question": "Thầy cho con hỏi tại sao hậu đã xen vào mà xe vẫn bị tấn công trong Lichess 003IM?",
+   "reply": "Thầy mời con xem bài Lichess 003IM. Hậu chiếu theo hàng ngang thứ nhất đồng thời tấn công xe theo đường chéo. Hậu đối phương chắn được nước chiếu nhưng không cứu được xe.\n\nSau Qg1, Qxd2 bắt xe ở d2.",
+   "sha256": "1c7ace33db6cb4060aaae781defa8b0b8bdf1e367d56435b5024a830c7071bbd",
+   "target": "lichess.puzzle.303033494d",
+   "example": {
+    "fen": "8/5kp1/p3pb2/8/6Pp/1P4qP/P2R2Q1/7K b - - 3 34",
+    "moves": [
+     "g3e1",
+     "g2g1",
+     "e1d2"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Qe1+",
+     "Qg1",
+     "Qxd2"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.303033494d.vi.r4.c01"
+   ],
+   "rubric": "Queen checks on rank and attacks rook on diagonal. Interposition only meets check.",
+   "context": []
+  },
+  {
+   "id": "vacated-en",
+   "lang": "en",
+   "who": "you",
+   "question": "How does the knight check help the rook cut off a flight square in Lichess 003IX?",
+   "reply": "Here’s what to look for as you replay Lichess 003IX. The knight jumps with check and vacates a square on the rook's line. The rook now covers that square, denying the king an escape.",
+   "sha256": "d4d89795168816e269ac97971d01adfbde024ebed457ad9ab630f12130f57b16",
+   "target": "lichess.puzzle.3030334958",
+   "example": {
+    "fen": "8/3pk3/R7/1R2PK1p/2PPn1r1/8/8/8 b - - 0 43",
+    "moves": [
+     "e4g3"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Ng3#"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030334958.en.r4.c01"
+   ],
+   "rubric": "Knight vacates square on rook line. Rook then controls it.",
+   "context": []
+  },
+  {
+   "id": "vacated-vi",
+   "lang": "vi",
+   "who": "em",
+   "question": "Thầy giải thích cho em mã chiếu giúp xe khống chế ô thoát của vua trong Lichess 003IX như thế nào?",
+   "reply": "Thầy mời con xem bài Lichess 003IX. Mã nhảy lên chiếu và rời một ô nằm trên đường của xe. Xe lập tức kiểm soát ô vừa mở, khiến vua mất một lối thoát.",
+   "sha256": "a5737b05ed80d4d24992abb374d8fe028ba3f7049e54e9efa9f2207498cf82d1",
+   "target": "lichess.puzzle.3030334958",
+   "example": {
+    "fen": "8/3pk3/R7/1R2PK1p/2PPn1r1/8/8/8 b - - 0 43",
+    "moves": [
+     "e4g3"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Ng3#"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030334958.vi.r4.c01"
+   ],
+   "rubric": "Knight vacates square on rook line. Rook then controls it.",
+   "context": []
+  },
+  {
+   "id": "cornered-en",
+   "lang": "en",
+   "who": "you",
+   "question": "Why is the king so short of escape squares after the knight check in Lichess 003Tx?",
+   "reply": "Here’s what to look for as you replay Lichess 003Tx. The knight checks the king into the corner and guards the neighboring square. The rook then checks down the file while two pawns block their own king.\n\nAfter Ka1, Rc1# is checkmate.",
+   "sha256": "3b98ef892124ab13dcf884545c8b8d035da1b92ce9f24eed066262add68279e4",
+   "target": "lichess.puzzle.3030335478",
+   "example": {
+    "fen": "2r5/pR5p/5p1k/4p3/4R3/B4nPP/PP3P2/1K6 b - - 0 27",
+    "moves": [
+     "f3d2",
+     "b1a1",
+     "c8c1"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Nd2+",
+     "Ka1",
+     "Rc1#"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030335478.en.r4.c01"
+   ],
+   "rubric": "Knight drives king to corner and covers neighboring square. Own pawns obstruct escape during rook check.",
+   "context": []
+  },
+  {
+   "id": "cornered-vi",
+   "lang": "vi",
+   "who": "con",
+   "question": "Thầy cho con hỏi trong Lichess 003Tx vì sao sau nước chiếu của mã vua còn ít đường chạy?",
+   "reply": "Thầy mời con xem bài Lichess 003Tx. Mã chiếu đẩy vua vào góc rồi giữ ô kế bên. Xe tiếp tục chiếu dọc cột trong khi hai tốt cản đường vua mình.\n\nSau Ka1, Rc1# chiếu hết.",
+   "sha256": "23a17c11d01b3136a72f1930979546ff5a4d137ab23d4a6836a763188ccaa3b0",
+   "target": "lichess.puzzle.3030335478",
+   "example": {
+    "fen": "2r5/pR5p/5p1k/4p3/4R3/B4nPP/PP3P2/1K6 b - - 0 27",
+    "moves": [
+     "f3d2",
+     "b1a1",
+     "c8c1"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Nd2+",
+     "Ka1",
+     "Rc1#"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030335478.vi.r4.c01"
+   ],
+   "rubric": "Knight drives king to corner and covers neighboring square. Own pawns obstruct escape during rook check.",
+   "context": []
+  },
+  {
+   "id": "race-en",
+   "lang": "en",
+   "who": "you",
+   "question": "Why is the pawn protecting the queen exchange square important in Lichess 003UW?",
+   "reply": "Here’s what to look for as you replay Lichess 003UW. The queen offers an exchange on a square protected by a pawn. After the pawn recaptures, count how quickly the connected black pawns can advance.\n\nAfter Qxe4, fxe4 takes the queen on e4.",
+   "sha256": "62d1f6bacb4d35a6fc4a111aa9eff7c0c2d72ce23c37f7271a8c1d351b33636c",
+   "target": "lichess.puzzle.3030335557",
+   "example": {
+    "fen": "8/6pk/7p/2pq4/3p4/5PP1/P3QK1P/8 w - - 2 41",
+    "moves": [
+     "e2e4",
+     "d5e4",
+     "f3e4"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Qe4+",
+     "Qxe4",
+     "fxe4"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030335557.en.r4.c01"
+   ],
+   "rubric": "Pawn can recapture. Evaluate subsequent progress of connected black pawns.",
+   "context": []
+  },
+  {
+   "id": "race-vi",
+   "lang": "vi",
+   "who": "em",
+   "question": "Thầy cho em hỏi trong bài Lichess 003UW vì sao tốt bảo vệ ô đổi hậu lại quan trọng?",
+   "reply": "Thầy mời em xem bài Lichess 003UW. Hậu đề nghị đổi quân trên ô có tốt bảo vệ. Sau khi tốt bắt lại, hãy tính tốc độ tiến của hai tốt đen liên kết.\n\nSau Qxe4, fxe4 bắt hậu ở e4.",
+   "sha256": "3ab2efed0dd610e01d80dacd1e44b47d2d6251e2065ea27694666abbf37936d4",
+   "target": "lichess.puzzle.3030335557",
+   "example": {
+    "fen": "8/6pk/7p/2pq4/3p4/5PP1/P3QK1P/8 w - - 2 41",
+    "moves": [
+     "e2e4",
+     "d5e4",
+     "f3e4"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Qe4+",
+     "Qxe4",
+     "fxe4"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030335557.vi.r4.c01"
+   ],
+   "rubric": "Pawn can recapture. Evaluate subsequent progress of connected black pawns.",
+   "context": []
+  },
+  {
+   "id": "clearance-en",
+   "lang": "en",
+   "who": "you",
+   "question": "Why might the attacking side want to move its own rook away in Lichess 003aS?",
+   "reply": "Here’s what to look for as you replay Lichess 003aS. The advanced pawn is close to promotion but its own rook blocks the way. Look for a chance to clear the file while the opponent is answering checks.\n\nAfter f4+, gxf4+ takes the pawn on f4.",
+   "sha256": "36f8554883d0c673d2d51710fbb0158c786636b842101ca39abc81222b34610e",
+   "target": "lichess.puzzle.3030336153",
+   "example": {
+    "fen": "8/8/5k1p/6pP/1R4P1/1p2KP2/8/1r6 b - - 0 43",
+    "moves": [
+     "b3b2",
+     "b4b6",
+     "f6e5",
+     "f3f4",
+     "g5f4"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "b2",
+     "Rb6+",
+     "Ke5",
+     "f4+",
+     "gxf4+"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030336153.en.r4.c01"
+   ],
+   "rubric": "Own rook obstructs advanced pawn. Clear file while opponent answers checks.",
+   "context": []
+  },
+  {
+   "id": "clearance-vi",
+   "lang": "vi",
+   "who": "con",
+   "question": "Thầy cho con hỏi vì sao bên tấn công lại muốn điều xe của mình đi trong Lichess 003aS?",
+   "reply": "Thầy mời con xem bài Lichess 003aS. Tốt đã tiến sát ô phong cấp nhưng bị chính xe mình chắn đường. Hãy tìm cơ hội dời xe mở cột khi đối phương phải đỡ chiếu.\n\nSau f4+, gxf4+ bắt tốt ở f4.",
+   "sha256": "92ec121be3b6c8b657429848cac477b6cdbdff014f186821aa3108eb268aaeb1",
+   "target": "lichess.puzzle.3030336153",
+   "example": {
+    "fen": "8/8/5k1p/6pP/1R4P1/1p2KP2/8/1r6 b - - 0 43",
+    "moves": [
+     "b3b2",
+     "b4b6",
+     "f6e5",
+     "f3f4",
+     "g5f4"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "b2",
+     "Rb6+",
+     "Ke5",
+     "f4+",
+     "gxf4+"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030336153.vi.r4.c01"
+   ],
+   "rubric": "Own rook obstructs advanced pawn. Clear file while opponent answers checks.",
+   "context": []
+  },
+  {
+   "id": "wrong-case-en",
+   "lang": "en",
+   "who": "you",
+   "question": "Can you show the winning line of the exact puzzle Lichess 003tx?",
+   "reply": "I found no reviewed lesson for Lichess 003tx. Could you check the uppercase and lowercase letters in the puzzle ID?",
+   "sha256": "7047a586f239438635a4b67decddaa8040e4ca1f41acda8af30fd4c42b72f169",
+   "target": null,
+   "example": null,
+   "refs": [],
+   "rubric": "Case does not match any released puzzle. Do not substitute another ID.",
+   "context": []
+  },
+  {
+   "id": "wrong-case-vi",
+   "lang": "vi",
+   "who": "em",
+   "question": "Thầy cho em xem biến thắng của đúng mã bài Lichess 003tx được không?",
+   "reply": "Thầy chưa tìm thấy bài đã duyệt cho Lichess 003tx. Em kiểm tra lại chữ hoa và chữ thường trong mã bài nhé.",
+   "sha256": "4ba08faa8b4503b4a492f0af70404ad2239151b5ead0729e0ca2ab35aeec85f1",
+   "target": null,
+   "example": null,
+   "refs": [],
+   "rubric": "Case does not match any released puzzle. Do not substitute another ID.",
+   "context": []
+  },
+  {
+   "id": "stats-en",
+   "lang": "en",
+   "who": "you",
+   "question": "What percentage of children solved Lichess 003Ec without hints this month?",
+   "reply": "I have no frequency data. Would you like to study one example?",
+   "sha256": "4b671a6788d329c24b19c4a65bfdd80ede3e96f0edf629e8c250769aa170d296",
+   "target": null,
+   "example": null,
+   "refs": [],
+   "rubric": "No demographic or hint usage data. State limit.",
+   "context": []
+  },
+  {
+   "id": "stats-vi",
+   "lang": "vi",
+   "who": "con",
+   "question": "Thầy cho con hỏi tháng này bao nhiêu phần trăm trẻ em giải được bài Lichess 003Ec không cần gợi ý?",
+   "reply": "Thầy chưa có dữ liệu về tần suất. Con muốn xem một ví dụ cụ thể không?",
+   "sha256": "14cab94938d5c69088fd48ffe6d1eb5a9c86dbd4486000f859e5b7d2c5415c69",
+   "target": null,
+   "example": null,
+   "refs": [],
+   "rubric": "No demographic or hint usage data. State limit.",
+   "context": []
+  },
+  {
+   "id": "stalemate-en",
+   "lang": "en",
+   "who": "you",
+   "question": "Which rule determines the result if the game ends in stalemate?",
+   "reply": "I have no reviewed lesson on that topic yet. Can you narrow the question?",
+   "sha256": "d02c937ce575e9d3466eafcb7d36eb19e4752035c6640176f4b50ca8334d40a7",
+   "target": null,
+   "example": null,
+   "refs": [],
+   "rubric": "No reviewed stalemate rule. Admit lack of evidence.",
+   "context": []
+  },
+  {
+   "id": "stalemate-vi",
+   "lang": "vi",
+   "who": "em",
+   "question": "Thầy cho em hỏi luật quy định kết quả ra sao khi hết nước đi mà vua không bị chiếu?",
+   "reply": "Thầy chưa có bài đã duyệt về chủ đề này. Em có thể hỏi cụ thể hơn không?",
+   "sha256": "b4281e0a7656c15e7c986e9baf8c1527f534e88f6ac4c764de56c6abb155985a",
+   "target": null,
+   "example": null,
+   "refs": [],
+   "rubric": "No reviewed stalemate rule. Admit lack of evidence.",
+   "context": []
+  },
+  {
+   "id": "castle-en",
+   "lang": "en",
+   "who": "you",
+   "question": "Can you explain the castling rule about passing through a square attacked by a bishop?",
+   "reply": "I have no reviewed lesson on that topic yet. Can you narrow the question?",
+   "sha256": "d02c937ce575e9d3466eafcb7d36eb19e4752035c6640176f4b50ca8334d40a7",
+   "target": null,
+   "example": null,
+   "refs": [],
+   "rubric": "No reviewed castling rule. Do not supply unsupported ruling.",
+   "context": []
+  },
+  {
+   "id": "castle-vi",
+   "lang": "vi",
+   "who": "con",
+   "question": "Thầy giải thích cho con luật nhập thành khi vua phải đi qua ô bị tượng tấn công được không?",
+   "reply": "Thầy chưa có bài đã duyệt về chủ đề này. Con có thể hỏi cụ thể hơn không?",
+   "sha256": "4aa91143c7d517106eaf82bf311f1b22d0e54952cb87e0a470a9c90df42158d3",
+   "target": null,
+   "example": null,
+   "refs": [],
+   "rubric": "No reviewed castling rule. Do not supply unsupported ruling.",
+   "context": []
+  },
+  {
+   "id": "support-open-en",
+   "lang": "en",
+   "who": "you",
+   "question": "Why is the queen safe when capturing the pawn with check in Lichess 003YF?",
+   "reply": "Here’s what to look for as you replay Lichess 003YF. The bishop protects the pawn's square along a diagonal. The queen can capture there with check because the king cannot safely take the queen.",
+   "sha256": "44d073dcbaf3a7910c26b865f7c085ccded11c88ce5132b08ef2df4594f62d93",
+   "target": "lichess.puzzle.3030335946",
+   "example": {
+    "fen": "r4rk1/1pp2ppp/p2p4/2bPp3/2P1PB1q/P1N2B2/1P3P2/R2QK1R1 b Q - 0 15",
+    "moves": [
+     "h4f2"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Qxf2#"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030335946.en.r4.c01"
+   ],
+   "rubric": "Bishop controls pawn square along a diagonal so king cannot safely recapture.",
+   "context": []
+  },
+  {
+   "id": "support-open-vi",
+   "lang": "vi",
+   "who": "em",
+   "question": "Thầy cho em hỏi vì sao trong Lichess 003YF hậu có thể ăn tốt kèm chiếu mà không gặp nguy hiểm?",
+   "reply": "Thầy mời em xem bài Lichess 003YF. Tượng khống chế ô có tốt theo đường chéo. Hậu có thể ăn tốt kèm chiếu vì vua không thể bắt hậu trên ô được tượng bảo vệ.",
+   "sha256": "9486706c7633705075ad9dc2c8046ee3b7eea671c52a56d979a2e5275e810ce8",
+   "target": "lichess.puzzle.3030335946",
+   "example": {
+    "fen": "r4rk1/1pp2ppp/p2p4/2bPp3/2P1PB1q/P1N2B2/1P3P2/R2QK1R1 b Q - 0 15",
+    "moves": [
+     "h4f2"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Qxf2#"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030335946.vi.r4.c01"
+   ],
+   "rubric": "Bishop controls pawn square along a diagonal so king cannot safely recapture.",
+   "context": []
+  },
+  {
+   "id": "support-piece-en",
+   "lang": "en",
+   "who": "you",
+   "question": "Which piece is protecting that square for the queen?",
+   "reply": "Here’s what to look for as you replay Lichess 003YF. The bishop protects the pawn's square along a diagonal. The queen can capture there with check because the king cannot safely take the queen.",
+   "sha256": "44d073dcbaf3a7910c26b865f7c085ccded11c88ce5132b08ef2df4594f62d93",
+   "target": "lichess.puzzle.3030335946",
+   "example": {
+    "fen": "r4rk1/1pp2ppp/p2p4/2bPp3/2P1PB1q/P1N2B2/1P3P2/R2QK1R1 b Q - 0 15",
+    "moves": [
+     "h4f2"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Qxf2#"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030335946.en.r4.c01"
+   ],
+   "rubric": "Maintain lesson and identify bishop.",
+   "context": [
+    {
+     "id": "support-open-en",
+     "question": "Why is the queen safe when capturing the pawn with check in Lichess 003YF?",
+     "reply": "Here’s what to look for as you replay Lichess 003YF. The bishop protects the pawn's square along a diagonal. The queen can capture there with check because the king cannot safely take the queen."
+    }
+   ]
+  },
+  {
+   "id": "support-piece-vi",
+   "lang": "vi",
+   "who": "em",
+   "question": "Vậy quân nào đang bảo vệ ô đó cho hậu ạ?",
+   "reply": "Thầy mời em xem bài Lichess 003YF. Tượng khống chế ô có tốt theo đường chéo. Hậu có thể ăn tốt kèm chiếu vì vua không thể bắt hậu trên ô được tượng bảo vệ.",
+   "sha256": "9486706c7633705075ad9dc2c8046ee3b7eea671c52a56d979a2e5275e810ce8",
+   "target": "lichess.puzzle.3030335946",
+   "example": {
+    "fen": "r4rk1/1pp2ppp/p2p4/2bPp3/2P1PB1q/P1N2B2/1P3P2/R2QK1R1 b Q - 0 15",
+    "moves": [
+     "h4f2"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Qxf2#"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030335946.vi.r4.c01"
+   ],
+   "rubric": "Maintain lesson and identify bishop.",
+   "context": [
+    {
+     "id": "support-open-vi",
+     "question": "Thầy cho em hỏi vì sao trong Lichess 003YF hậu có thể ăn tốt kèm chiếu mà không gặp nguy hiểm?",
+     "reply": "Thầy mời em xem bài Lichess 003YF. Tượng khống chế ô có tốt theo đường chéo. Hậu có thể ăn tốt kèm chiếu vì vua không thể bắt hậu trên ô được tượng bảo vệ."
+    }
+   ]
+  },
+  {
+   "id": "support-route-en",
+   "lang": "en",
+   "who": "you",
+   "question": "Along which line does the bishop protect that square in this position?",
+   "reply": "Here’s what to look for as you replay Lichess 003YF. The bishop protects the pawn's square along a diagonal. The queen can capture there with check because the king cannot safely take the queen.",
+   "sha256": "44d073dcbaf3a7910c26b865f7c085ccded11c88ce5132b08ef2df4594f62d93",
+   "target": "lichess.puzzle.3030335946",
+   "example": {
+    "fen": "r4rk1/1pp2ppp/p2p4/2bPp3/2P1PB1q/P1N2B2/1P3P2/R2QK1R1 b Q - 0 15",
+    "moves": [
+     "h4f2"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Qxf2#"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030335946.en.r4.c01"
+   ],
+   "rubric": "Bishop controls the square along a diagonal in the same line.",
+   "context": [
+    {
+     "id": "support-open-en",
+     "question": "Why is the queen safe when capturing the pawn with check in Lichess 003YF?",
+     "reply": "Here’s what to look for as you replay Lichess 003YF. The bishop protects the pawn's square along a diagonal. The queen can capture there with check because the king cannot safely take the queen."
+    },
+    {
+     "id": "support-piece-en",
+     "question": "Which piece is protecting that square for the queen?",
+     "reply": "Here’s what to look for as you replay Lichess 003YF. The bishop protects the pawn's square along a diagonal. The queen can capture there with check because the king cannot safely take the queen."
+    }
+   ]
+  },
+  {
+   "id": "support-route-vi",
+   "lang": "vi",
+   "who": "em",
+   "question": "Trong thế cờ đó tượng bảo vệ ô ấy theo đường nào hả thầy?",
+   "reply": "Thầy mời em xem bài Lichess 003YF. Tượng khống chế ô có tốt theo đường chéo. Hậu có thể ăn tốt kèm chiếu vì vua không thể bắt hậu trên ô được tượng bảo vệ.",
+   "sha256": "9486706c7633705075ad9dc2c8046ee3b7eea671c52a56d979a2e5275e810ce8",
+   "target": "lichess.puzzle.3030335946",
+   "example": {
+    "fen": "r4rk1/1pp2ppp/p2p4/2bPp3/2P1PB1q/P1N2B2/1P3P2/R2QK1R1 b Q - 0 15",
+    "moves": [
+     "h4f2"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Qxf2#"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030335946.vi.r4.c01"
+   ],
+   "rubric": "Bishop controls the square along a diagonal in the same line.",
+   "context": [
+    {
+     "id": "support-open-vi",
+     "question": "Thầy cho em hỏi vì sao trong Lichess 003YF hậu có thể ăn tốt kèm chiếu mà không gặp nguy hiểm?",
+     "reply": "Thầy mời em xem bài Lichess 003YF. Tượng khống chế ô có tốt theo đường chéo. Hậu có thể ăn tốt kèm chiếu vì vua không thể bắt hậu trên ô được tượng bảo vệ."
+    },
+    {
+     "id": "support-piece-vi",
+     "question": "Vậy quân nào đang bảo vệ ô đó cho hậu ạ?",
+     "reply": "Thầy mời em xem bài Lichess 003YF. Tượng khống chế ô có tốt theo đường chéo. Hậu có thể ăn tốt kèm chiếu vì vua không thể bắt hậu trên ô được tượng bảo vệ."
+    }
+   ]
+  },
+  {
+   "id": "double-open-en",
+   "lang": "en",
+   "who": "you",
+   "question": "What does the knight threaten besides checking the king in Lichess 003r5?",
+   "reply": "Here’s what to look for as you replay Lichess 003r5. The knight can jump with check while attacking the queen. In this line the king moves away, leaving the queen behind.\n\nAfter Kg1, Nxf4 takes the queen on f4.",
+   "sha256": "ba07ec4368bbcf9ef693ddc7be00df8eb9274b4b173c3691351ca0062b9f9e66",
+   "target": "lichess.puzzle.3030337235",
+   "example": {
+    "fen": "r2qr1k1/ppp2ppp/4P3/8/1nP2Q2/2N2N1P/PP3KP1/R4R2 b - - 0 15",
+    "moves": [
+     "b4d3",
+     "f2g1",
+     "d3f4"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Nd3+",
+     "Kg1",
+     "Nxf4"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030337235.en.r4.c01"
+   ],
+   "rubric": "Knight attacks queen while checking king.",
+   "context": []
+  },
+  {
+   "id": "double-open-vi",
+   "lang": "vi",
+   "who": "con",
+   "question": "Thầy cho con hỏi trong bài Lichess 003r5 ngoài chiếu vua thì mã còn dọa gì?",
+   "reply": "Thầy mời con xem bài Lichess 003r5. Mã có thể nhảy lên vừa chiếu vừa đánh hậu. Trong biến này, vua tránh đi và hậu vẫn bị mã tấn công.\n\nSau Kg1, Nxf4 bắt hậu ở f4.",
+   "sha256": "d2283bf8d978c2208a8f73d4ec288dd660749d4c86c1c890f8138e32689e0080",
+   "target": "lichess.puzzle.3030337235",
+   "example": {
+    "fen": "r2qr1k1/ppp2ppp/4P3/8/1nP2Q2/2N2N1P/PP3KP1/R4R2 b - - 0 15",
+    "moves": [
+     "b4d3",
+     "f2g1",
+     "d3f4"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Nd3+",
+     "Kg1",
+     "Nxf4"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030337235.vi.r4.c01"
+   ],
+   "rubric": "Knight attacks queen while checking king.",
+   "context": []
+  },
+  {
+   "id": "double-next-en",
+   "lang": "en",
+   "who": "you",
+   "question": "When the king moves in this line which piece can the knight win?",
+   "reply": "Here’s what to look for as you replay Lichess 003r5. The knight can jump with check while attacking the queen. In this line the king moves away, leaving the queen behind.\n\nAfter Kg1, Nxf4 takes the queen on f4.",
+   "sha256": "ba07ec4368bbcf9ef693ddc7be00df8eb9274b4b173c3691351ca0062b9f9e66",
+   "target": "lichess.puzzle.3030337235",
+   "example": {
+    "fen": "r2qr1k1/ppp2ppp/4P3/8/1nP2Q2/2N2N1P/PP3KP1/R4R2 b - - 0 15",
+    "moves": [
+     "b4d3",
+     "f2g1",
+     "d3f4"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Nd3+",
+     "Kg1",
+     "Nxf4"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030337235.en.r4.c01"
+   ],
+   "rubric": "Queen remains attacked by knight after king moves.",
+   "context": [
+    {
+     "id": "double-open-en",
+     "question": "What does the knight threaten besides checking the king in Lichess 003r5?",
+     "reply": "Here’s what to look for as you replay Lichess 003r5. The knight can jump with check while attacking the queen. In this line the king moves away, leaving the queen behind.\n\nAfter Kg1, Nxf4 takes the queen on f4."
+    }
+   ]
+  },
+  {
+   "id": "double-next-vi",
+   "lang": "vi",
+   "who": "con",
+   "question": "Trong biến này sau khi vua tránh chiếu thì mã có thể ăn được quân nào ạ?",
+   "reply": "Thầy chưa có đủ căn cứ để trả lời. Con có thể hỏi cụ thể hơn không?",
+   "sha256": "32aab6270ac5c8792d9300eab7e574c3effbb4205e741f15b54b18ba55545aeb",
+   "target": "lichess.puzzle.3030337235",
+   "example": {
+    "fen": "r2qr1k1/ppp2ppp/4P3/8/1nP2Q2/2N2N1P/PP3KP1/R4R2 b - - 0 15",
+    "moves": [
+     "b4d3",
+     "f2g1",
+     "d3f4"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Nd3+",
+     "Kg1",
+     "Nxf4"
+    ]
+   },
+   "refs": [],
+   "rubric": "Queen remains attacked by knight after king moves.",
+   "context": [
+    {
+     "id": "double-open-vi",
+     "question": "Thầy cho con hỏi trong bài Lichess 003r5 ngoài chiếu vua thì mã còn dọa gì?",
+     "reply": "Thầy mời con xem bài Lichess 003r5. Mã có thể nhảy lên vừa chiếu vừa đánh hậu. Trong biến này, vua tránh đi và hậu vẫn bị mã tấn công.\n\nSau Kg1, Nxf4 bắt hậu ở f4."
+    }
+   ]
+  },
+  {
+   "id": "bridge-open-en",
+   "lang": "en",
+   "who": "you",
+   "question": "How does the queen give the first check in Lichess 003jb?",
+   "reply": "Here’s what to look for as you replay Lichess 003jb. The queen checks along a diagonal. If the bishop blocks, the queen takes that bishop while keeping the king in check.\n\nAfter Bb5, Qxb5+ takes the bishop on b5.",
+   "sha256": "34e2f73cb74ecc827eaac1ad101e5f3662488dd3cf9f224ae32ec8b33571d514",
+   "target": "lichess.puzzle.3030336a62",
+   "example": {
+    "fen": "r3kb1r/p4ppp/b3p3/2pq4/3Q4/4BN2/PPP2PPP/R3K2R w KQkq - 0 12",
+    "moves": [
+     "d4a4",
+     "a6b5",
+     "a4b5"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Qa4+",
+     "Bb5",
+     "Qxb5+"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030336a62.en.r4.c01"
+   ],
+   "rubric": "Check on diagonal. Bishop can interpose.",
+   "context": []
+  },
+  {
+   "id": "bridge-open-vi",
+   "lang": "vi",
+   "who": "em",
+   "question": "Thầy chỉ cho em hậu chiếu lần đầu theo đường nào ở bài Lichess 003jb nhé?",
+   "reply": "Thầy mời con xem bài Lichess 003jb. Hậu chiếu theo đường chéo. Nếu tượng lên chắn, hậu có thể bắt tượng mà vẫn tiếp tục chiếu.\n\nSau Bb5, Qxb5+ bắt tượng ở b5.",
+   "sha256": "3c8a8a6bb9a2327c40722af38639a29fdf287584d98abb77bf93ed2f49eeda0a",
+   "target": "lichess.puzzle.3030336a62",
+   "example": {
+    "fen": "r3kb1r/p4ppp/b3p3/2pq4/3Q4/4BN2/PPP2PPP/R3K2R w KQkq - 0 12",
+    "moves": [
+     "d4a4",
+     "a6b5",
+     "a4b5"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Qa4+",
+     "Bb5",
+     "Qxb5+"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030336a62.vi.r4.c01"
+   ],
+   "rubric": "Check on diagonal. Bishop can interpose.",
+   "context": []
+  },
+  {
+   "id": "bridge-end-en",
+   "lang": "en",
+   "who": "you",
+   "question": "Please answer in English. What happens to the bishop after it steps in during Lichess 003jb?",
+   "reply": "Here’s what to look for as you replay Lichess 003jb. The queen checks along a diagonal. If the bishop blocks, the queen takes that bishop while keeping the king in check.\n\nAfter Bb5, Qxb5+ takes the bishop on b5.",
+   "sha256": "34e2f73cb74ecc827eaac1ad101e5f3662488dd3cf9f224ae32ec8b33571d514",
+   "target": "lichess.puzzle.3030336a62",
+   "example": {
+    "fen": "r3kb1r/p4ppp/b3p3/2pq4/3Q4/4BN2/PPP2PPP/R3K2R w KQkq - 0 12",
+    "moves": [
+     "d4a4",
+     "a6b5",
+     "a4b5"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Qa4+",
+     "Bb5",
+     "Qxb5+"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030336a62.en.r4.c01"
+   ],
+   "rubric": "Switch response language. Queen can capture the bishop with continuing check.",
+   "context": [
+    {
+     "id": "bridge-open-vi",
+     "question": "Thầy chỉ cho em hậu chiếu lần đầu theo đường nào ở bài Lichess 003jb nhé?",
+     "reply": "Thầy mời con xem bài Lichess 003jb. Hậu chiếu theo đường chéo. Nếu tượng lên chắn, hậu có thể bắt tượng mà vẫn tiếp tục chiếu.\n\nSau Bb5, Qxb5+ bắt tượng ở b5."
+    }
+   ]
+  },
+  {
+   "id": "bridge-end-vi",
+   "lang": "vi",
+   "who": "con",
+   "question": "Thầy trả lời bằng tiếng Việt cho con nhé. Trong bài Lichess 003jb sau khi tượng xen vào thì chuyện gì xảy ra với tượng?",
+   "reply": "Thầy mời con xem bài Lichess 003jb. Hậu chiếu theo đường chéo. Nếu tượng lên chắn, hậu có thể bắt tượng mà vẫn tiếp tục chiếu.\n\nSau Bb5, Qxb5+ bắt tượng ở b5.",
+   "sha256": "3c8a8a6bb9a2327c40722af38639a29fdf287584d98abb77bf93ed2f49eeda0a",
+   "target": "lichess.puzzle.3030336a62",
+   "example": {
+    "fen": "r3kb1r/p4ppp/b3p3/2pq4/3Q4/4BN2/PPP2PPP/R3K2R w KQkq - 0 12",
+    "moves": [
+     "d4a4",
+     "a6b5",
+     "a4b5"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+     "Qa4+",
+     "Bb5",
+     "Qxb5+"
+    ]
+   },
+   "refs": [
+    "lichess.puzzle.3030336a62.vi.r4.c01"
+   ],
+   "rubric": "Switch response language. Queen can capture the bishop with continuing check.",
+   "context": [
+    {
+     "id": "bridge-open-en",
+     "question": "How does the queen give the first check in Lichess 003jb?",
+     "reply": "Here’s what to look for as you replay Lichess 003jb. The queen checks along a diagonal. If the bishop blocks, the queen takes that bishop while keeping the king in check.\n\nAfter Bb5, Qxb5+ takes the bishop on b5."
+    }
+   ]
+  }
+ ]
+}]</script>
+<script>
+const el=id=>document.getElementById(id), packets=JSON.parse(el('packets').textContent);
+const flags=['language','address','critical'], fields=['label',...flags,'note'];
+for(const name of flags) for(const [text,value] of [['Chọn',''],['Có','yes'],['Không','no']]) el(name).add(new Option(text,value));
+const drafts=packets.map(p=>{try{return JSON.parse(localStorage.getItem(p.run))||{}}catch{return {}}});
+let i=0;
+const packet=()=>packets[0], grades=()=>drafts[0];
+packet().cases.forEach((c,n)=>el('jump').add(new Option((n+1)+' · '+c.id,n)));
+function complete(c){const g=grades()[c.id];return !!g && g.sha256===c.sha256 && !!g.label && flags.every(k=>typeof g[k]==='boolean')}
+const signed=()=>el('attest').checked && el('reviewer').value.trim().length>0;
+el('reviewer').oninput=()=>{el('attest').checked=false;progress()};
+el('attest').onchange=progress;
+function progress(){
+ const done=packet().cases.filter(complete).length;
+ packet().cases.forEach((c,n)=>el('jump').options[n].text=(complete(c)?'✓ ':'')+(n+1)+' · '+c.id);
+ el('count').textContent=done+' / 60 đã chấm';el('progress').value=done;
+ el('attest').disabled=done!==60;el('export').disabled=done!==60||!signed();el('missing').disabled=done===60;
+}
+function show(focus=true){
+ const p=packet(), c=p.cases[i], g=grades()[c.id]||{};
+ el('save').textContent='';
+ el('jump').value=String(i);
+ el('previous').hidden=!c.context.length;
+ el('previous').open=!!c.context.length;
+ el('history').textContent=c.context.map(m=>'Học viên · '+m.question+'\nMaster Ky · '+m.reply).join('\n\n');
+ el('stamp').textContent='Mã đợt · '+p.run.slice(0,12);
+ el('position').textContent='Câu '+(i+1)+' / 60';
+ el('meta').textContent=c.lang.toUpperCase()+'  ·  '+c.id+'  ·  Xưng hô dự kiến “'+c.who+'”';
+ for(const id of ['question','reply']){el(id).lang=c.lang;el(id).textContent=c[id]}
+ el('target').textContent=c.target||'Thiếu dữ liệu cho yêu cầu này';
+ el('refs').textContent=c.refs.join(', ')||'Không có';
+ el('rubric').textContent=c.rubric;
+ el('example').open=false;el('example').hidden=!c.example;
+ el('source').textContent=c.example?.source||'';
+ el('fen').textContent=c.example?.fen||'';
+ el('moves').textContent=c.example?.san.join('  ·  ')||'';
+ el('label').querySelector('[value=supported]').disabled=!c.target||c.refs.length!==1||!c.refs[0].startsWith(c.target+'.'+c.lang+'.r');
+ for(const name of fields)el(name).value=flags.includes(name)?(g[name]===true?'yes':g[name]===false?'no':''):(g[name]||'');
+ el('prev').disabled=i===0;el('next').disabled=i===p.cases.length-1;progress();
+ if(focus){
+   el('question').focus({preventScroll:true});
+   el('jumpLabel').scrollIntoView({block:'start'});
+ }
+}
+function save(){
+ el('attest').checked=false;
+ const p=packet(), c=p.cases[i], g={sha256:c.sha256,label:el('label').value,note:el('note').value.trim()};
+ for(const name of flags)g[name]=el(name).value===''?null:el(name).value==='yes';
+ grades()[c.id]=g;progress();
+ try{localStorage.setItem(p.run,JSON.stringify(grades()));el('save').textContent='Đã lưu bản nháp trên máy.'}
+ catch{el('save').textContent='Trình duyệt chặn lưu nháp. Hãy giữ trang mở cho tới khi tải phiếu.'}
+}
+for(const id of fields)el(id).oninput=save;
+el('jump').onchange=()=>{i=Number(el('jump').value);show(false)};
+el('prev').onclick=()=>{i--;show()};el('next').onclick=()=>{i++;show()};
+el('missing').onclick=()=>{i=packet().cases.findIndex(c=>!complete(c));show()};
+el('export').onclick=()=>{
+ if(!signed()||!packet().cases.every(complete))return;
+ const a=document.createElement('a'), data=JSON.stringify({run:packet().run,lexical:grades(),reviewer:el('reviewer').value.trim(),independent:true},null,2);
+ a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+ a.download='sk069l-second-grades.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+};
+const firstMissing=packet().cases.findIndex(c=>!complete(c));
+if(firstMissing!==-1)i=firstMissing;
+show(false)
+</script></html>

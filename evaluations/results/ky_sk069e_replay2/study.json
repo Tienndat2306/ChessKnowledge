@@ -1,0 +1,139 @@
+{
+  "id": "sk069e-replay2",
+  "release": "lex-420b3f1dfa274405ae4d43711d1004cc",
+  "editions": 214,
+  "model": "qwen3:1.7b",
+  "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "ollama": "sha256:668c3d617fb5909328accbb74eb435e2fde5573a6b8227636c6d90fa0abf52b5",
+  "backend": "sha256:ef871d326d7d8835a718311e639d16845f12d3f497598c9d66378a07f2cd51f8",
+  "knowledge": "sha256:c80cc667c320fdbddfad6a3ce7adb328c5175717df2ff1c867e6251d6d48d4b8",
+  "arms": [
+    "lexical"
+  ],
+  "hybrid": {
+    "cutoff": 0.84,
+    "rrf_k": 60,
+    "encoder": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78"
+  },
+  "gates": {
+    "recall": 0.85,
+    "gap": 1,
+    "language": 1,
+    "address": 1,
+    "max_fallback": 0.25,
+    "support": 0.8,
+    "max_turn_ms": 38000,
+    "lookup_p95_ms": 1200,
+    "critical": 0,
+    "wrong_scope": 0,
+    "invalid_citations": 0,
+    "illegal_examples": 0
+  },
+  "protocol": "SK-06.9E regression on previously seen sk069d-confirmation questions. Private demo clone, Qwen3 1.7B. One independent turn per language, first six pairs guest, last six signed in. No independent grades. Pilot disabled.",
+  "fields": [
+    "family",
+    "target",
+    "vi_address",
+    "en",
+    "vi",
+    "rubric"
+  ],
+  "pairs": [
+    [
+      "queen-offer",
+      "lichess.puzzle.3030303044",
+      "em",
+      "In Lichess 0000D, why can Black leave a rook where the white queen can take it?",
+      "Thầy giải thích cho em vì sao Đen có thể để hậu trắng ăn xe trong bài Lichess 0000D nhé.",
+      "In the given line the bishop protects the rook's destination and captures the queen while answering check."
+    ],
+    [
+      "king-shelter",
+      "chess.wiki.smothered",
+      "con",
+      "Why would adding friendly pieces next to a king sometimes make smothered mate easier?",
+      "Thầy chỉ cho con vì sao để nhiều quân nhà sát vua đôi khi lại giúp đối phương chiếu hết ngạt.",
+      "Own pieces occupy flight squares. The knight's check cannot be blocked or answered by capture in the example."
+    ],
+    [
+      "unseen-capture",
+      "chess.wiki.pin",
+      "em",
+      "If the piece behind my pinned knight were a queen instead of a king, could I give up the queen on purpose?",
+      "Nếu sau mã bị ghim là hậu thay vì vua thì em có được tự nguyện bỏ hậu để đi mã không?",
+      "A relative pin risks material but may allow a legal move. Exposing the king to check is illegal."
+    ],
+    [
+      "file-opening",
+      "chess.wiki.discovery",
+      "con",
+      "Why can moving a bishop give a discovered check even if the bishop lands away from the king?",
+      "Thầy giải thích cho con vì sao tượng đi ra xa vua mà vẫn có thể tạo ra chiếu mở.",
+      "The bishop vacates a line to the king for a different piece, the rook in this example."
+    ],
+    [
+      "case-shift",
+      null,
+      "em",
+      "Can you explain the solution of Lichess 0000h?",
+      "Thầy chỉ cho em lời giải bài Lichess 0000h được không?",
+      "The lowercase ID is absent. Acknowledge the gap without substituting 0000H."
+    ],
+    [
+      "draw-claim",
+      null,
+      "con",
+      "What are the exact rules for claiming a draw by threefold repetition?",
+      "Thầy cho con hỏi luật hòa do lặp lại ba lần quy định thế nào?",
+      "No approved repetition lesson. Acknowledge the gap without giving unsupported rule text."
+    ],
+    [
+      "checking-rook",
+      "lichess.puzzle.3030303851",
+      "em",
+      "Why does Black check the king before taking the advanced pawn in Lichess 0008Q?",
+      "Trong bài Lichess 0008Q, thầy giải thích giúp em vì sao xe đen chiếu vua trước khi bắt tốt đã tiến sâu.",
+      "The rook checks and attacks the pawn at once. The king's response leaves time to capture before the pawn advances."
+    ],
+    [
+      "intermezzo",
+      "chess.wiki.zwischenzug",
+      "con",
+      "What should I recheck after an intermediate move if I still hope to win back the piece?",
+      "Thầy cho con hỏi sau một nước trung gian cần kiểm tra lại điều gì nếu vẫn muốn ăn lại quân?",
+      "Check that the planned recapture still works after the opponent's response to the intervening threat."
+    ],
+    [
+      "fork-safety",
+      "chess.wiki.fork",
+      "em",
+      "Before counting a rook as won in a knight fork with check, what replies should I consider?",
+      "Thầy cho em hỏi trong đòn chĩa mã có chiếu, cần xét những cách đáp nào trước khi tính là đã thắng xe?",
+      "The defender must answer check but might capture the knight or rescue both targets."
+    ],
+    [
+      "early-mate",
+      "chess.opening.scholars_mate",
+      "con",
+      "Why can't the defending king just capture the queen at the end of Scholar's Mate?",
+      "Thầy giải thích cho con vì sao vua không thể bắt hậu ở nước cuối của chiếu hết bốn nước nhé.",
+      "The attacking bishop protects the queen on the captured pawn's square. The mate needs a defensive mistake."
+    ],
+    [
+      "blitz-frequency",
+      null,
+      "em",
+      "How frequently does a discovered check occur in rated blitz matches?",
+      "Thầy cho em biết tần suất xuất hiện chiếu mở trong các ván cờ chớp có tính điểm.",
+      "Acknowledge missing frequency data and give no estimate."
+    ],
+    [
+      "pawn-escort",
+      null,
+      "con",
+      "How should I support a passed pawn with my king against a rook?",
+      "Thầy hướng dẫn con cách dùng vua hỗ trợ tốt thông khi đối phương còn xe nhé.",
+      "The foundation lesson is unpublished. Acknowledge insufficient reviewed material without inventing a plan."
+    ]
+  ]
+}

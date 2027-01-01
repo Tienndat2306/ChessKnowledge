@@ -64,6 +64,8 @@ def measure(arm):
     provider.reply = generate
     with TestClient(app) as c:
         assert c.get(BASE + "/ky/status").json()["state"] == "ready"
+        paths, expected = {}, {}
+        links = study.get("continue_from", {})
         for i, (family, target, address, en, vi, _) in enumerate(study["pairs"]):
             if i == 6:
                 c.post("/api/auth/register", json=dict(username="StudyStudent",
@@ -73,12 +75,25 @@ def measure(arm):
                 meta.clear()
                 hits.clear()
                 data = dict(request_id=uuid4().hex, ui=lang, question=question)
+                parent = links.get(key)
+                if parent and parent[-2:] != lang:
+                    # Keep the UI language unchanged so the message must drive the switch.
+                    data["ui"] = parent[-2:]
                 if i < 6:
                     path = BASE + "/preview"
                     data.update(KY)
+                elif parent:
+                    path = paths[parent]
+                    assert expected[path][-1][0] == parent
                 else:
-                    sid = c.post(BASE, json=KY).raise_for_status().json()["id"]
+                    created = c.post(BASE, json=KY)
+                    if created.status_code == 429:
+                        time.sleep(61)
+                        created = c.post(BASE, json=KY)
+                    sid = created.raise_for_status().json()["id"]
                     path = BASE + "/" + sid + "/messages"
+                    assert path not in expected
+                    expected[path] = []
                 for _ in range(2):
                     start = time.perf_counter()
                     response = c.post(path, json=data)
@@ -96,9 +111,13 @@ def measure(arm):
                         assert ref["example"] == knowledge.replay(hit.example)
                 assert arm != "off" or not meta.get("lookup")
                 if i >= 6:
+                    paths[key] = path
+                    expected[path].append((key, question, answer["reply"], knowledge.references(refs)))
                     history = c.get(path).raise_for_status().json()["messages"]
-                    assert len(history) == 1 and history[0]["reply"] == answer["reply"]
-                    assert history[0].get("citations", []) == knowledge.references(refs)
+                    assert [(m["question"], m["reply"], m.get("citations", [])) for m in history] == [
+                        (q, reply, citations) for _, q, reply, citations in expected[path]]
+                if links:
+                    meta.update(previous=parent, ui=data["ui"], turn=len(expected[path]) if i >= 6 else 1)
                 print(json.dumps(dict(id=key, arm=arm, path="guest" if i < 6 else "signed",
                     source=answer["source"], ms=ms, language=answer["language"],
                     reply=answer["reply"], refs=[ref["chunk_id"] for ref in refs],

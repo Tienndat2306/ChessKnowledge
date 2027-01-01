@@ -1,0 +1,24 @@
+{"id": "outside-pawn-en", "arm": "hybrid", "ms": 28.13, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030305663", "lichess.puzzle.3030306f33", "lichess.puzzle.303032624b"]}
+{"id": "outside-pawn-vi", "arm": "hybrid", "ms": 18.82, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030305663", "lichess.puzzle.3030313433", "lichess.puzzle.3030305657"]}
+{"id": "last-capture-en", "arm": "hybrid", "ms": 17.63, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030306159"]}
+{"id": "last-capture-vi", "arm": "hybrid", "ms": 20.76, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030306159", "lichess.puzzle.3030306c43", "lichess.puzzle.3030313433"]}
+{"id": "two-checks-en", "arm": "hybrid", "ms": 18.87, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030305a6f", "lichess.puzzle.303031786c", "lichess.puzzle.3030307150"]}
+{"id": "two-checks-vi", "arm": "hybrid", "ms": 18.53, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030305a6f", "lichess.puzzle.3030306830", "lichess.puzzle.303033494d"]}
+{"id": "two-diagonals-en", "arm": "hybrid", "ms": 28.15, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.303030724f", "lichess.puzzle.3030313433", "lichess.puzzle.3030325650"]}
+{"id": "two-diagonals-vi", "arm": "hybrid", "ms": 23.21, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.303030724f", "lichess.puzzle.3030313433", "lichess.puzzle.303031784f"]}
+{"id": "absent-id-en", "arm": "hybrid", "ms": 16.31, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030305a6f", "lichess.puzzle.303030725a", "lichess.puzzle.3030336a48"]}
+{"id": "absent-id-vi", "arm": "hybrid", "ms": 14.66, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030315841"]}
+{"id": "drawing-rule-en", "arm": "hybrid", "ms": 17.53, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": []}
+{"id": "drawing-rule-vi", "arm": "hybrid", "ms": 14.8, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": []}
+{"id": "protected-queen-en", "arm": "hybrid", "ms": 13.37, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030306866", "lichess.puzzle.3030324c46", "lichess.puzzle.303031786c"]}
+{"id": "protected-queen-vi", "arm": "hybrid", "ms": 13.63, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030306866", "lichess.puzzle.3030313853", "lichess.puzzle.3030324350"]}
+{"id": "third-piece-en", "arm": "hybrid", "ms": 11.58, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030306a72", "lichess.puzzle.3030316769", "lichess.puzzle.3030317772"]}
+{"id": "third-piece-vi", "arm": "hybrid", "ms": 15.17, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030306a72", "lichess.puzzle.3030336a62", "lichess.puzzle.3030317772"]}
+{"id": "pawn-decoy-en", "arm": "hybrid", "ms": 10.52, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030306830", "lichess.puzzle.3030316838", "lichess.puzzle.3030306338"]}
+{"id": "pawn-decoy-vi", "arm": "hybrid", "ms": 11.77, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030306830", "lichess.puzzle.3030316838", "lichess.puzzle.303030724f"]}
+{"id": "knight-block-en", "arm": "hybrid", "ms": 11.7, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030313752", "lichess.puzzle.3030314667", "lichess.puzzle.3030325132"]}
+{"id": "knight-block-vi", "arm": "hybrid", "ms": 11.95, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030313752", "lichess.puzzle.3030317752", "lichess.puzzle.3030325132"]}
+{"id": "solve-frequency-en", "arm": "hybrid", "ms": 10.58, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": []}
+{"id": "solve-frequency-vi", "arm": "hybrid", "ms": 10.78, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030305657", "lichess.puzzle.3030306338", "lichess.puzzle.3030306a72"]}
+{"id": "missing-endgame-en", "arm": "hybrid", "ms": 11.81, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.303031614b", "lichess.puzzle.3030313850", "lichess.puzzle.3030303851"]}
+{"id": "missing-endgame-vi", "arm": "hybrid", "ms": 13.05, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030313850"]}

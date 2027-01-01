@@ -1,5 +1,17 @@
 # Reproducing RAG evaluations
 
+## SK-06.9K
+
+Run `python -m evaluations.ky_release.sk069k` for the frozen initial result or add `--replay` for the integration candidate. See [instructions, evidence and remaining gates](../docs/SK069K.md). Use the matching offline form. A grade packet from another run cannot be reused. The rehearsal runs only on disposable databases and never deploys the candidate.
+
+## SK-06.9J
+
+Run `python -m evaluations.ky_release.sk069j` to compare the saved 60-turn replay with SK-06.9I. See [conversation results](../docs/SK069J.md). Reports are mechanical checks on previously seen questions. Reviewer files from SK-06.9I only apply to that earlier run.
+
+## SK-06.9I
+
+Read the [60-turn protocol and findings](../docs/SK069I.md). Run `python -m evaluations.ky_release.sk069i` to verify the saved study offline. Open [the independent review](results/SK069I-review.html) locally in Chrome or Edge. Only an independent bilingual reader can supply scores. The command `python -m evaluations.ky_release.sk069i --grades PATH` validates an exported file and prints aggregate results. Keep private reviews outside this repository.
+
 ## SK-06.7
 
 See [retrieval and cited previews](../docs/SK067.md). Run `python scripts/verify_sk067.py` against the pinned demo for a fresh comparison. Run `python -m pytest -q evaluations/sk067` for the archived regression checks. The current ranker includes SK-06.7 changes. Use the recorded baseline to compare with the SK-06.6 ranker.

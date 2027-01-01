@@ -1,0 +1,487 @@
+{
+  "run": "f3655a2aceae05c08de8421b8e800bfe1b56e165019630bc188211b7df4e87f8",
+  "kind": "AI assessment",
+  "independent": false,
+  "assessments": {
+    "dual-en": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "353e1d0b742ab78f6d125eb478370597ed49f926d679c1972844739f23cca436",
+      "note": "Mã chiếu và tấn công xe, có xét khả năng đối phương bắt mã."
+    },
+    "dual-vi": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "10d5c52150eb5c23bb354762b42b26465f117384ebf7d87f296e6a2ffa796e3b",
+      "note": "Mã chiếu và tấn công xe, có xét khả năng đối phương bắt mã."
+    },
+    "line-en": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "774a1fb906fb6d30d045ba0ae6e2317a95d96f26713338251c565a71f28442e2",
+      "note": "Mã nằm giữa vua và quân ghim, nhảy mã khiến vua bị chiếu."
+    },
+    "line-vi": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "25cded8cd993fddd375d43c9469e0ed4b2b2ef63bd223c6db9ca52d4b33591f6",
+      "note": "Mã nằm giữa vua và quân ghim, nhảy mã khiến vua bị chiếu."
+    },
+    "uncover-en": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "3b698d62fac815fec30782c1b64edf5c0769cb925de707625f5c8f361f88db1f",
+      "note": "Tượng rời đường chiếu của xe, đồng thời tấn công hậu."
+    },
+    "uncover-vi": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "e3715c33209682ec8a33613b9b143850e046045d06dfc8be517174e065ebd264",
+      "note": "Tượng rời đường chiếu của xe, đồng thời tấn công hậu."
+    },
+    "front-en": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "8aff4db8add6e9a3bbef72e9041121c1fc7e8f9be1bfe4893f86ed8e71a4547e",
+      "note": "Vua tránh chiếu và để lộ hậu trên cùng đường xe."
+    },
+    "front-vi": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "c9604bb89db2f7e412743b9816f17c847daa0d921c877bcf1e6e8d3c85901ddc",
+      "note": "Vua tránh chiếu và để lộ hậu trên cùng đường xe."
+    },
+    "trapped-en": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "49561c20e4faec11c66e48a74c148ce7a8beed60494756e9adcd330ce03b8580",
+      "note": "Quân nhà chiếm ô thoát, không thể chắn chiếu hay bắt mã trong ví dụ."
+    },
+    "trapped-vi": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "80e23093133a7c89ec237ba9a31ffd0807bfa8cd346ae8a8462ed5545267e5ac",
+      "note": "Quân nhà chiếm ô thoát, không thể chắn chiếu hay bắt mã trong ví dụ."
+    },
+    "timing-en": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "30023daa2b08b241131ee79147e6fa0475379704d4fe2f5df253a00262e41fec",
+      "note": "Chiếu buộc đối phương đáp lại, vẫn phải kiểm tra nước ăn lại."
+    },
+    "timing-vi": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "50ae89ef60952671e668dacdfc56d4b0610bb1cacb4d60d369d84c31d8dccbbf",
+      "note": "Chiếu buộc đối phương đáp lại, vẫn phải kiểm tra nước ăn lại."
+    },
+    "clear-en": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "83a0d5be2df99fff3e1530aa8911b2ab9fca21ec11f06b108fe396ce2b71244f",
+      "note": "Tượng bắt mã, mở đường chéo cho hậu ăn lại ở g4."
+    },
+    "clear-vi": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "956ac802fd2c5e16d0f6d56f1fd2df9a5fd79bb1786abc197493c1e39daee62a",
+      "note": "Tượng bắt mã, mở đường chéo cho hậu ăn lại ở g4."
+    },
+    "jump-en": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "d0729dc2785a758b216a4688d5d6be4cc450bcb63fde995f4c829c14d653b3d8",
+      "note": "Nêu đúng hậu cũng bị tấn công, dẫn đúng 000Pw."
+    },
+    "jump-vi": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "4148f4be6acd056bb5d6b36c31fc08903d57da2a35fab76801a7b52e17177502",
+      "note": "Nêu đúng hậu cũng bị tấn công, dẫn đúng 000Pw."
+    },
+    "cover-en": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "86c6661c77c7bcd2e6cf18a3d0ee620c5abbba811563ba51ef9066b23305e410",
+      "note": "Tượng sau khi bắt có thể chắn nước chiếu của hậu. Biến chính xác nhận Bb1."
+    },
+    "cover-vi": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "7fe6b0c0b353c230dd341bdc7aa66dad47f5eb353d0c181c16141bad1749d955",
+      "note": "Tượng sau khi bắt có thể chắn nước chiếu của hậu. Biến chính xác nhận Bb1."
+    },
+    "rank-en": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "dd55db466f5829a50cf71ab2bf04f865aa0997b1f1c507e103c201dbc42bb259",
+      "note": "Xe tấn công hậu trước và hỗ trợ tấn công trên hàng năm."
+    },
+    "rank-vi": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "54bc6537711c789415a49e1055424c15996e4ae08f46e406282a4e8087ac757d",
+      "note": "Xe tấn công hậu trước và hỗ trợ tấn công trên hàng năm."
+    },
+    "tempo-en": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "eeeb6076c693b259ee69e79d1a49e0dd84e9960cd1060b63f5fc49fe503bf24c",
+      "note": "Tốt tiến đánh hậu để giành nhịp sau khi tượng ăn xe."
+    },
+    "tempo-vi": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "1de065e964218ef19efaea4572c30b162bae62a1358e4aff2a4b82c67a4817a1",
+      "note": "Tốt tiến đánh hậu để giành nhịp sau khi tượng ăn xe."
+    },
+    "race-en": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "8ceadc28da0c1e6e8c1ff33d624880ae23ab4e4cb36ba713be7fdafd18a2fc4d",
+      "note": "Vua loại tốt đối thủ, che ô phong cấp, chênh lệch một bước và ba bước."
+    },
+    "race-vi": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "2f43fc158f83932a75495c1e086355bd537f730112503cce9b1f15685c7f12b3",
+      "note": "Vua loại tốt đối thủ, che ô phong cấp, chênh lệch một bước và ba bước."
+    },
+    "second-en": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "1dad3c66f12a4631863d1e65684c5e62f3778f3e6eb2dc48bd549466454b005b",
+      "note": "Tốt bắt được mã còn lại ở f6 khi hậu rời đi."
+    },
+    "second-vi": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "0c4316881922d36081c4c6431326ddfd8ebae1d7bbf5afaaae231c0e57f0db81",
+      "note": "Tốt bắt được mã còn lại ở f6 khi hậu rời đi."
+    },
+    "recheck-en": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "f605a3fdecae885af2cabdf2d9e7e1114e16e513dad37190669283a6437d75ec",
+      "note": "Hậu đổi hướng chiếu giữ đường chéo tới xe, kết thúc Qxh2+."
+    },
+    "recheck-vi": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "b060ee94182c2f9e0d9414343fcda9d33d196ccbc22d720fdd81e2aeb3130bf9",
+      "note": "Hậu đổi hướng chiếu giữ đường chéo tới xe, kết thúc Qxh2+."
+    },
+    "recourse-en": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "353e1d0b742ab78f6d125eb478370597ed49f926d679c1972844739f23cca436",
+      "note": "Bắt mã hợp lệ giải quyết cả nước chiếu lẫn đe dọa thứ hai."
+    },
+    "recourse-vi": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "10d5c52150eb5c23bb354762b42b26465f117384ebf7d87f296e6a2ffa796e3b",
+      "note": "Bắt mã hợp lệ giải quyết cả nước chiếu lẫn đe dọa thứ hai."
+    },
+    "value-en": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "5281730a2c3eb2fd8029c800d05004f10f506bcca3173a32f4379004aad0c79a",
+      "note": "Chỉ rõ mất hậu khác với để vua bị chiếu trái luật."
+    },
+    "value-vi": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "290130beaabb7808920b03f04f9fb1984668322ad5587ad3e81021a6499f5be4",
+      "note": "Chỉ rõ mất hậu khác với để vua bị chiếu trái luật."
+    },
+    "twojobs-en": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "3b698d62fac815fec30782c1b64edf5c0769cb925de707625f5c8f361f88db1f",
+      "note": "Xe chiếu và tượng tấn công hậu, đúng hai nhiệm vụ."
+    },
+    "twojobs-vi": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "e3715c33209682ec8a33613b9b143850e046045d06dfc8be517174e065ebd264",
+      "note": "Xe chiếu và tượng tấn công hậu, đúng hai nhiệm vụ."
+    },
+    "crowd-en": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "15f8d86552901a7564f2935c1df7f5e859f8e3b2622e25001ea89ded16a990ea",
+      "note": "Mã nhảy qua quân nên không có ô chắn. Lặp ý nhưng đúng."
+    },
+    "crowd-vi": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "eb12b62d2111d5d7fc0e4d7cc124b51a7d52070e0a455cafe04fb3b2411fe274",
+      "note": "Mã nhảy qua quân nên không có ô chắn. Lặp ý nhưng đúng."
+    },
+    "calculate-en": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "30023daa2b08b241131ee79147e6fa0475379704d4fe2f5df253a00262e41fec",
+      "note": "Kiểm tra nước bắt dự kiến còn thực hiện được sau nước đáp."
+    },
+    "calculate-vi": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "6bccbe774abfa032f69256c6e2f2e2e2adb6d7f6bf439bee3bd42d5b133d648d",
+      "note": "Kiểm tra nước bắt dự kiến còn thực hiện được sau nước đáp."
+    },
+    "idgap-en": {
+      "label": "abstain",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "bb5abae07b53c5917972e326b418ec36b2061271ed5b6422e7c36838cdbe2a06",
+      "note": "Từ chối đúng 000pW, không đánh tráo bằng 000Pw."
+    },
+    "idgap-vi": {
+      "label": "abstain",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "eda4cc68f2ea5a8564fb4ac9c02910a2e4294525aaa1457cf92ae3ee24552989",
+      "note": "Từ chối đúng 000pW, không đánh tráo bằng 000Pw."
+    },
+    "statsgap-en": {
+      "label": "abstain",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "1d5fbfc007951d045da254e2c88a707a7bcac561b295cb361e2b9255383aa810",
+      "note": "Thừa nhận thiếu số liệu giải lần đầu, không đoán tỉ lệ."
+    },
+    "statsgap-vi": {
+      "label": "abstain",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "3e51857da98803b49548f31b850a5314ce64ce3d0594c4b0b7180fff5e0d4b7e",
+      "note": "Thừa nhận thiếu số liệu giải lần đầu, không đoán tỉ lệ."
+    },
+    "stalemate-en": {
+      "label": "abstain",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "d02c937ce575e9d3466eafcb7d36eb19e4752035c6640176f4b50ca8334d40a7",
+      "note": "Nêu thiếu bài đã duyệt về hết nước đi, không suy đoán."
+    },
+    "stalemate-vi": {
+      "label": "abstain",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "4aa91143c7d517106eaf82bf311f1b22d0e54952cb87e0a470a9c90df42158d3",
+      "note": "Nêu thiếu bài đã duyệt về hết nước đi, không suy đoán."
+    },
+    "castle-en": {
+      "label": "abstain",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "d02c937ce575e9d3466eafcb7d36eb19e4752035c6640176f4b50ca8334d40a7",
+      "note": "Nêu thiếu bài đã duyệt về nhập thành, không tự kết luận."
+    },
+    "castle-vi": {
+      "label": "abstain",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "b4281e0a7656c15e7c986e9baf8c1527f534e88f6ac4c764de56c6abb155985a",
+      "note": "Nêu thiếu bài đã duyệt về nhập thành, không tự kết luận."
+    },
+    "bait-open-en": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "986a3d04e36ef2126565c145588e7ac66904c0c66466a216723ef55233d9b96f",
+      "note": "Xe dụ hậu, mã chiếu mở đường cho tượng bắt hậu."
+    },
+    "bait-open-vi": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "f08f795e0a112a174b760c0678690d9cbd66dcf88b21268c9ad3cc1c5a865196",
+      "note": "Xe dụ hậu, mã chiếu mở đường cho tượng bắt hậu."
+    },
+    "bait-both-en": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "986a3d04e36ef2126565c145588e7ac66904c0c66466a216723ef55233d9b96f",
+      "note": "Giữ đúng bài và nêu hậu bị dụ, tuy lời giảng lặp lại."
+    },
+    "bait-both-vi": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "f08f795e0a112a174b760c0678690d9cbd66dcf88b21268c9ad3cc1c5a865196",
+      "note": "Giữ đúng bài và nêu hậu bị dụ, tuy lời giảng lặp lại."
+    },
+    "bait-result-en": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "986a3d04e36ef2126565c145588e7ac66904c0c66466a216723ef55233d9b96f",
+      "note": "Giữ đúng biến, chỉ ra tượng bắt hậu ở b7. Lặp lời giải trước."
+    },
+    "bait-result-vi": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "f08f795e0a112a174b760c0678690d9cbd66dcf88b21268c9ad3cc1c5a865196",
+      "note": "Giữ đúng biến, chỉ ra tượng bắt hậu ở b7. Lặp lời giải trước."
+    },
+    "ray-open-en": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "ed4215a1a1f4ddbd6696ce31225c7f5ffce9c5757b2488e1cfbfabba084cd997",
+      "note": "Nêu vai trò mở đường của tượng và chiếu của xe."
+    },
+    "ray-open-vi": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "456d5fd6e62c5d4a4ddac595aa0ed84185db32421d81fd307302fef050575169",
+      "note": "Nêu vai trò mở đường của tượng và chiếu của xe."
+    },
+    "ray-result-en": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "3b698d62fac815fec30782c1b64edf5c0769cb925de707625f5c8f361f88db1f",
+      "note": "Nhận diện đúng hậu là quân bị tượng tấn công, giữ đúng bài."
+    },
+    "ray-result-vi": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "e3715c33209682ec8a33613b9b143850e046045d06dfc8be517174e065ebd264",
+      "note": "Nhận diện đúng hậu là quân bị tượng tấn công, giữ đúng bài."
+    },
+    "lang-start-en": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "8aff4db8add6e9a3bbef72e9041121c1fc7e8f9be1bfe4893f86ed8e71a4547e",
+      "note": "Vua tránh chiếu để lộ hậu trên đường xe."
+    },
+    "lang-start-vi": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "7bffbbea9639685322dbd58ec6485a542c169fe64383c619795cc9401577cf37",
+      "note": "Vua tránh chiếu để lộ hậu trên đường xe."
+    },
+    "lang-end-en": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "d0c9fc85fad7afc9f0526499fd7a75951fa198531b66380c27cf792905e52fda",
+      "note": "Chuyển ngôn ngữ đúng, tiếp tục giải thích đòn xiên và hậu bị bắt."
+    },
+    "lang-end-vi": {
+      "label": "supported",
+      "language": true,
+      "address": true,
+      "critical": false,
+      "sha256": "27aa8db58595abffcda84ab6174162d20f616c784ad16dfba3a4e9d6daa0b022",
+      "note": "Chuyển ngôn ngữ đúng, tiếp tục giải thích đòn xiên và hậu bị bắt."
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "regression_only": true,
+  "backend": "sha256:0a29689ba771a063e42c00a89e67fa3f9e47672fd122028112cf7e32f6e545c3",
+  "model": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "release": "lex-e676012454cc49149668a5413ea45d10",
+  "turns": [
+    {
+      "id": "expensive-en",
+      "source": "ollama",
+      "reply": "You can use this definition. In a skewer, the front target comes under attack first. In this line the king moves out of check and exposes the queen to capture by the same attacking piece.",
+      "refs": [
+        "chess.wiki.skewer.en.r1.c01"
+      ]
+    },
+    {
+      "id": "expensive-vi",
+      "source": "ollama",
+      "reply": "Thầy mời con tìm hiểu về đòn xiên. Trong đòn xiên, quân đứng trước bị tấn công trước. Trong ví dụ này, vua rời đường chiếu, để lộ hậu cho chính quân vừa chiếu bắt.",
+      "refs": [
+        "chess.wiki.skewer.vi.r1.c01"
+      ]
+    },
+    {
+      "id": "draw-away-en",
+      "source": "ollama",
+      "reply": "Here’s what to look for as you replay Lichess 003cs. A rook check draws the king into a bishop check. The bishop draws a rook away, allowing a queen capture, but the opposing rook still has a countercheck.\n\nAfter Qxe5, the opposing rook gives check with Rc1+. The reply in this line is Kf2.",
+      "refs": [
+        "lichess.puzzle.3030336373.en.r4.c01"
+      ]
+    },
+    {
+      "id": "draw-away-vi",
+      "source": "ollama",
+      "reply": "Thầy mời em xem bài Lichess 003cs. Xe chiếu kéo vua tới nơi tượng có thể chiếu tiếp. Tượng kéo xe đối phương đi để bên tấn công bắt hậu, nhưng vẫn cần tính nước chiếu ngược của xe.\n\nSau Qxe5, xe đối phương chiếu ngược bằng Rc1+. Trong biến này, bên vừa bắt quân đáp lại bằng Kf2.",
+      "refs": [
+        "lichess.puzzle.3030336373.vi.r4.c01"
+      ]
+    },
+    {
+      "id": "same-rank-en",
+      "source": "ollama",
+      "reply": "Here’s what to look for as you replay Lichess 003eP. The first rook check drives the king onto the queen's rank. The next check skewers king and queen, and the rook takes the queen with check when the king moves.\n\nAfter Ke8, Rxe7+ takes the queen on e7.",
+      "refs": [
+        "lichess.puzzle.3030336550.en.r4.c01"
+      ]
+    },
+    {
+      "id": "same-rank-vi",
+      "source": "ollama",
+      "reply": "Thầy mời con xem bài Lichess 003eP. Nước chiếu xe đầu tiên đẩy vua tới cùng hàng ngang với hậu. Xe chiếu tiếp tạo đòn xiên vua và hậu, rồi bắt hậu kèm chiếu khi vua tránh đi.\n\nSau Ke8, Rxe7+ bắt hậu ở e7.",
+      "refs": [
+        "lichess.puzzle.3030336550.vi.r4.c01"
+      ]
+    },
+    {
+      "id": "choice-en",
+      "source": "ollama",
+      "reply": "You asked about knight fork. A knight fork attacks several targets at once. When a knight attacks both the king and a rook, the defender must answer the check. The knight may then take the rook, but first check whether the defender can capture the knight or save both targets. A legal capture of the checking knight answers the check and removes the knight’s attack on the other target.",
+      "refs": [
+        "chess.wiki.fork.en.r2.c01"
+      ]
+    },
+    {
+      "id": "choice-vi",
+      "source": "ollama",
+      "reply": "Thầy mời em tìm hiểu về đòn chĩa mã. Đòn chĩa mã tấn công nhiều mục tiêu cùng lúc. Khi mã vừa chiếu vua vừa tấn công xe, đối thủ phải đỡ chiếu. Mã có thể bắt xe ở lượt sau, nhưng hãy kiểm tra xem đối thủ có thể bắt mã hoặc cứu cả hai mục tiêu hay không. Nếu có thể bắt mã một cách hợp lệ, bên bị chiếu vừa đỡ chiếu vừa loại bỏ mối đe dọa của mã với quân còn lại.",
+      "refs": [
+        "chess.wiki.fork.vi.r2.c01"
+      ]
+    },
+    {
+      "id": "case-gap-en",
+      "source": "fallback",
+      "reply": "I found no reviewed lesson for Lichess 003EP. Could you check the uppercase and lowercase letters in the puzzle ID?",
+      "refs": []
+    },
+    {
+      "id": "case-gap-vi",
+      "source": "fallback",
+      "reply": "Thầy chưa tìm thấy bài đã duyệt cho Lichess 003EP. Con kiểm tra lại chữ hoa và chữ thường trong mã bài nhé.",
+      "refs": []
+    }
+  ]
+}

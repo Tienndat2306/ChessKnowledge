@@ -1,0 +1,262 @@
+--- a/backend/app/coach/context.py
++++ b/backend/app/coach/context.py
+@@ -41,6 +41,10 @@
+     if requests:
+         return requests[-1]
+     forms = set(SELF.findall(text))
++    # In "chỉ cho em mã đi thế nào", em is the recipient. Keep the
++    # classifier "con mã" and family nouns such as "em trai" excluded.
++    if re.search(r"\b(?:cho|giúp) em (?:mã|xe|tượng|hậu|tốt|vua|chốt)\b", text):
++        forms.add("em")
+     return forms.pop() if len(forms) == 1 else previous
+ 
+ 
+--- a/docs/PROGRESS.md
++++ b/docs/PROGRESS.md
+@@ -1,4 +1,10 @@
+ # ChessSensei progress
++
++## 2027-01-01 · SK-06.9L Teaching and startup candidate
++
++Use the verified board to place the pinned knight, explain why a knight's check cannot be blocked, and describe blocked and attacked king escapes after a single bishop mating move. Answer follow-up questions about walking into check directly. Keep defense requests and live-game restrictions separate. Local rehearsal release `lex-e676012454cc49149668a5413ea45d10` contains 106 reviewed bilingual pairs over API v1. It excludes the demo opening.
++
++The local preflight verifies the model digest and confirms residency before admitting traffic. Only the test configuration opts into keeping the model warm. See SenseiKnowledge `docs/SK069L.md` for the candidate, checks, grade packet and remaining release gates. Do not enable retrieval on the normal installation by applying this patch.
+ 
+ ## 2026-12-31 · SK-06.9K Integration candidate
+ 
+--- a/backend/app/coach/intent.py
++++ b/backend/app/coach/intent.py
+@@ -205,6 +205,12 @@
+         # A completed evasion in a time clause describes the position.
+         # Leave independent requests for a defense intact.
+         text = re.sub(r"\bsau khi (?:vua|hau|xe|tuong|ma) tranh\b", "sau khi di", text)
++        # Asking why interposition is impossible describes the knight's attack.
++        # Strip only that occurrence so a separate request for defense still wins.
++        if en == "smothered mate":
++            text = re.sub(r"\bwhy (?:is there no square (?:for \w+ \w+ )?to |"
++                          r"is it impossible to |(?:can['’]t|cannot) (?:\w+ ){1,3})block\b",
++                          "why interposition is impossible", text)
+     if codes:
+         # A block that already happened is context, not a request for a defense.
+         text = re.sub(r"\b(?:dem|tinh) (?:cac )?quan phong thu\b", "dem quan", text)
+--- a/backend/app/coach/ky.py
++++ b/backend/app/coach/ky.py
+@@ -19,6 +19,10 @@
+ 
+ NETWORKS = tuple(map(ip_network, ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.0/8")))
+ TIMEOUT = 35
++
++
++def keep_alive():
++    return -1 if os.getenv("SENSEI_KY_KEEP_WARM") == "1" else "3m"
+ 
+ 
+ class Lesson(BaseModel):
+@@ -171,7 +175,7 @@
+             del messages[1:3]
+         if request.facts and sum(len(m["content"].encode()) for m in messages) > MAX_CONTENT_BYTES:
+             raise ValueError("Evidence exceeds prompt budget")
+-        return dict(model=model, messages=messages, stream=False, think=False, keep_alive="3m",
++        return dict(model=model, messages=messages, stream=False, think=False, keep_alive=keep_alive(),
+                     format=schema,
+                     options={"temperature": 0, "num_predict": 240, "num_ctx": 4096})
+ 
+--- a/backend/app/coach/ky_support.py
++++ b/backend/app/coach/ky_support.py
+@@ -161,6 +161,14 @@
+     """
+     vi = language == "vi"
+     board = chess.Board(example.start_fen)
++    if label in ("pin", "ghim quân"):
++        for move in example.moves_uci:
++            board.push_uci(move)
++        for knight in board.pieces(chess.KNIGHT, board.turn):
++            if board.is_pinned(board.turn, knight):
++                return ("Trong thế cờ này, mã nằm giữa vua mình và quân ghim." if vi else
++                        "In this position the knight stands between its king and the pinning piece.")
++        return ""
+     if label in ("skewer", "đòn xiên"):
+         if len(example.moves_uci) != 3:
+             return None
+@@ -186,9 +194,10 @@
+                 or not board.checkers() & board.pieces(chess.KNIGHT, not board.turn)
+                 or neighbors & ~board.occupied_co[board.turn]):
+             return None
+-        return ("Trong ví dụ này, mã chiếu và không thể bị bắt. Không thể chắn đường chiếu của mã, "
+-                "còn các ô bên cạnh vua đều bị quân cùng màu chiếm." if vi else
+-                "Here the checking knight cannot be captured or blocked. The king's own pieces "
++        return ("Mã nhảy qua các quân nên không có ô trung gian để chắn đường chiếu. "
++                "Ở đây không thể bắt mã, còn các ô bên cạnh vua đều bị quân cùng màu chiếm." if vi else
++                "A knight jumps over pieces, so there is no intervening square to block. "
++                "Here the knight cannot be captured. The king's own pieces "
+                 "occupy every adjacent square, leaving it no escape.")
+     if label in ("discovered check", "chiếu mở"):
+         move = board.push_uci(example.moves_uci[0])
+@@ -349,6 +358,10 @@
+             continue
+         if not supports(request, hit, passage):
+             raise InsufficientEvidence()
++        if hit.example and request.subject.query in ("pin", "ghim quân"):
++            setup = replay_reason(request.subject.query, hit.example, request.language)
++            if setup:
++                return addressed(request.subject, request.language, request.learner_vi, setup + " " + passage)
+         # Restore the setup hidden by square filtering from the verified replay.
+         if request.subject.query.startswith("Lichess "):
+             if hit.example and passage.startswith(request.subject.query + " · "):
+--- a/backend/app/coach/puzzle_detail.py
++++ b/backend/app/coach/puzzle_detail.py
+@@ -3,6 +3,34 @@
+ 
+ from .intent import matches
+ from .knowledge_v1 import Example
++
++
++def bishop_net(board, king, vi):
++    """Explain a mate from the defender's perspective, including lines behind the king."""
++    neighbors = chess.SquareSet(chess.BB_KING_ATTACKS[king])
++    own = neighbors & board.occupied_co[board.turn]
++    open_squares = neighbors - own
++    names = ("", "tốt", "mã", "tượng", "xe", "hậu", "vua")
++
++    def label(square):
++        kind, loc = board.piece_type_at(square), chess.square_name(square)
++        return f"{names[kind]} ở {loc}" if vi else f"{chess.piece_name(kind)} on {loc}"
++
++    facts = []
++    if own:
++        blocked = ", ".join(label(s) for s in own)
++        facts.append(("Quân cùng bên cản đường vua gồm " if vi else
++                      "The king is blocked by its own ") + blocked + ".")
++    # Vacating the king square reveals attacks on the far side of the king.
++    occupied = board.occupied & ~chess.BB_SQUARES[king]
++    for src in chess.SquareSet(board.occupied_co[not board.turn]):
++        targets = [chess.square_name(s) for s in open_squares
++                   if src in board.attackers(not board.turn, s, occupied)]
++        if targets:
++            piece = label(src)
++            lead = piece[0].upper() + piece[1:] if vi else "The " + piece
++            facts.append(lead + (" khống chế " if vi else " covers ") + ", ".join(targets) + ".")
++    return " ".join(facts)
+ 
+ 
+ def replay_detail(example: Example, language: str, *, follow_up: str = "") -> str:
+@@ -29,18 +57,29 @@
+     # A king cannot take an adjacent checking queen on a protected square.
+     last_square = moves[-1].to_square
+     king = board.king(board.turn)
++    if (len(moves) == 1 and board.is_checkmate() and last_square in board.checkers()
++            and board.piece_type_at(last_square) == chess.BISHOP):
++        return bishop_net(board, king, vi)
+     if ((not follow_up or matches(r"queen|hau|protects?|guards?|covers?|bao ve|square|quan nao", follow_up))
+             and last_square in board.checkers() and board.piece_type_at(last_square) == chess.QUEEN
+             and chess.square_distance(king, last_square) == 1):
+         defenders = board.attackers(not board.turn, last_square)
+-        if len(defenders) > 1:
++        asks_check = (matches(r"taking (?:the|that) queen|(?:take|took) (?:the|that) queen|bat hau|an hau", follow_up)
++                      and matches(r"put the king in check|be in check|bi chieu|into check", follow_up)
++                      and not matches(r"why|not|never|tai sao|vi sao|khong bi", follow_up))
++        if len(defenders) > 1 or (defenders and asks_check):
+             square = chess.square_name(last_square)
+             names = []
+             for src in defenders:
+                 piece, loc = board.piece_type_at(src), chess.square_name(src)
+                 label = ("", "tốt", "mã", "tượng", "xe", "hậu", "vua")[piece] if vi else chess.piece_name(piece)
+                 names.append(f"{label} ở {loc}" if vi else f"the {label} on {loc}")
+-            group = ", ".join(names[:-1]) + (" và " if vi else " and ") + names[-1]
++            group = names[0] if len(names) == 1 else ", ".join(names[:-1]) + (" và " if vi else " and ") + names[-1]
++            if asks_check:
++                return (f"Đúng, nếu bắt hậu ở {square}, vua sẽ tự đi vào ô bị {group} khống chế. "
++                        "Nước bắt đó không hợp lệ." if vi else
++                        f"Yes. Taking the queen on {square} would put the king in check "
++                        f"from {group}, so the capture is illegal.")
+             return (f"Sau {san[-1]}, {group} cùng bảo vệ ô {square}. Vua không thể bắt hậu ở đó."
+                     if vi else f"After {san[-1]}, {group} protect {square}. The king cannot take the queen there.")
+         guards = defenders & board.pieces(chess.KNIGHT, not board.turn)
+--- /dev/null
++++ b/backend/tests/test_ky_final.py
+@@ -0,0 +1,85 @@
++import pytest
++from app.coach.ky_support import replay_reason
++from app.coach.puzzle_detail import replay_detail
++from app.coach.knowledge_v1 import Example
++
++
++def example(fen, move):
++    return Example(variant="standard", start_fen=fen, moves_uci=[move], claim="legal")
++
++
++@pytest.mark.parametrize("lang", ["en", "vi"])
++def test_board_proof(lang):
++    pin = example("4k3/4n3/8/8/8/8/8/R6K w - - 0 1", "a1e1")
++    reason = replay_reason("pin", pin, lang)
++    assert ("between" if lang == "en" else "nằm giữa") in reason
++    assert not replay_reason("pin", pin.model_copy(update={"moves_uci":["a1b1"]}), lang)
++    mate = example("6rk/6pp/7N/8/8/8/8/7K w - - 0 1", "h6f7")
++    assert ("jumps" if lang == "en" else "nhảy") in replay_reason("smothered mate", mate, lang)
++
++
++@pytest.mark.parametrize("lang", ["en", "vi"])
++def test_bishop_mates(lang):
++    line = example("8/3B2pp/p5k1/6P1/1ppp1K2/8/1P6/8 w - - 0 39", "d7e8")
++    detail = replay_detail(line, lang)
++    assert all(s in detail for s in ("f6", "h6", "f7", "h5", "f5", "g5"))
++    other = example("N6r/1p1k1ppp/2np4/b3p3/4P1b1/N1Q5/P4PPP/R3KB1R b KQ - 0 18", "a5c3")
++    text = replay_detail(other, lang)
++    assert all(s in text for s in ("f1", "f2", "g4", "d1", "e2"))
++    assert not replay_detail(other.model_copy(update={"moves_uci":["a5b7"]}), lang)
++
++
++@pytest.mark.parametrize("lang,question,prefix", [
++    ("en", "in that line would taking the queen put the king in check", "Yes"),
++    ("vi", "trong bien do neu bat hau thi vua co tu di vao o bi chieu khong a", "Đúng"),
++])
++def test_capture_follow_up(lang, question, prefix):
++    line = example("1qr2rk1/1p1p1ppp/pB2p1n1/7n/2P1P3/1Q2NP1P/PP2BKPb/3R1R2 b - - 2 20", "b8g3")
++    reply = replay_detail(line, lang, follow_up=question)
++    assert reply.startswith(prefix) and all(square in reply for square in ("h2","h5","g3"))
++    assert reply != replay_detail(line, lang, follow_up="which pieces cover that queen")
++
++
++def test_keep_warm_opt_in(monkeypatch):
++    from app.coach.ky import keep_alive
++    monkeypatch.delenv("SENSEI_KY_KEEP_WARM", raising=False)
++    assert keep_alive() == "3m"
++    monkeypatch.setenv("SENSEI_KY_KEEP_WARM", "1")
++    assert keep_alive() == -1
++
++
++@pytest.mark.parametrize("question", [
++    "In smothered mate why is there no square for a piece to block the knight's check?",
++    "Why can't a rook block a knight check in a smothered mate?",
++    "Why is it impossible to block the knight in a smothered mate?",
++])
++def test_explain_why_interposition_is_impossible(question):
++    from app.coach.intent import topic
++    assert topic(question, "en").lookup_query("en") == "smothered mate explanation"
++    for defense in ("How do I block a smothered mate?", "How do I prevent smothered mate?"):
++        assert topic(defense, "en").intent == "defense"
++    assert topic("Why can't I block smothered mate in my game?", "en").lookup_query("en") is None
++
++
++@pytest.mark.parametrize("lang,question,prefix", [
++    ("en", "would the king be in check if it took that queen in this line", "Yes"),
++    ("vi", "trong bien do neu bat hau nay thi vua co bi chieu khong a", "Đúng"),
++])
++def test_single_defender_followup(lang, question, prefix):
++    line = example("2r2rk1/5ppp/bq2p3/p2pP1N1/Pb1p2P1/1P2P2P/2QN4/2R1K2R w K - 0 19", "c2h7")
++    reply = replay_detail(line, lang, follow_up=question)
++    assert reply.startswith(prefix) and "h7" in reply and "g5" in reply
++    assert not replay_detail(line, lang, follow_up="why can the king not take the queen").startswith("Yes")
++
++
++@pytest.mark.parametrize("question", [
++    "Thầy chỉ cho em hậu chiếu thế nào ạ?",
++    "Thầy giải thích cho em mã đi theo đường nào?",
++    "Cô chỉ giúp em xe có thể ăn tốt không?",
++])
++def test_address_before_a_piece(question):
++    from app.coach.context import resolve, Thread
++    thread = resolve(None, question, "vi")
++    assert thread.learner == resolve(thread, "Vậy còn vua?", "vi").learner == "em"
++    assert resolve(Thread(learner="em"), "Nếu vậy thì con mã đi đâu?", "vi").learner == "em"
++    assert resolve(None, "Thầy chỉ cho em trai con cách chơi", "vi").learner == "con"

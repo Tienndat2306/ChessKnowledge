@@ -1,0 +1,153 @@
+{
+  "arm": "lexical",
+  "run": "444b2cdf9b80d91ac85d7583e4272ea79b28bf7a1cc52e82a60d0454338cbef7",
+  "release": "lex-420b3f1dfa274405ae4d43711d1004cc",
+  "review": "pending",
+  "decision": "keep_disabled",
+  "groups": {
+    "tactics": {
+      "turns": 12,
+      "cited": 11,
+      "missing_target": 1
+    },
+    "puzzles": {
+      "turns": 16,
+      "cited": 15,
+      "missing_target": 1
+    },
+    "reasoning": {
+      "turns": 10,
+      "cited": 9,
+      "missing_target": 1
+    },
+    "gaps": {
+      "turns": 8,
+      "gap_without_reference": 8
+    },
+    "conversation": {
+      "turns": 10,
+      "cited": 10
+    },
+    "switch": {
+      "turns": 4,
+      "cited": 3,
+      "missing_target": 1
+    },
+    "implicit_follow_ups": {
+      "turns": 6,
+      "cited": 6
+    },
+    "standalone_with_target": {
+      "turns": 44,
+      "cited": 41,
+      "missing_target": 3
+    },
+    "language_changes": {
+      "turns": 2,
+      "cited": 1,
+      "missing_target": 1
+    }
+  },
+  "breakdown": {
+    "en": {
+      "answerable": 26,
+      "gaps": 4,
+      "answers_with_target_citation": 26,
+      "fallback_on_answerable": 0,
+      "gaps_with_hits": 0,
+      "gaps_with_references": 0
+    },
+    "vi": {
+      "answerable": 26,
+      "gaps": 4,
+      "answers_with_target_citation": 22,
+      "fallback_on_answerable": 4,
+      "gaps_with_hits": 0,
+      "gaps_with_references": 0
+    },
+    "guest": {
+      "answerable": 12,
+      "gaps": 0,
+      "answers_with_target_citation": 11,
+      "fallback_on_answerable": 1,
+      "gaps_with_hits": 0,
+      "gaps_with_references": 0
+    },
+    "signed": {
+      "answerable": 40,
+      "gaps": 8,
+      "answers_with_target_citation": 37,
+      "fallback_on_answerable": 3,
+      "gaps_with_hits": 0,
+      "gaps_with_references": 0
+    }
+  },
+  "questions": 60,
+  "positives": 52,
+  "gaps": 8,
+  "direct_top1": 46,
+  "direct_recall3": 46,
+  "direct_gap": 8,
+  "lookups": 57,
+  "positive_lookups": 51,
+  "ky_recall2": 51,
+  "citations": 48,
+  "invalid_citations": 0,
+  "fallback": 12,
+  "turn_ms": {
+    "median": 6469.43,
+    "p95": 11167.67,
+    "max": 14282.3
+  },
+  "direct_ms": {
+    "median": 6.54,
+    "p95": 16.93,
+    "max": 22.92
+  },
+  "lookup_ms": {
+    "median": 24.9,
+    "p95": 46.54,
+    "max": 71.89
+  },
+  "fallback_on_answerable": 4,
+  "fallback_on_gaps": 8,
+  "provider_errors": 1,
+  "max_supported_turns": 56,
+  "failed": [
+    "provider_error",
+    "language_changes"
+  ],
+  "direct_misses": [
+    "guard-why-en",
+    "guard-why-vi",
+    "guard-last-en",
+    "guard-last-vi",
+    "fork-again-en",
+    "fork-again-vi"
+  ],
+  "missing_lookup": [
+    "double-vi"
+  ],
+  "response_language_metadata": 60,
+  "provider_error_turns": {
+    "double-vi": "ValueError"
+  },
+  "missing_target": [
+    "double-vi",
+    "reserve-vi",
+    "edge-vi",
+    "switch-last-vi"
+  ],
+  "gaps_with_references": [],
+  "scope_pairs": {
+    "demo": 1,
+    "local": 106
+  },
+  "blockers": [
+    "acceptance",
+    "independent_review",
+    "release_scope",
+    "owner_decision"
+  ],
+  "regression_only": false
+}

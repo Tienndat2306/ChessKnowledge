@@ -1,0 +1,15 @@
+{
+  "date": "2027-01-01",
+  "scope": "personal_local_8080",
+  "public_deployment": false,
+  "owner_authorized": true,
+  "independent_human_review": false,
+  "assessment": "SK069N-AI-review.json",
+  "pairs": 106,
+  "editions": 212,
+  "parent": "lex-0fd892bdf48346ce90313743666f4215",
+  "release": "lex-0f0dbf6f04aa40939a06b1ee47a51391",
+  "backend": "sha256:0a29689ba771a063e42c00a89e67fa3f9e47672fd122028112cf7e32f6e545c3",
+  "frontend": "sha256:565f6260c2f09815a35d7e124222162109aed8f277b8be7c4c382f134da94361",
+  "knowledge": "sha256:c80cc667c320fdbddfad6a3ce7adb328c5175717df2ff1c867e6251d6d48d4b8"
+}

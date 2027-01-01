@@ -1,0 +1,105 @@
+# Personal Academy. The two APIs alone share the retrieval network.
+name: sk069g
+services:
+  knowledge-api:
+    image: senseiknowledge:sk069e-demo
+    environment:
+      SK_DB_HOST: knowledge-db
+      SK_DB_NAME: skdemo
+      SK_DB_USER: skdemo
+      SK_DB_PASSWORD: ${PILOT_DEMO_PASSWORD:?Run scripts/pilot_sk069g.py}
+      PGOPTIONS: "-c default_transaction_read_only=on"
+      SK_READ_TOKEN: ${PILOT_READ_TOKEN:?Run scripts/pilot_sk069g.py}
+      SK_SEARCH_MODE: lexical
+    networks: [demo, retrieval]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8091/health/ready', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: chess
+      POSTGRES_DB: chesssensei
+      POSTGRES_PASSWORD: ${PILOT_GAME_PASSWORD:?Run scripts/pilot_sk069g.py}
+    volumes: [chessdata:/var/lib/postgresql/data]
+    networks: [storage]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "chess", "-d", "chesssensei"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  ollama:
+    image: ollama/ollama:latest
+    environment:
+      OLLAMA_NO_CLOUD: "1"
+      OLLAMA_NOPRUNE: "1"
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+    volumes:
+      - type: volume
+        source: ky_models
+        target: /root/.ollama/models
+        read_only: true
+        volume:
+          subpath: models
+    networks: [ky]
+    mem_limit: 3500m
+    cpus: 6
+    healthcheck:
+      test: ["CMD", "ollama", "show", "qwen3:1.7b"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+
+  backend:
+    image: sk069j-backend:local
+    environment:
+      DATABASE_URL: postgresql+psycopg://chess:${PILOT_GAME_PASSWORD:?Run scripts/pilot_sk069g.py}@db:5432/chesssensei
+      SENSEI_KY_BASE_URL: http://ollama:11434
+      SENSEI_KY_MODEL: qwen3:1.7b
+      SENSEI_KNOWLEDGE_ENABLED: "1"
+      SENSEI_KNOWLEDGE_BASE_URL: http://knowledge-api:8091
+      SENSEI_KNOWLEDGE_TOKEN: ${PILOT_READ_TOKEN:?Run scripts/pilot_sk069g.py}
+      SENSEI_KNOWLEDGE_TIMEOUT_MS: "1200"
+    networks: [app, storage, ky, retrieval]
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 16
+
+  frontend:
+    image: sk069j-frontend:local
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks: [default, app]
+    ports: ["127.0.0.1:8081:80"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/api/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+networks:
+  default: {}
+  app: {internal: true}
+  storage: {internal: true}
+  ky: {internal: true}
+  retrieval: {internal: true}
+  demo:
+    external: true
+    name: ${PILOT_DEMO_NETWORK:?Run scripts/pilot_sk069g.py}
+
+volumes:
+  chessdata: {}
+  ky_models:
+    external: true
+    name: chesssensei_ky_models

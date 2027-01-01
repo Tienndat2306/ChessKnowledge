@@ -1,0 +1,102 @@
+{
+  "run": "3efcf54e10f4f0fe4645852804e71034fbcef2bc96f1507276bff0e3c5d91bc1",
+  "release": "lex-420b3f1dfa274405ae4d43711d1004cc",
+  "arm": "lexical",
+  "regression_only": true,
+  "questions": 60,
+  "positives": 52,
+  "gaps": 8,
+  "answers": 42,
+  "abstentions": 8,
+  "language": 60,
+  "address": 60,
+  "critical": 0,
+  "invalid_citations": 0,
+  "labels": {
+    "supported": 42,
+    "partial": 10,
+    "abstain": 8
+  },
+  "failed": [],
+  "failed_turns": [
+    "shield-en",
+    "shield-vi",
+    "boxed-en",
+    "boxed-vi",
+    "net-en",
+    "net-vi",
+    "blocked-en",
+    "blocked-vi",
+    "guard-last-en",
+    "guard-last-vi"
+  ],
+  "groups": {
+    "tactics": {
+      "turns": 12,
+      "cited": 12,
+      "passed": 8
+    },
+    "puzzles": {
+      "turns": 16,
+      "cited": 16,
+      "passed": 12
+    },
+    "reasoning": {
+      "turns": 10,
+      "cited": 10,
+      "passed": 10
+    },
+    "gaps": {
+      "turns": 8,
+      "gap_without_reference": 8,
+      "passed": 8
+    },
+    "conversation": {
+      "turns": 10,
+      "cited": 10,
+      "passed": 8
+    },
+    "switch": {
+      "turns": 4,
+      "cited": 4,
+      "passed": 4
+    },
+    "implicit_follow_ups": {
+      "turns": 6,
+      "cited": 6,
+      "passed": 4
+    },
+    "standalone_with_target": {
+      "turns": 44,
+      "cited": 44,
+      "passed": 36
+    },
+    "language_changes": {
+      "turns": 2,
+      "cited": 2,
+      "passed": 2
+    }
+  },
+  "decision": "keep_disabled",
+  "passed": 50,
+  "by_language": {
+    "en": {
+      "passed": 25,
+      "total": 30
+    },
+    "vi": {
+      "passed": 25,
+      "total": 30
+    }
+  },
+  "source": "Submitted SK-06.9K candidate review export",
+  "independence_attested": true,
+  "ai_tagged_notes": 32,
+  "reviewer_confirmation": "On 2027-01-01 the reviewer confirmed in chat that they personally read and decided all 60 grades with AI assistance.",
+  "remaining_release_checks": [
+    "release_scope",
+    "owner_decision",
+    "fresh_evaluation"
+  ],
+  "deployment_changed": false
+}

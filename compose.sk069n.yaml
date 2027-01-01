@@ -1,0 +1,118 @@
+# Personal Academy. The two APIs alone share the retrieval network.
+name: sk069n
+services:
+  knowledge-db:
+    image: postgres:16.11-bookworm
+    environment:
+      POSTGRES_DB: senseiknowledge
+      POSTGRES_PASSWORD: ${PILOT_ADMIN_PASSWORD:?Run evaluations.ky_release.pilot_sk069n}
+    volumes: [corpusdata:/var/lib/postgresql/data]
+    networks: [corpus]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "senseiknowledge"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  knowledge-api:
+    image: senseiknowledge:sk069e-demo
+    environment:
+      SK_DB_HOST: knowledge-db
+      SK_DB_NAME: senseiknowledge
+      SK_DB_USER: ky_reader
+      SK_DB_PASSWORD: ${PILOT_READER_PASSWORD:?Run evaluations.ky_release.pilot_sk069n}
+      PGOPTIONS: "-c default_transaction_read_only=on"
+      SK_READ_TOKEN: ${PILOT_READ_TOKEN:?Run evaluations.ky_release.pilot_sk069n}
+      SK_SEARCH_MODE: lexical
+    networks: [corpus, retrieval]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8091/health/ready', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  db:
+    image: postgres:16.11-bookworm
+    environment:
+      POSTGRES_USER: chess
+      POSTGRES_DB: chesssensei
+      POSTGRES_PASSWORD: ${PILOT_GAME_PASSWORD:?Run evaluations.ky_release.pilot_sk069n}
+    volumes: [chessdata:/var/lib/postgresql/data]
+    networks: [storage]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "chess", "-d", "chesssensei"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  ollama:
+    image: ollama/ollama:latest
+    environment:
+      OLLAMA_NO_CLOUD: "1"
+      OLLAMA_NOPRUNE: "1"
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+    volumes:
+      - type: volume
+        source: ky_models
+        target: /root/.ollama/models
+        read_only: true
+        volume:
+          subpath: models
+    networks: [ky]
+    mem_limit: 3500m
+    cpus: 6
+    healthcheck:
+      test: ["CMD", "ollama", "show", "qwen3:1.7b"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+
+  backend:
+    image: sk069m:regression
+    environment:
+      DATABASE_URL: postgresql+psycopg://chess:${PILOT_GAME_PASSWORD:?Run evaluations.ky_release.pilot_sk069n}@db:5432/chesssensei
+      SENSEI_KY_BASE_URL: http://ollama:11434
+      SENSEI_KY_KEEP_WARM: "1"
+      SENSEI_KY_MODEL: qwen3:1.7b
+      SENSEI_KNOWLEDGE_ENABLED: "1"
+      SENSEI_KNOWLEDGE_BASE_URL: http://knowledge-api:8091
+      SENSEI_KNOWLEDGE_TOKEN: ${PILOT_READ_TOKEN:?Run evaluations.ky_release.pilot_sk069n}
+      SENSEI_KNOWLEDGE_TIMEOUT_MS: "1200"
+    networks: [app, storage, ky, retrieval]
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 16
+
+  frontend:
+    image: sk069j-frontend:local
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks: [default, app]
+    ports: ["127.0.0.1:8081:80"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/api/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+networks:
+  default: {}
+  app: {internal: true}
+  storage: {internal: true}
+  ky: {internal: true}
+  retrieval: {internal: true}
+  corpus: {internal: true}
+
+volumes:
+  chessdata: {}
+  corpusdata: {}
+  ky_models:
+    external: true
+    name: chesssensei_ky_models

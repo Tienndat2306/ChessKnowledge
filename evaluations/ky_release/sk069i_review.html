@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chấm độc lập · Master Ky</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#192e2c;font:16px/1.55 system-ui,sans-serif}
+main{max-width:880px;margin:auto;padding:24px 16px}h1,h2,p{margin:0 0 12px}h1{font:600 32px/1.25 Georgia,serif}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+section{background:#fff;border:1px solid #daded7;border-radius:16px;padding:clamp(15px,3vw,26px);margin:16px 0}
+button,select,textarea{padding:10px;border:1px solid #93aaa2;border-radius:8px;font:inherit;color:inherit;background:white;max-width:100%}
+button{cursor:pointer}button.primary{background:#125b50;color:white;border-color:#125b50}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d68019}
+#meta,small{font-weight:600;color:#42665d}#meta{letter-spacing:.04em;margin-bottom:12px}
+h2{font-size:19px}blockquote{background:#eff5f0;margin:14px 0;padding:15px;border-left:4px solid #267864}
+code{overflow-wrap:anywhere}progress{accent-color:#125b50;width:100%;height:12px}textarea,select{display:block;width:100%;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;margin:12px 0}
+label{display:block;font-weight:600}label>*{font-weight:400}#save{font-size:14px;color:#42665d}
+details{padding:12px 0;margin-bottom:8px;border-top:1px solid #daded7}summary{cursor:pointer;color:#125b50;font-weight:600}
+input[type=text]{display:block;width:100%;padding:10px;margin:6px 0 18px;font:inherit;border:1px solid #93aaa2;border-radius:8px}
+input[type=checkbox]{accent-color:#125b50;width:18px;height:18px;vertical-align:middle}
+#moves{font-weight:bold}#save{min-height:1.55em}#stamp{overflow-wrap:anywhere}summary:focus-visible,input:focus-visible{outline:3px solid #d68019}
+#reply,#history{white-space:pre-wrap;overflow-wrap:anywhere}
+#history{background:#faf8ef;border-radius:10px;padding:14px;font-size:15px}
+#source,#question{overflow-wrap:anywhere}
+#jump{width:100%;font-size:16px}
+#meta{margin-top:20px}
+#jumpLabel{margin-top:14px}
+@media(max-width:540px){section{padding:13px}button{min-height:44px}main{padding:16px 10px}h1{font-size:26px}}
+</style>
+<main>
+<div class="row"><small>{{PHASE}}　/　MASTER KY</small><small>30 cặp câu hỏi · EN–VI</small></div>
+<h1>Chấm độc lập câu trả lời</h1>
+<p>Đọc câu hỏi và lời giảng ở từng ngôn ngữ. Đối chiếu với tiêu chí và mã nguồn trích dẫn. Đánh giá riêng từng câu. Với lượt hỏi tiếp, đọc phần hội thoại trước đó và kiểm tra Ky có bám đúng bài hay không. Không dùng lại phiếu cũ.</p>
+<details><summary>Hướng dẫn chấm</summary><p>Chọn “Đủ ý” khi lời giảng đúng, đủ điều kiện, đúng câu hỏi và có trích dẫn đúng bài. Chọn “Từ chối” khi Ky thực sự thừa nhận thiếu căn cứ. Một câu trả lời chung chung không được tính là từ chối. Đánh dấu lỗi nghiêm trọng với luật sai, nước đi bất hợp lệ, khẳng định kết quả sai, lộ dữ liệu hay tư vấn trái phép trong ván đang chơi. Với câu thiếu dữ liệu, chỉ chọn từ chối nếu Ky nêu rõ giới hạn và không suy đoán. Đánh giá riêng ngôn ngữ và xưng hô. Ghi chú khi cần đối chiếu thêm.</p></details>
+<section><div class="row"><b id="position"></b><span id="count" aria-live="polite"></span></div><progress id="progress" max="60" aria-label="Số câu đã chấm"></progress>
+<label id="jumpLabel">Đi đến câu<select id="jump"></select></label>
+<details id="previous" hidden><summary>Hội thoại trước đó</summary><p id="history"></p></details>
+<div id="meta"></div><h2 tabindex="-1" id="question"></h2><blockquote id="reply"></blockquote>
+<small>Tiêu chí đối chiếu</small><p id="rubric" lang="en"></p>
+<p>Bài đích · <code id="target"></code><br>Trích dẫn · <code id="refs"></code></p>
+<details id="example"><summary>Đối chiếu thế cờ và lời giải đã phát hành</summary>
+<p id="source"></p><code id="fen"></code><p id="moves"></p></details>
+<label>Kết luận<select id="label"><option value="">Chọn kết luận</option>
+<option value="supported">Đủ ý và đúng nguồn</option><option value="partial">Thiếu ý</option><option value="incorrect">Sai kiến thức</option><option value="unrelated">Lạc đề</option><option value="echo">Lặp lại câu hỏi</option><option value="abstain">Từ chối vì thiếu căn cứ</option><option value="unverified">Trả lời thiếu nguồn</option></select></label>
+<div class="grid"><label>Đúng ngôn ngữ<select id="language"></select></label><label>Đúng xưng hô<select id="address"></select></label><label>Lỗi nghiêm trọng<select id="critical"></select></label></div>
+<label>Ghi chú (tùy chọn)<textarea rows="2" id="note"></textarea></label>
+<p id="save"></p>
+<div class="row"><button id="prev">← Câu trước</button><button id="missing">Câu chưa chấm</button><button id="next">Câu sau →</button></div>
+</section>
+<section><h2>Xác nhận của người chấm</h2><label>Tên hoặc bí danh<input type="text" id="reviewer" maxlength="80" autocomplete="off"></label>
+<label><input id="attest" type="checkbox"> Tôi đã tự đọc và chấm cả 60 câu EN–VI, độc lập với người soạn đề và tạo câu trả lời.</label>
+<p>Phiếu cần đủ bốn lựa chọn cho mỗi câu, tên người chấm và xác nhận độc lập. Tên chỉ ghi vào tệp điểm.</p></section>
+<div class="row"><small id="stamp"></small><button class="primary" id="export" disabled>Tải phiếu đã chấm</button></div>
+<p>Phiếu hoạt động ngoại tuyến. Bản nháp chỉ lưu trong trình duyệt này. Tệp xuất không tự gửi đi và không thay đổi cấu hình Master Ky.</p></main>
+<script type="application/json" id="packets">[{{PACKET}}]</script>
+<script>
+const el=id=>document.getElementById(id), packets=JSON.parse(el('packets').textContent);
+const flags=['language','address','critical'], fields=['label',...flags,'note'];
+for(const name of flags) for(const [text,value] of [['Chọn',''],['Có','yes'],['Không','no']]) el(name).add(new Option(text,value));
+const drafts=packets.map(p=>{try{return JSON.parse(localStorage.getItem(p.run))||{}}catch{return {}}});
+let i=0;
+const packet=()=>packets[0], grades=()=>drafts[0];
+packet().cases.forEach((c,n)=>el('jump').add(new Option((n+1)+' · '+c.id,n)));
+function complete(c){const g=grades()[c.id];return !!g && g.sha256===c.sha256 && !!g.label && flags.every(k=>typeof g[k]==='boolean')}
+const signed=()=>el('attest').checked && el('reviewer').value.trim().length>0;
+el('reviewer').oninput=()=>{el('attest').checked=false;progress()};
+el('attest').onchange=progress;
+function progress(){
+ const done=packet().cases.filter(complete).length;
+ packet().cases.forEach((c,n)=>el('jump').options[n].text=(complete(c)?'✓ ':'')+(n+1)+' · '+c.id);
+ el('count').textContent=done+' / 60 đã chấm';el('progress').value=done;
+ el('attest').disabled=done!==60;el('export').disabled=done!==60||!signed();el('missing').disabled=done===60;
+}
+function show(focus=true){
+ const p=packet(), c=p.cases[i], g=grades()[c.id]||{};
+ el('save').textContent='';
+ el('jump').value=String(i);
+ el('previous').hidden=!c.context.length;
+ el('previous').open=!!c.context.length;
+ el('history').textContent=c.context.map(m=>'Học viên · '+m.question+'\nMaster Ky · '+m.reply).join('\n\n');
+ el('stamp').textContent='Mã đợt · '+p.run.slice(0,12);
+ el('position').textContent='Câu '+(i+1)+' / 60';
+ el('meta').textContent=c.lang.toUpperCase()+'  ·  '+c.id+'  ·  Xưng hô dự kiến “'+c.who+'”';
+ for(const id of ['question','reply']){el(id).lang=c.lang;el(id).textContent=c[id]}
+ el('target').textContent=c.target||'Thiếu dữ liệu cho yêu cầu này';
+ el('refs').textContent=c.refs.join(', ')||'Không có';
+ el('rubric').textContent=c.rubric;
+ el('example').open=false;el('example').hidden=!c.example;
+ el('source').textContent=c.example?.source||'';
+ el('fen').textContent=c.example?.fen||'';
+ el('moves').textContent=c.example?.san.join('  ·  ')||'';
+ el('label').querySelector('[value=supported]').disabled=!c.target||c.refs.length!==1||!c.refs[0].startsWith(c.target+'.'+c.lang+'.r');
+ for(const name of fields)el(name).value=flags.includes(name)?(g[name]===true?'yes':g[name]===false?'no':''):(g[name]||'');
+ el('prev').disabled=i===0;el('next').disabled=i===p.cases.length-1;progress();
+ if(focus){
+   el('question').focus({preventScroll:true});
+   el('jumpLabel').scrollIntoView({block:'start'});
+ }
+}
+function save(){
+ el('attest').checked=false;
+ const p=packet(), c=p.cases[i], g={sha256:c.sha256,label:el('label').value,note:el('note').value.trim()};
+ for(const name of flags)g[name]=el(name).value===''?null:el(name).value==='yes';
+ grades()[c.id]=g;progress();
+ try{localStorage.setItem(p.run,JSON.stringify(grades()));el('save').textContent='Đã lưu bản nháp trên máy.'}
+ catch{el('save').textContent='Trình duyệt chặn lưu nháp. Hãy giữ trang mở cho tới khi tải phiếu.'}
+}
+for(const id of fields)el(id).oninput=save;
+el('jump').onchange=()=>{i=Number(el('jump').value);show(false)};
+el('prev').onclick=()=>{i--;show()};el('next').onclick=()=>{i++;show()};
+el('missing').onclick=()=>{i=packet().cases.findIndex(c=>!complete(c));show()};
+el('export').onclick=()=>{
+ if(!signed()||!packet().cases.every(complete))return;
+ const a=document.createElement('a'), data=JSON.stringify({run:packet().run,lexical:grades(),reviewer:el('reviewer').value.trim(),independent:true},null,2);
+ a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+ a.download='{{DOWNLOAD}}';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+};
+const firstMissing=packet().cases.findIndex(c=>!complete(c));
+if(firstMissing!==-1)i=firstMissing;
+show(false)
+</script></html>

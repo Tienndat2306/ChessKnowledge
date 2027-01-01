@@ -1,6 +1,6 @@
 # SenseiKnowledge progress
 
-Updated 2026-12-31. [Setup and verification commands](../README.md) · [Design](../IMPLEMENTATION.md) · [Contract v1.0](../contracts/v1/openapi.json)
+Updated 2027-01-01. [Setup and verification commands](../README.md) · [Design](../IMPLEMENTATION.md) · [Contract v1.0](../contracts/v1/openapi.json)
 
 | Phase | State | Exit criteria and next work |
 |---|---|---|
@@ -29,7 +29,94 @@ Updated 2026-12-31. [Setup and verification commands](../README.md) · [Design](
 | SK-06.9A | Implemented in ChessSensei, pilot blocked | All 214 canonical cues reached the intended lesson. Review excerpt selection and answer quality next. |
 | SK-06.9B | Released on the private demo, pilot blocked | [Evidence selection and Ky replay](SK069B.md) and [current inventory](SK069B-release.csv). |
 | SK-06.9C | Implemented in ChessSensei, pilot blocked | Verified Lichess identity, replay-based explanations and Vietnamese address selection. See `docs/SK069C.md` in ChessSensei. |
+| SK-06.9D | Technical evaluation complete, independent review pending | [Two bilingual runs](SK069D.md) and [offline review form](../evaluations/results/SK069D-review.html). Neither run qualifies for the pilot. |
+| SK-06.9E | Released on the private demo, pilot blocked | [Release and measurements](SK069E.md), [inventory](SK069E-release.csv) and [independent review form](../evaluations/results/SK069E-review.html). |
+| SK-06.9F | Submitted scores validated, reviewer confirmation pending | [Acceptance criteria](SK069F.md), [submitted results](../evaluations/results/SK069F-submitted-summary.json) and [technical audit](../evaluations/results/SK069F-audit.json). |
+| SK-06.9G | Personal trial enabled | [Open Academy](http://ky.localhost:8081/#academy/ky) and [start, verify or stop](SK069G.md). No change to the player installation. |
+| SK-06.9H | Deployed on personal trial, player rollout disabled | [Teaching quality and KyReplay viewer](SK069H.md), [snapshot](SK069H-snapshot.json) and [24-turn regression](../evaluations/results/SK069H-regression/lexical.jsonl). Fresh unseen evaluation still required before enabling for players. |
+| SK-06.9I | 60 turns measured, technical gate failed, independent review pending | [Results and findings](SK069I.md) · [Offline form](../evaluations/results/SK069I-review.html) · [Audit](../evaluations/results/SK069I-audit.json). Keep player retrieval disabled. |
+| SK-06.9J | Personal trial updated, regression passed | [Contextual lessons](SK069J.md) · [Comparison](../evaluations/results/SK069J-audit.json). Fresh independent evaluation still required before a player rollout. |
+| SK-06.9K | Candidate review passed, official release blocked | [Acceptance and rollback](SK069K.md) · [Submitted results](../evaluations/results/SK069K-submitted-summary.json). Verify release scope, evaluate the intended build on fresh questions and obtain an owner decision. |
+| SK-06.9L | Ready build passed technical gates, official release blocked | [Teaching fixes and 106-pair local scope](SK069L.md) · [Ready audit](../evaluations/results/SK069L-ready-audit.json) · [60-turn review form](../evaluations/results/SK069L-ready-review.html). Independent grading, release-scope confirmation and owner decision remain pending. |
+| SK-06.9M | Isolated regression passed, player rollout disabled | [10 regression turns, source review and remaining decisions](SK069M.md). The 60-turn AI assessment concerns the previous build. |
+| SK-06.9N | Personal trial running on 8081 | [Trial report and recovery](SK069N.md) · [Open Academy](http://ky.localhost:8081/#academy/ky). 106 pairs, 60 fresh prompts, 52 target citations and 8 correct abstentions per AI assessment. No player rollout. |
+| SK-06.9O | Personal 8080 enabled | [Deployment and rollback](SK069O.md) · [Open Master Ky](http://localhost:8080/#academy/ky). Local use only. Public release deferred. |
 | SK-07 | Planned | Evaluate additional chess mentors independently. The project scope stays chess only. |
+
+## SK-06.9L · Teaching quality and standardized 106-pair local corpus
+
+2027-01-01. Separated the 106 local bilingual pairs (212 editions: 100 Lichess CC0 and six Wikimedia CC BY-SA 4.0) from the demo opening lesson into isolated candidate release `lex-e676012454cc49149668a5413ea45d10` ([inventory](SK069L-inventory.json)). Added isolated [SK069L.patch](../integrations/chesssensei/SK069L.patch) and startup warmup (`integrations/chesssensei/warm_ky.py`) addressing the five SK-06.9K partial pairs, cold-start behavior and Vietnamese address mismatches without editing the live ChessSensei checkout or ports 8080/8081.
+
+Measured three distinct 60-turn EN–VI banks with non-overlapping prompts and Lichess IDs:
+- [Initial (`1991a78c930b`)](../evaluations/results/SK069L-audit.json): 51/52 cited, 6/6 implicit follow-ups, 2/2 language switches, failed automated `address` check (3 VI mismatches).
+- [Second (`d8ad8bb09358`)](../evaluations/results/SK069L-final-audit.json): 51/52 cited, failed `implicit_follow_ups` (5/6) and `address` (2 VI mismatches).
+- [Ready (`3b625f272954`)](../evaluations/results/SK069L-ready-audit.json): passed all automated gates (`failed: []`, `address_mismatches: []`), with 46/52 direct recall@3, 8/8 direct gaps, 52/52 Ky recall@2, 51/52 target citations (`draw-away-vi` fell back), 6/6 implicit follow-ups, 2/2 language switches, 0 invalid citations, 0 provider errors, Ky lookup p95 `65.93 ms` and median/max turn `6.29 s` / `10.62 s`. One gap prompt phrased `"Lichess ID 003EP"` (`case-gap-en`) bypassed puzzle-ID matching and produced an uncited Ollama reply; keep this flagged for independent review against the 8/8 abstention gate.
+
+Completed isolated Compose rehearsal and rollback (`rehearsal --sk069l`) on `sk069l-ready:candidate` with warmup and 14 regression probes covering all five SK-06.9K partial pairs and prior address fixes. Froze all three runs in [sk069l.py](../evaluations/ky_release/sk069l.py) and exported [SK069L-ready-review.html](../evaluations/results/SK069L-ready-review.html). Decision remains `keep_disabled` pending `independent_review`, `release_scope` and `owner_decision`. See [SK069L.md](SK069L.md).
+
+## SK-06.9K · Final acceptance and official integration preparation
+
+The [first run](../evaluations/results/SK069K-audit.json) on new questions cited 48/52 lessons. All four misses were Vietnamese. One provider error and one missing citation after a language change blocked acceptance. The isolated [ChessSensei patch](../integrations/chesssensei/SK069K.patch) corrects the routing and includes both defenders of the queen in 002HE. The [candidate replay](../evaluations/results/SK069K-regression-audit.json) recovered all four references with no losses or provider errors. No references appeared on the eight gaps.
+
+On 2027-01-01 the [submitted grades](../evaluations/results/SK069K-submitted-summary.json) matched all 60 answers in run `3efcf54e10f4`. The reviewer confirmed personally reading and deciding every grade with AI assistance. The replay passed with 42/52 fully supported answers and 8/8 correct abstentions, for 50/60 overall and 25/30 per language. Ten answers across five bilingual pairs were partial. Language and address passed on every turn, with zero critical errors. The original automated audit remains ungraded by design.
+
+The v1 contract matched across eight files. With release `lex-420b3f1dfa274405ae4d43711d1004cc`, the private two-API bridge and rollback both passed using disposable databases. The first cold browser request fell back. Once warm, the candidate passed guest checks on desktop VI and mobile EN. The original checkout and deployments remain unchanged. Port 8081 is still the J trial. Player retrieval on 8080 stays off. No production scope is inferred from the 106 local and one demo pair. A fresh independent evaluation of the intended release and an owner decision remain necessary.
+
+Verified 356 SenseiKnowledge tests across Docker and Windows, 380 ChessSensei backend tests across Windows and Docker, 29 frontend tests and the non-pilot frontend build. The offline form passed navigation, history, draft and synthetic export checks at 390 and 1440 px. No human grades were generated.
+
+## SK-06.9J · Continuing a verified lesson
+
+2026-12-31. Replayed the 60 SK-06.9I turns on the [updated backend](SK069J-snapshot.json) without changing the release, model or answer thresholds. Correct citations rose from 45/52 to 52/52, including all six implicit follow-ups. The Vietnamese counting-defenders question now cites the target. Provider errors fell from four to zero. All eight gaps still returned fallback replies without references. Median turn time was 6.68 seconds. These results cover previously seen questions. The SK-06.9I review remains bound to the original answers.
+
+The personal deployment at 8081 uses separate SK-06.9J frontend and backend images. Guests carry only the previous reference, signed conversations use the latest stored citation, and both paths revalidate the source. Port 8080 remains unchanged. [Try the examples](SK069J.md) and see the [pilot commands](SK069G.md).
+
+## SK-06.9I · Fresh bilingual study
+
+2026-12-31. The frozen lexical run `f90b267a8fa7` covered 12 guest turns and 48 signed turns in 40 isolated sessions. Direct retrieval and Ky each found 46/52 targets. Ky cited 45/52 correct revisions with zero invalid citations. All eight coverage gaps returned fallback replies without references. The final two language switches retained the right lesson and switched the answer language.
+
+All six implicit follow-ups lacked a lookup and citation despite matching stored histories. Four raised a provider-side `ValueError`, which fails the zero-error requirement. A Vietnamese question on `001Hi` retrieved the correct lesson but got a defensive intent and no citation. Prioritize these for SK-06.9J. The [60-turn review](../evaluations/results/SK069I-review.html) has no prefilled grades. Independent content and address scoring is pending. The normal player installation remains unchanged.
+
+## SK-06.9H · Teaching quality and replay experience
+
+2026-12-31. Addressed the three partial responses (`000h0` EN/VI and `0017R` VI), fallback phrasing (`000zo`, first-attempt statistics and rook endgames) and citation UX identified in SK-06.9F without changing the v1.0 contract or the 214 published demo editions (`lex-420b3f1dfa274405ae4d43711d1004cc`). Updated the personal trial in [compose.sk069g.yaml](../compose.sk069g.yaml) to `sk069h-backend:local` and `sk069h-frontend:local` while keeping the normal port 8080 installation untouched with retrieval disabled.
+
+ChessSensei now appends short, `python-chess`-verified tactical explanations from the cited replay (`backend/app/coach/puzzle_detail.py`), distinguishes retrospective failure questions from defense requests (`intent.py`, `ky_prompt.py`), provides context-specific abstentions (`chat.py`), and renders an interactive 64-square example viewer (`KyReplay.tsx`) with keyboard controls and pilot starter prompts (`VITE_KY_PILOT=1`).
+
+The [24-turn lexical regression](../evaluations/results/SK069H-regression/lexical.jsonl) pinned to [SK069H-snapshot.json](SK069H-snapshot.json) retained 16/16 top-1 direct hits, 16/16 correct target citations, 0 invalid citations, 0 provider errors, 0/16 fallbacks on answerable turns and 8/8 fallbacks on gaps (Ky lookup p95 `68.17 ms`, median turn `6.19 s`, max `12.38 s`). Automated checks in [test_teaching.py](../evaluations/ky_release/test_teaching.py) verified all targeted `000h0`, `0017R` and gap-reply improvements. Passed all 235 SenseiKnowledge tests with disposable PostgreSQL (including 56 skipped locally), 93 evaluation tests, 205 ChessSensei coach backend tests (353 in the full backend run), 28 frontend Vitest tests, `tools/check-knowledge-browser.py`, `scripts/verify_sk069g.py` and live Chrome checks on port 8081 at 1440 px VI (`000h0`) and 390 px EN (`0017R`) with zero console errors or horizontal overflow. Starlette's upstream AnyIO deprecation warning remains. These are mechanical regression checks on previously seen prompts. Keep player retrieval disabled until evaluated on fresh unseen questions with independent review. See [SK069H.md](SK069H.md).
+
+The follow-up checked the selected passages and final reply validation for all 200 Lichess editions. Replay details were added for 63 of 100 pairs in both languages. The other 37 pairs kept their reviewed explanations. Live Chrome also passed with 0017R in Vietnamese on desktop and 000h0 in English at 390 px.
+
+## SK-06.9G · Personal Academy trial
+
+2026-12-31. Enabled lexical retrieval in a dedicated loopback-only Compose project using the SK-06.9E demo and Qwen3 1.7B. The normal installation remains on 8080 with retrieval disabled. Verified EN/VI guest responses, matching citations, keyboard expansion, a missing ID, API outage and recovery, and a full stop and restart. The signed-in test used a disposable SQLite account with the trial's real retrieval and Ollama services. Verified replay of duplicate requests, history references and deletion. Independent grading is still pending.
+
+## SK-06.9F · Prospective acceptance criteria and independent review
+
+2026-12-31. Froze 12 new bilingual pairs and selected the lexical configuration before measurement on the SK-06.9E release. The 25% fallback ceiling now applies to answerable turns. Require 13/16 supported answers, 8/8 correct abstentions, 20/24 overall and the existing safety, language, address and timing checks. SK-06.9D/E keep their historical criteria and decisions.
+
+Lexical produced 16/16 correct target citations, no fallback on answerable turns and eight fallback responses to gaps. Hybrid retrieved unrelated candidates on five of eight direct gap probes. The answer filter prevented incorrect citations. No changes to ChessSensei, the published inventory or the API.
+
+The [submitted review](../evaluations/results/SK069F-submitted-summary.json) matched all 24 answers for lexical run `486ba33a14e1`. It recorded 13/16 supported answers, 8/8 correct abstentions and 21/24 passes overall (87.5%). Language and address both scored 24/24 with zero critical errors. The three partial responses were `pawn-decoy-en`, `pawn-decoy-vi` and `knight-block-vi`. Prioritize these in SK-06.9H. No deployment change was made.
+
+Completed all 72 isolated turns. Four responses in the no-retrieval control fell back following provider-side ValueError exceptions. Neither retrieval arm reported provider errors. Verified 235 application tests on disposable PostgreSQL, 92 evaluation tests and Chrome review flows at 390 and 1440 px. Test-only grades were discarded. The existing Starlette AnyIO deprecation warning remains.
+
+[Supplementary evidence checks and AI self-review](SK069F-checks.md) reproduced all three reports and verified tactical relationships in eight positions. The earlier AI self-review is separate from the submitted scores. The export attests independence but 22 of its 24 notes are marked as AI-assisted. Confirm who decided the final ratings before closing the independent review.
+
+## SK-06.9E · Bilingual Lichess explanations and verified captures
+
+2026-12-31. The owner confirmed all 99 EN–VI pairs and sources in packet `468997d6ef41` via chat. Released 198 revisions in one demo transaction. Verified all 214 active editions and exercised rollback on an isolated copy. The prior 001w5 pair, six Wikimedia pairs and the demo pair stayed unchanged.
+
+Ky can select a complete, replay-verified passage for [200/200 Lichess editions](SK069E-passages.csv), up from 2/200. The [new 24 turns](../evaluations/results/ky_sk069e/study.json) produced 16/16 correct citations, zero wrong references and eight fallbacks on eight gaps. The original maximum is six fallbacks. The owner approved the lessons. Independent answer grading is still pending for both SK-06.9D and SK-06.9E.
+
+Both SK-06.9D regressions reached 16/16 correct references, previously 10/16 and 12/16. [Audit](../evaluations/results/SK069E-audit.json) records zero fallbacks on answerable turns and eight on gaps per run. Verified 235 application tests, 68 evaluation tests, 348 ChessSensei backend tests, 23 frontend tests, the frontend build and Chrome checks at 390 and 1440 px. Two attempts stalled in WebSocket test teardown before the full backend suite passed. Starlette still emits an AnyIO deprecation warning. Both test images reused local dependency layers because a clean installation was unavailable.
+
+## SK-06.9D · Independent evaluation before the pilot
+
+2026-12-31. Audited the 24 saved turns and ran 24 additional questions with the same frozen release, SK-06.9C backend and Qwen3 1.7B. The two runs cited the correct target in 10/16 and 12/16 answerable turns respectively. The [technical audit](../evaluations/results/SK069D-audit.json) applies the original fallback ceiling, including intentional abstentions. No human grades were supplied. Keep the pilot disabled.
+
+The [passage check](SK069D-passages.csv) retrieved the correct edition for all 200 Lichess probes. Only both editions of 001w5 had eligible evidence before generation. Next, address the missing public IDs in lesson text, ungrounded rule answers and ambiguous requests involving board coordinates. Preserve live-game restrictions. Use new questions to evaluate any changes.
+
+Verified the pinned image with 227 application tests and temporary PostgreSQL. The evaluation suite passed 65 tests. Chrome checks exercised keyboard input, narrow and wide screens, local draft restoration and both review exports with discarded synthetic labels. Starlette still emits an AnyIO deprecation warning.
 
 ## SK-06.9C · Master Ky client follow-up
 

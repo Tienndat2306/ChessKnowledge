@@ -1,0 +1,594 @@
+{
+  "chess.wiki.discovery.en": {
+    "fen": "4k3/5q2/8/8/8/8/4B3/4R2K w - - 0 1",
+    "moves": [
+      "e2c4",
+      "e8d8",
+      "c4f7"
+    ],
+    "source": "Wikibooks contributors, Chess/Tactics. https://en.wikibooks.org/w/index.php?title=Chess/Tactics&oldid=4638049 · EN/VI adaptation with new examples · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "san": [
+      "Bc4+",
+      "Kd8",
+      "Bxf7"
+    ]
+  },
+  "chess.wiki.discovery.vi": {
+    "fen": "4k3/5q2/8/8/8/8/4B3/4R2K w - - 0 1",
+    "moves": [
+      "e2c4",
+      "e8d8",
+      "c4f7"
+    ],
+    "source": "Wikibooks contributors, Chess/Tactics. https://en.wikibooks.org/w/index.php?title=Chess/Tactics&oldid=4638049 · EN/VI adaptation with new examples · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "san": [
+      "Bc4+",
+      "Kd8",
+      "Bxf7"
+    ]
+  },
+  "chess.wiki.fork.en": {
+    "fen": "4k3/8/8/1q1N4/8/8/8/7K w - - 0 1",
+    "moves": [
+      "d5c7",
+      "e8d7",
+      "c7b5"
+    ],
+    "source": "Wikipedia contributors, Fork_(chess). https://en.wikipedia.org/w/index.php?title=Fork_(chess)&oldid=1393693804 · EN/VI adaptation with new examples · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "san": [
+      "Nc7+",
+      "Kd7",
+      "Nxb5"
+    ]
+  },
+  "chess.wiki.fork.vi": {
+    "fen": "4k3/8/8/1q1N4/8/8/8/7K w - - 0 1",
+    "moves": [
+      "d5c7",
+      "e8d7",
+      "c7b5"
+    ],
+    "source": "Wikipedia contributors, Fork_(chess). https://en.wikipedia.org/w/index.php?title=Fork_(chess)&oldid=1393693804 · EN/VI adaptation with new examples · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "san": [
+      "Nc7+",
+      "Kd7",
+      "Nxb5"
+    ]
+  },
+  "chess.wiki.pin.en": {
+    "fen": "4k3/4n3/8/8/8/8/8/R6K w - - 0 1",
+    "moves": [
+      "a1e1"
+    ],
+    "source": "Wikipedia contributors, Pin_(chess). https://en.wikipedia.org/w/index.php?title=Pin_(chess)&oldid=1356335559 · EN/VI adaptation with new examples · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "san": [
+      "Re1"
+    ]
+  },
+  "chess.wiki.pin.vi": {
+    "fen": "4k3/4n3/8/8/8/8/8/R6K w - - 0 1",
+    "moves": [
+      "a1e1"
+    ],
+    "source": "Wikipedia contributors, Pin_(chess). https://en.wikipedia.org/w/index.php?title=Pin_(chess)&oldid=1356335559 · EN/VI adaptation with new examples · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "san": [
+      "Re1"
+    ]
+  },
+  "chess.wiki.skewer.en": {
+    "fen": "4q3/8/8/4k3/8/8/8/R6K w - - 0 1",
+    "moves": [
+      "a1e1",
+      "e5d5",
+      "e1e8"
+    ],
+    "source": "Wikibooks contributors, Chess/Tactics. https://en.wikibooks.org/w/index.php?title=Chess/Tactics&oldid=4638049 · EN/VI adaptation with new examples · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "san": [
+      "Re1+",
+      "Kd5",
+      "Rxe8"
+    ]
+  },
+  "chess.wiki.skewer.vi": {
+    "fen": "4q3/8/8/4k3/8/8/8/R6K w - - 0 1",
+    "moves": [
+      "a1e1",
+      "e5d5",
+      "e1e8"
+    ],
+    "source": "Wikibooks contributors, Chess/Tactics. https://en.wikibooks.org/w/index.php?title=Chess/Tactics&oldid=4638049 · EN/VI adaptation with new examples · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "san": [
+      "Re1+",
+      "Kd5",
+      "Rxe8"
+    ]
+  },
+  "chess.wiki.smothered.en": {
+    "fen": "6rk/6pp/7N/8/8/8/8/7K w - - 0 1",
+    "moves": [
+      "h6f7"
+    ],
+    "source": "Wikibooks contributors, Chess/Tactics. https://en.wikibooks.org/w/index.php?title=Chess/Tactics&oldid=4638049 · EN/VI adaptation with new examples · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "san": [
+      "Nf7#"
+    ]
+  },
+  "chess.wiki.smothered.vi": {
+    "fen": "6rk/6pp/7N/8/8/8/8/7K w - - 0 1",
+    "moves": [
+      "h6f7"
+    ],
+    "source": "Wikibooks contributors, Chess/Tactics. https://en.wikibooks.org/w/index.php?title=Chess/Tactics&oldid=4638049 · EN/VI adaptation with new examples · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "san": [
+      "Nf7#"
+    ]
+  },
+  "chess.wiki.zwischenzug.en": {
+    "fen": "6k1/8/8/8/3q4/8/8/3QR2K w - - 0 1",
+    "moves": [
+      "e1e8",
+      "g8h7",
+      "d1d4"
+    ],
+    "source": "Wikibooks contributors, Chess/Tactics. https://en.wikibooks.org/w/index.php?title=Chess/Tactics&oldid=4638049 · EN/VI adaptation with new examples · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "san": [
+      "Re8+",
+      "Kh7",
+      "Qxd4"
+    ]
+  },
+  "chess.wiki.zwischenzug.vi": {
+    "fen": "6k1/8/8/8/3q4/8/8/3QR2K w - - 0 1",
+    "moves": [
+      "e1e8",
+      "g8h7",
+      "d1d4"
+    ],
+    "source": "Wikibooks contributors, Chess/Tactics. https://en.wikibooks.org/w/index.php?title=Chess/Tactics&oldid=4638049 · EN/VI adaptation with new examples · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "san": [
+      "Re8+",
+      "Kh7",
+      "Qxd4"
+    ]
+  },
+  "lichess.puzzle.3030324c57.en": {
+    "fen": "3r1rk1/1b3pp1/3p4/p3nPPQ/4P3/3q1BN1/8/2R2RK1 w - - 2 29",
+    "moves": [
+      "f5f6",
+      "e5f3",
+      "f1f3"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "f6",
+      "Nxf3+",
+      "Rxf3"
+    ]
+  },
+  "lichess.puzzle.3030324c57.vi": {
+    "fen": "3r1rk1/1b3pp1/3p4/p3nPPQ/4P3/3q1BN1/8/2R2RK1 w - - 2 29",
+    "moves": [
+      "f5f6",
+      "e5f3",
+      "f1f3"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "f6",
+      "Nxf3+",
+      "Rxf3"
+    ]
+  },
+  "lichess.puzzle.3030324d6d.en": {
+    "fen": "rn1qrk2/ppp3pQ/3p1pP1/3Pp3/2P1P3/8/PP3PP1/R1B1K3 w Q - 3 17",
+    "moves": [
+      "h7h8",
+      "f8e7",
+      "h8g7"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "Qh8+",
+      "Ke7",
+      "Qxg7#"
+    ]
+  },
+  "lichess.puzzle.3030324d6d.vi": {
+    "fen": "rn1qrk2/ppp3pQ/3p1pP1/3Pp3/2P1P3/8/PP3PP1/R1B1K3 w Q - 3 17",
+    "moves": [
+      "h7h8",
+      "f8e7",
+      "h8g7"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "Qh8+",
+      "Ke7",
+      "Qxg7#"
+    ]
+  },
+  "lichess.puzzle.3030324f37.en": {
+    "fen": "r3qrk1/2p2pp1/p2bpn1p/2ppN3/3P1Pb1/1PP1P1B1/P2N2PP/R2Q1RK1 w - - 1 15",
+    "moves": [
+      "e5g4",
+      "f6g4",
+      "d1g4"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "Nxg4",
+      "Nxg4",
+      "Qxg4"
+    ]
+  },
+  "lichess.puzzle.3030324f37.vi": {
+    "fen": "r3qrk1/2p2pp1/p2bpn1p/2ppN3/3P1Pb1/1PP1P1B1/P2N2PP/R2Q1RK1 w - - 1 15",
+    "moves": [
+      "e5g4",
+      "f6g4",
+      "d1g4"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "Nxg4",
+      "Nxg4",
+      "Qxg4"
+    ]
+  },
+  "lichess.puzzle.3030325132.en": {
+    "fen": "7k/p4R1p/3p3B/2pN1n2/2PbB1b1/3P2P1/P3r3/5R1K b - - 0 28",
+    "moves": [
+      "f5g3"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "Nxg3#"
+    ]
+  },
+  "lichess.puzzle.3030325132.vi": {
+    "fen": "7k/p4R1p/3p3B/2pN1n2/2PbB1b1/3P2P1/P3r3/5R1K b - - 0 28",
+    "moves": [
+      "f5g3"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "Nxg3#"
+    ]
+  },
+  "lichess.puzzle.3030325561.en": {
+    "fen": "r4rk1/pp3ppp/3p1q2/P1P1p3/2B5/2B2n2/2P2P1P/R2Q1R1K b - - 1 16",
+    "moves": [
+      "f6f4",
+      "d1f3",
+      "f4f3"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "Qf4",
+      "Qxf3",
+      "Qxf3+"
+    ]
+  },
+  "lichess.puzzle.3030325561.vi": {
+    "fen": "r4rk1/pp3ppp/3p1q2/P1P1p3/2B5/2B2n2/2P2P1P/R2Q1R1K b - - 1 16",
+    "moves": [
+      "f6f4",
+      "d1f3",
+      "f4f3"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "Qf4",
+      "Qxf3",
+      "Qxf3+"
+    ]
+  },
+  "lichess.puzzle.3030325579.en": {
+    "fen": "8/8/1p6/k7/P7/1KR4r/8/8 b - - 27 64",
+    "moves": [
+      "h3c3",
+      "b3c3",
+      "a5a4",
+      "c3b2",
+      "a4b4"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "Rxc3+",
+      "Kxc3",
+      "Kxa4",
+      "Kb2",
+      "Kb4"
+    ]
+  },
+  "lichess.puzzle.3030325579.vi": {
+    "fen": "8/8/1p6/k7/P7/1KR4r/8/8 b - - 27 64",
+    "moves": [
+      "h3c3",
+      "b3c3",
+      "a5a4",
+      "c3b2",
+      "a4b4"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "Rxc3+",
+      "Kxc3",
+      "Kxa4",
+      "Kb2",
+      "Kb4"
+    ]
+  },
+  "lichess.puzzle.3030325650.en": {
+    "fen": "8/6p1/2B2n2/3b2k1/3B4/6K1/4P3/8 w - - 5 45",
+    "moves": [
+      "d4f6",
+      "g5f5",
+      "c6d5"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "Bxf6+",
+      "Kf5",
+      "Bxd5"
+    ]
+  },
+  "lichess.puzzle.3030325650.vi": {
+    "fen": "8/6p1/2B2n2/3b2k1/3B4/6K1/4P3/8 w - - 5 45",
+    "moves": [
+      "d4f6",
+      "g5f5",
+      "c6d5"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "Bxf6+",
+      "Kf5",
+      "Bxd5"
+    ]
+  },
+  "lichess.puzzle.3030325833.en": {
+    "fen": "6k1/2q2p1p/4pPp1/4P3/p1pP1P2/r1P5/6QP/4B1K1 w - - 0 34",
+    "moves": [
+      "g2a8",
+      "c7b8",
+      "a8b8"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "Qa8+",
+      "Qb8",
+      "Qxb8#"
+    ]
+  },
+  "lichess.puzzle.3030325833.vi": {
+    "fen": "6k1/2q2p1p/4pPp1/4P3/p1pP1P2/r1P5/6QP/4B1K1 w - - 0 34",
+    "moves": [
+      "g2a8",
+      "c7b8",
+      "a8b8"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "Qa8+",
+      "Qb8",
+      "Qxb8#"
+    ]
+  },
+  "lichess.puzzle.303032624b.en": {
+    "fen": "8/7p/4k3/pb1p1pPB/1n1P3P/N1p1P3/4K3/8 w - - 2 43",
+    "moves": [
+      "a3b5",
+      "c3c2",
+      "e2d2"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "Nxb5",
+      "c2",
+      "Kd2"
+    ]
+  },
+  "lichess.puzzle.303032624b.vi": {
+    "fen": "8/7p/4k3/pb1p1pPB/1n1P3P/N1p1P3/4K3/8 w - - 2 43",
+    "moves": [
+      "a3b5",
+      "c3c2",
+      "e2d2"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "Nxb5",
+      "c2",
+      "Kd2"
+    ]
+  },
+  "lichess.puzzle.3030326538.en": {
+    "fen": "3rnrk1/1b3pp1/4pb2/p3q3/1p1N4/3B2R1/PPPQN2P/1K4R1 w - - 2 24",
+    "moves": [
+      "d2h6",
+      "g7g6",
+      "g3h3"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "Qh6",
+      "g6",
+      "Rh3"
+    ]
+  },
+  "lichess.puzzle.3030326538.vi": {
+    "fen": "3rnrk1/1b3pp1/4pb2/p3q3/1p1N4/3B2R1/PPPQN2P/1K4R1 w - - 2 24",
+    "moves": [
+      "d2h6",
+      "g7g6",
+      "g3h3"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "Qh6",
+      "g6",
+      "Rh3"
+    ]
+  },
+  "lichess.puzzle.3030327035.en": {
+    "fen": "r1bqr1k1/pp1nbpp1/2p5/3n2P1/2BP4/P7/1PQNNPP1/R3K2R w KQ - 1 14",
+    "moves": [
+      "c2h7",
+      "g8f8",
+      "h7h8"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "Qh7+",
+      "Kf8",
+      "Qh8#"
+    ]
+  },
+  "lichess.puzzle.3030327035.vi": {
+    "fen": "r1bqr1k1/pp1nbpp1/2p5/3n2P1/2BP4/P7/1PQNNPP1/R3K2R w KQ - 1 14",
+    "moves": [
+      "c2h7",
+      "g8f8",
+      "h7h8"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "Qh7+",
+      "Kf8",
+      "Qh8#"
+    ]
+  },
+  "lichess.puzzle.3030327656.en": {
+    "fen": "8/6k1/1R5p/5p1P/5P1K/6P1/8/r7 b - - 3 58",
+    "moves": [
+      "a1h1"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "Rh1#"
+    ]
+  },
+  "lichess.puzzle.3030327656.vi": {
+    "fen": "8/6k1/1R5p/5p1P/5P1K/6P1/8/r7 b - - 3 58",
+    "moves": [
+      "a1h1"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "Rh1#"
+    ]
+  },
+  "lichess.puzzle.3030327868.en": {
+    "fen": "2nk4/8/2PBp3/1pK1P1p1/1P4Pn/8/8/8 w - - 3 43",
+    "moves": [
+      "c5b5",
+      "h4g2",
+      "b5a6",
+      "g2e3",
+      "a6b7"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "Kxb5",
+      "Ng2",
+      "Ka6",
+      "Ne3",
+      "Kb7"
+    ]
+  },
+  "lichess.puzzle.3030327868.vi": {
+    "fen": "2nk4/8/2PBp3/1pK1P1p1/1P4Pn/8/8/8 w - - 3 43",
+    "moves": [
+      "c5b5",
+      "h4g2",
+      "b5a6",
+      "g2e3",
+      "a6b7"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "Kxb5",
+      "Ng2",
+      "Ka6",
+      "Ne3",
+      "Kb7"
+    ]
+  },
+  "lichess.puzzle.3030334158.en": {
+    "fen": "2r2rk1/5ppp/bq2p3/p2pP1N1/Pb1p2P1/1P2P2P/2QN4/2R1K2R w K - 0 19",
+    "moves": [
+      "c2h7"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "Qxh7#"
+    ]
+  },
+  "lichess.puzzle.3030334158.vi": {
+    "fen": "2r2rk1/5ppp/bq2p3/p2pP1N1/Pb1p2P1/1P2P2P/2QN4/2R1K2R w K - 0 19",
+    "moves": [
+      "c2h7"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "Qxh7#"
+    ]
+  },
+  "lichess.puzzle.3030334a62.en": {
+    "fen": "6k1/Q2bqr1p/2rpp1pR/p7/Pp2P3/1B3P2/1PP3P1/2KR4 b - - 7 22",
+    "moves": [
+      "e7g5",
+      "c1b1",
+      "g5h6"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "Qg5+",
+      "Kb1",
+      "Qxh6"
+    ]
+  },
+  "lichess.puzzle.3030334a62.vi": {
+    "fen": "6k1/Q2bqr1p/2rpp1pR/p7/Pp2P3/1B3P2/1PP3P1/2KR4 b - - 7 22",
+    "moves": [
+      "e7g5",
+      "c1b1",
+      "g5h6"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "Qg5+",
+      "Kb1",
+      "Qxh6"
+    ]
+  },
+  "lichess.puzzle.3030335333.en": {
+    "fen": "1r3k1r/pNqnppb1/6pn/2p3Np/7P/2P2Q2/PP3PP1/R1B1K2R w KQ - 3 16",
+    "moves": [
+      "g5e6",
+      "f8g8",
+      "e6c7"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "Ne6+",
+      "Kg8",
+      "Nxc7"
+    ]
+  },
+  "lichess.puzzle.3030335333.vi": {
+    "fen": "1r3k1r/pNqnppb1/6pn/2p3Np/7P/2P2Q2/PP3PP1/R1B1K2R w KQ - 3 16",
+    "moves": [
+      "g5e6",
+      "f8g8",
+      "e6c7"
+    ],
+    "source": "Lichess Open Database",
+    "san": [
+      "Ne6+",
+      "Kg8",
+      "Nxc7"
+    ]
+  }
+}

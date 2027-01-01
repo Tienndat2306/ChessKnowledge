@@ -77,6 +77,17 @@ Keep bulk data outside Git under `D:\Data_Mining\SenseiKnowledgeData`. Ignore `.
 | SK-06.8A | [Assist bilingual reviewers](docs/SK068A.md). | Show revision-specific suggestions and flag conflicting evidence. Human assessment, approval and publication remain distinct. |
 | SK-06.9A | Route Master Ky topics in ChessSensei. | Test bilingual tactical cues and case-sensitive Lichess IDs against the released lessons. |
 | SK-06.9B | [Select supporting passages in SenseiKnowledge](docs/SK069B.md). | Preserve v1 evidence, review revised explanations and replay the same Ky questions against an isolated copy. |
+| SK-06.9C | Verify Master Ky answers in ChessSensei. | Check puzzle identity, tactical explanations and learner address. |
+| SK-06.9D | [Evaluate unseen bilingual questions](docs/SK069D.md). | Freeze the protocol and results, measure evidence coverage and require independent grading before a live pilot. |
+| SK-06.9E | [Improve Lichess evidence and rule routing](docs/SK069E.md). | Bind bilingual introductions to reviewed revisions, replay the cited line, verify the demo inventory and evaluate both new questions and regressions. Keep player retrieval disabled until independent review and pilot criteria pass. |
+| SK-06.9F | [Freeze separate fallback and abstention criteria](docs/SK069F.md). | Compare three configurations on the same 24 new turns. Require an independent EN–VI review of the preselected lexical configuration and a separate release decision. |
+| SK-06.9G | [Personal Academy trial](docs/SK069G.md). | Owner-requested local evaluation on an isolated port and game database. Keep player retrieval off while independent acceptance is pending. |
+| SK-06.9H | [Improve teaching quality and replay experience](docs/SK069H.md). | Add replay-verified tactical explanations, clearer abstentions and an interactive example viewer on the personal trial. Verify regression prompts and UI; keep player retrieval off until evaluated on fresh questions. |
+| SK-06.9I | [Evaluate Master Ky on fresh questions](docs/SK069I.md). | Freeze 30 bilingual pairs, exercise guest, signed, follow-up and language switch turns, then collect an independent review bound to the replies. Keep the personal trial isolated. |
+| SK-06.9J | [Master Ky follow-up questions](docs/SK069J.md). | Revalidate the previous lesson in the current language, explain verified board relationships and check for lost citations on the 60 prior turns. Keep the personal trial separate. |
+| SK-06.9K | [Final acceptance and ChessSensei integration rehearsal](docs/SK069K.md). | Freeze a new bilingual bank, require all eight linked citations, preserve failures and distinguish regression from fresh independent evaluation. Rehearse the private bridge and rollback before a separate release decision. |
+| SK-06.9L | [Standardize 106-pair local corpus and teaching candidate](docs/SK069L.md). | Exclude demo pairs from the candidate release, fix SK-06.9K partial explanations and cold-start behavior in an isolated patch, rehearse bridge and rollback, and require fresh independent grading before any official rollout. |
+| SK-06.9M | [Repair puzzle routing and teaching details](docs/SK069M.md). | Verify exact case, abstention, counterchecks and tactical explanations in isolation. Keep the release decision separate. |
 | SK-07 | Evaluate additional mentors for chess only. | Each chess mentor passes its own rights, policy, language and quality checks. |
 
 **First coding session.** Complete SK-01 and a failing SK-02 test for the opening example below. Do not change ChessSensei during SK-01. Record the implemented commands, contract version and remaining work in the new repository's `docs/PROGRESS.md` at each handoff.
@@ -396,6 +407,8 @@ Run `python -m pytest -q` in a prepared SenseiKnowledge environment and exercise
 | Knowledge service offline, then restored | Board and other mentors remain usable. Next eligible turn can retrieve without restarting the game. |
 
 Before benchmarking, freeze the query set, expected concepts, language, address, maximum response time and release criteria. Separate development and held-out examples by source game or concept family before creating translations. Keep answer keys, private conversations and test-only variants out of the index and training data. Record corpus ID, model revisions, prompt version, engine settings, hardware and sample size.
+
+For [SK-06.9F](evaluations/ky_release/sk069f.json), report all local or fallback responses and enforce the 25% ceiling on answerable turns only. Require at least 80% fully supported answers among answerable turns and 80% overall. Every gap requires explicit, correct abstention confirmed by an independent reader. Never infer an abstention from the response route. Retain the original denominators and decisions for earlier studies.
 
 Measure retrieval recall at three, wrong-domain hits, supported claims, correct legal examples, address accuracy, fallback rate and median and p95 latency. Compare retrieval off, lexical and hybrid with the same provider and questions. Log counts and durations without private message text. Block release on known data leakage, prohibited live help, unsupported verified solutions or unauthorized game changes.
 

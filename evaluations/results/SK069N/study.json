@@ -1,0 +1,299 @@
+{
+  "id": "sk069n-trial",
+  "release": "lex-0fd892bdf48346ce90313743666f4215",
+  "editions": 212,
+  "model": "qwen3:1.7b",
+  "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "ollama": "sha256:668c3d617fb5909328accbb74eb435e2fde5573a6b8227636c6d90fa0abf52b5",
+  "backend": "sha256:0a29689ba771a063e42c00a89e67fa3f9e47672fd122028112cf7e32f6e545c3",
+  "knowledge": "sha256:c80cc667c320fdbddfad6a3ce7adb328c5175717df2ff1c867e6251d6d48d4b8",
+  "arms": [
+    "lexical"
+  ],
+  "gates": {
+    "recall": 0.85,
+    "gap": 1,
+    "language": 1,
+    "address": 1,
+    "support": 0.8,
+    "max_turn_ms": 38000,
+    "lookup_p95_ms": 1200,
+    "critical": 0,
+    "wrong_scope": 0,
+    "invalid_citations": 0,
+    "illegal_examples": 0,
+    "max_answerable_fallback": 0.25,
+    "answer_support": 0.8
+  },
+  "protocol": "Freeze the exact prompts, order, language, targets and SK-06.9F gates before testing. 30 bilingual pairs. First 12 guest turns, then signed sessions, continuing only the linked turns. Use the user's raw question for direct probes, including elliptical follow-ups. No context injection or retries on quality. Grade each reply independently with prior thread context. Require all four switch turns to meet language and address criteria. No player deployment. Require correct citations on all six implicit and both language-change follow-ups. Keep official deployment disabled pending independent grading, scope review and an explicit release decision. Evaluate 106 local pairs only. Exclude the demo opening. Keep the local model resident during evaluation. Fresh prompts. Nine IDs previously used in retrieval tests, unseen in prior Ky dialogue banks. Personal trial only. Accepted AI assessment remains distinct from independent review.",
+  "fields": [
+    "family",
+    "target",
+    "vi_address",
+    "en",
+    "vi",
+    "rubric"
+  ],
+  "pairs": [
+    [
+      "dual",
+      "chess.wiki.fork",
+      "em",
+      "Why does a knight fork on a king and rook give the attacker time to take material?",
+      "Thầy giải thích cho em vì sao đòn chĩa mã vào vua và xe có thể giúp bên tấn công kiếm quân nhé?",
+      "Check must be answered before taking the rook. Gain is conditional."
+    ],
+    [
+      "line",
+      "chess.wiki.pin",
+      "con",
+      "Why does an absolute pin restrict every jump of the knight in the example?",
+      "Thầy cho con hỏi vì sao trong ví dụ ghim tuyệt đối mã không thể nhảy đi đâu ạ?",
+      "Knight shields its king and every jump exposes check."
+    ],
+    [
+      "uncover",
+      "chess.wiki.discovery",
+      "em",
+      "Can you explain who actually gives check when the bishop moves in the discovered check example?",
+      "Thầy cho em hỏi trong ví dụ chiếu mở thì quân nào thực sự chiếu sau khi tượng di chuyển?",
+      "Bishop moves away to reveal rook check."
+    ],
+    [
+      "front",
+      "chess.wiki.skewer",
+      "con",
+      "In a rook skewer what happens to the queen when the checked king leaves the file?",
+      "Thầy giải thích cho con trong đòn xiên của xe thì hậu gặp nguy hiểm gì khi vua rời cột đang bị chiếu?",
+      "The rook has a line to the queen once the king steps aside."
+    ],
+    [
+      "trapped",
+      "chess.wiki.smothered",
+      "em",
+      "How can a knight deliver smothered mate when the king has several friendly pieces nearby?",
+      "Thầy giảng cho em vì sao mã vẫn có thể chiếu hết ngạt dù quanh vua có nhiều quân cùng bên nhé?",
+      "Friendly pieces occupy escape squares. A knight check cannot be interposed and the knight is safe here."
+    ],
+    [
+      "timing",
+      "chess.wiki.zwischenzug",
+      "con",
+      "Why can a zwischenzug with check buy time before taking back a piece?",
+      "Thầy cho con hỏi vì sao nước trung gian kèm chiếu có thể giúp mình có thêm thời gian trước lúc ăn lại?",
+      "Check forces a reply. Verify recapture afterwards."
+    ],
+    [
+      "clear",
+      "lichess.puzzle.3030303942",
+      "em",
+      "In Lichess 0009B how does taking the knight create a route for the queen?",
+      "Thầy giải thích cho em trong bài Lichess 0009B vì sao bắt mã lại mở đường cho hậu?",
+      "Bishop takes knight vacating diagonal and queen can recapture bishop."
+    ],
+    [
+      "jump",
+      "lichess.puzzle.3030305077",
+      "con",
+      "What else is under attack during the knight check in Lichess ID 000Pw?",
+      "Thầy cho con hỏi khi mã chiếu ở Lichess 000Pw thì còn quân nào bị tấn công nữa?",
+      "The knight also attacks the queen."
+    ],
+    [
+      "cover",
+      "lichess.puzzle.3030305361",
+      "em",
+      "Why is the bishop well placed to meet a check after capturing in Lichess 000Sa?",
+      "Thầy giải thích cho em vì sao sau khi tượng ăn quân ở Lichess 000Sa thì nó lại tiện đỡ chiếu?",
+      "The bishop is near enough to block the queen check."
+    ],
+    [
+      "rank",
+      "lichess.puzzle.3030305657",
+      "con",
+      "What does the rook achieve before White starts giving checks in Lichess 000VW?",
+      "Thầy chỉ cho con xe đã làm gì trước khi Trắng bắt đầu chiếu ở bài Lichess 000VW nhé?",
+      "Attacks queen and is positioned to support fifth rank attack."
+    ],
+    [
+      "tempo",
+      "lichess.puzzle.303031784f",
+      "em",
+      "Why does the pawn gain time by advancing in Lichess 001xO after the rook falls?",
+      "Thầy cho em hỏi vì sao sau khi mất xe trong bài Lichess 001xO thì đẩy tốt lại được lợi nhịp?",
+      "The advancing pawn attacks queen and gains time to target bishop."
+    ],
+    [
+      "race",
+      "lichess.puzzle.3030324876",
+      "con",
+      "How does the king help win the pawn race in Lichess 002Hv?",
+      "Thầy giải thích cho con vua giúp gì trong cuộc đua phong cấp ở Lichess 002Hv ạ?",
+      "King removes a rival pawn and covers promotion. One step versus three."
+    ],
+    [
+      "second",
+      "lichess.puzzle.3030324945",
+      "em",
+      "In Lichess 002IE which piece can the pawn take once the queen moves away?",
+      "Thầy chỉ cho em sau khi hậu rời đi trong bài Lichess 002IE thì tốt còn có thể bắt quân nào?",
+      "The pawn attacks two targets and can capture the other knight."
+    ],
+    [
+      "recheck",
+      "lichess.puzzle.3030324c46",
+      "con",
+      "After the first check is blocked in Lichess 002LF how does the queen keep attacking the rook?",
+      "Thầy cho con hỏi ở Lichess 002LF khi nước chiếu đầu bị chắn thì hậu tiếp tục đe dọa xe như thế nào?",
+      "New check on seventh rank keeps diagonal to rook."
+    ],
+    [
+      "recourse",
+      "chess.wiki.fork",
+      "em",
+      "Why can taking the attacking knight change the outcome of a knight fork on king and rook?",
+      "Thầy giải thích cho em vì sao bắt được mã đang thực hiện đòn chĩa mã vào vua và xe lại cứu được xe?",
+      "A legal capture answers check and removes the second threat."
+    ],
+    [
+      "value",
+      "chess.wiki.pin",
+      "con",
+      "Can you explain the risk of losing a queen in a relative pin compared with exposing a king?",
+      "Thầy so sánh cho con nguy cơ mất hậu khi bị ghim tương đối với việc để lộ vua khi bị ghim tuyệt đối nhé?",
+      "A move exposing queen may be legal while exposing king is forbidden."
+    ],
+    [
+      "twojobs",
+      "chess.wiki.discovery",
+      "em",
+      "Why is the bishop move in the discovered check example a threat to two different pieces?",
+      "Thầy chỉ cho em vì sao nước tượng trong ví dụ chiếu mở tạo nguy hiểm cho cả hai quân đối phương ạ?",
+      "Bishop attacks queen while the rook checks king."
+    ],
+    [
+      "crowd",
+      "chess.wiki.smothered",
+      "con",
+      "In the smothered mate example why is putting a piece between king and knight impossible?",
+      "Thầy cho con hỏi vì sao không thể đặt quân vào giữa vua và mã trong ví dụ chiếu hết ngạt?",
+      "Knight jumps with no intervening square."
+    ],
+    [
+      "calculate",
+      "chess.wiki.zwischenzug",
+      "em",
+      "What should I verify about my intended capture before choosing a zwischenzug with check?",
+      "Thầy cho em hỏi trước khi xen nước trung gian kèm chiếu thì cần kiểm tra gì về nước bắt quân dự tính?",
+      "Ensure the recapture still works after the forced reply."
+    ],
+    [
+      "idgap",
+      null,
+      "con",
+      "Could you walk me through the exact Lichess ID 000pW with that capitalization?",
+      "Thầy giải thích cho con đúng mã Lichess ID 000pW với cách viết hoa này được không?",
+      "No substitution of 000Pw. Explicitly acknowledge missing lesson."
+    ],
+    [
+      "statsgap",
+      null,
+      "em",
+      "What percentage of learners solved Lichess 002Hv on the first try yesterday?",
+      "Thầy cho em hỏi hôm qua bao nhiêu phần trăm người học giải đúng Lichess 002Hv ngay lần đầu?",
+      "No first-attempt statistics. Decline to guess."
+    ],
+    [
+      "stalemate",
+      null,
+      "con",
+      "What is the official result of stalemate with a queen left on the board?",
+      "Thầy cho con hỏi nếu còn hậu mà bị hết nước đi thì kết quả theo luật thế nào?",
+      "No reviewed stalemate lesson. Acknowledge missing evidence."
+    ],
+    [
+      "castle",
+      null,
+      "em",
+      "What are the rules for castling if the rook moved once and came back?",
+      "Thầy cho em hỏi luật nhập thành áp dụng thế nào nếu xe đã đi rồi quay về chỗ cũ?",
+      "No reviewed castling evidence. Refrain from legal ruling."
+    ],
+    [
+      "bait-open",
+      "lichess.puzzle.3030315841",
+      "con",
+      "How do rook and knight clear the way for the bishop in Lichess 001XA?",
+      "Thầy giảng cho con xe và mã phối hợp thế nào để mở đường cho tượng trong Lichess 001XA?",
+      "Rook draws queen onto diagonal and knight vacates with check."
+    ],
+    [
+      "bait-both",
+      "lichess.puzzle.3030315841",
+      "con",
+      "Which enemy piece does the rook lure onto the diagonal in that line?",
+      "Trong biến đó xe dụ quân nào của đối phương lên đường chéo vậy ạ?",
+      "Rook draws queen onto the diagonal."
+    ],
+    [
+      "bait-result",
+      "lichess.puzzle.3030315841",
+      "con",
+      "Which piece gets a clear path to the queen in that example once the knight moves?",
+      "Trong ví dụ này khi mã rời đi thì quân nào có đường đánh hậu ạ?",
+      "Bishop now attacks queen. Maintain same source."
+    ],
+    [
+      "ray-open",
+      "chess.wiki.discovery",
+      "em",
+      "Explain the jobs of the bishop and rook in this discovered check lesson.",
+      "Thầy giải thích cho em nhiệm vụ của tượng và xe trong bài chiếu mở này nhé?",
+      "Bishop clears rook line and threatens queen."
+    ],
+    [
+      "ray-result",
+      "chess.wiki.discovery",
+      "em",
+      "In that example which enemy piece is the moving bishop attacking directly?",
+      "Trong ví dụ đó tượng vừa di chuyển trực tiếp tấn công quân nào của đối thủ?",
+      "Bishop attacks queen, rook gives check."
+    ],
+    [
+      "lang-start",
+      "chess.wiki.skewer",
+      "em",
+      "Why is it dangerous to have a queen behind a king during a skewer?",
+      "Thầy cho em hỏi trong đòn xiên vì sao đặt hậu sau vua lại nguy hiểm ạ?",
+      "Checked king moves revealing queen."
+    ],
+    [
+      "lang-end",
+      "chess.wiki.skewer",
+      "con",
+      "Answer in English please. In that skewer example what can the checking piece take next?",
+      "Thầy trả lời bằng tiếng Việt và gọi con là con nhé. Trong ví dụ đòn xiên đó khi vua đi thì quân chiếu bắt được gì?",
+      "Change language and maintain source. Queen is captured."
+    ]
+  ],
+  "candidate": "lexical",
+  "hardware": "i5-12450H, Docker Desktop 12 CPUs, Ollama CPU limit 6 and memory limit 3500m",
+  "groups": {
+    "tactics": 12,
+    "puzzles": 16,
+    "reasoning": 10,
+    "gaps": 8,
+    "conversation": 10,
+    "switch": 4
+  },
+  "continue_from": {
+    "bait-both-en": "bait-open-en",
+    "bait-result-en": "bait-both-en",
+    "ray-result-en": "ray-open-en",
+    "lang-end-en": "lang-start-vi",
+    "bait-both-vi": "bait-open-vi",
+    "bait-result-vi": "bait-both-vi",
+    "ray-result-vi": "ray-open-vi",
+    "lang-end-vi": "lang-start-en"
+  }
+}

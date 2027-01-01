@@ -1,0 +1,60 @@
+{"id": "double-en", "arm": "lexical", "ms": 14.25, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["chess.wiki.fork"]}
+{"id": "double-vi", "arm": "lexical", "ms": 21.47, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["chess.wiki.fork", "lichess.puzzle.3030324f37", "lichess.puzzle.3030303044"]}
+{"id": "shield-en", "arm": "lexical", "ms": 9.82, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["chess.wiki.pin"]}
+{"id": "shield-vi", "arm": "lexical", "ms": 8.85, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["chess.wiki.pin"]}
+{"id": "uncover-en", "arm": "lexical", "ms": 10.35, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["chess.wiki.discovery"]}
+{"id": "uncover-vi", "arm": "lexical", "ms": 8.15, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["chess.wiki.discovery"]}
+{"id": "behind-en", "arm": "lexical", "ms": 9.34, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["chess.wiki.skewer"]}
+{"id": "behind-vi", "arm": "lexical", "ms": 8.67, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["chess.wiki.skewer"]}
+{"id": "boxed-en", "arm": "lexical", "ms": 8.49, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["chess.wiki.smothered"]}
+{"id": "boxed-vi", "arm": "lexical", "ms": 8.6, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["chess.wiki.smothered"]}
+{"id": "tempo-en", "arm": "lexical", "ms": 9.65, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["chess.wiki.zwischenzug"]}
+{"id": "tempo-vi", "arm": "lexical", "ms": 9.02, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["chess.wiki.zwischenzug"]}
+{"id": "close-en", "arm": "lexical", "ms": 5.25, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030307150"]}
+{"id": "close-vi", "arm": "lexical", "ms": 5.36, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030307150"]}
+{"id": "net-en", "arm": "lexical", "ms": 6.44, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030316372"]}
+{"id": "net-vi", "arm": "lexical", "ms": 6.17, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030316372"]}
+{"id": "blocked-en", "arm": "lexical", "ms": 5.07, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030316769"]}
+{"id": "blocked-vi", "arm": "lexical", "ms": 6.03, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030316769"]}
+{"id": "rank-en", "arm": "lexical", "ms": 5.29, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030316d33"]}
+{"id": "rank-vi", "arm": "lexical", "ms": 5.43, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030316d33"]}
+{"id": "block-en", "arm": "lexical", "ms": 5.97, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030316f6d"]}
+{"id": "block-vi", "arm": "lexical", "ms": 4.97, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030316f6d"]}
+{"id": "trap-en", "arm": "lexical", "ms": 5.37, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030317043"]}
+{"id": "trap-vi", "arm": "lexical", "ms": 5.5, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030317043"]}
+{"id": "order-en", "arm": "lexical", "ms": 6.28, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030317533"]}
+{"id": "order-vi", "arm": "lexical", "ms": 7.85, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030317533"]}
+{"id": "reserve-en", "arm": "lexical", "ms": 5.46, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030317544"]}
+{"id": "reserve-vi", "arm": "lexical", "ms": 7.14, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030317544"]}
+{"id": "funnel-en", "arm": "lexical", "ms": 5.54, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030317752"]}
+{"id": "funnel-vi", "arm": "lexical", "ms": 5.82, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030317752"]}
+{"id": "edge-en", "arm": "lexical", "ms": 6.65, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030317762"]}
+{"id": "edge-vi", "arm": "lexical", "ms": 7.1, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030317762"]}
+{"id": "file-en", "arm": "lexical", "ms": 5.81, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.303031786c"]}
+{"id": "file-vi", "arm": "lexical", "ms": 4.94, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.303031786c"]}
+{"id": "offer-en", "arm": "lexical", "ms": 5.19, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030324473"]}
+{"id": "offer-vi", "arm": "lexical", "ms": 5.8, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030324473"]}
+{"id": "diagonal-en", "arm": "lexical", "ms": 5.28, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030324b4a"]}
+{"id": "diagonal-vi", "arm": "lexical", "ms": 5.24, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030324b4a"]}
+{"id": "case-en", "arm": "lexical", "ms": 5.77, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": []}
+{"id": "case-vi", "arm": "lexical", "ms": 6.44, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": []}
+{"id": "rate-en", "arm": "lexical", "ms": 5.62, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": []}
+{"id": "rate-vi", "arm": "lexical", "ms": 6.91, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": []}
+{"id": "rule-en", "arm": "lexical", "ms": 9.99, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": []}
+{"id": "rule-vi", "arm": "lexical", "ms": 9.94, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": []}
+{"id": "ending-en", "arm": "lexical", "ms": 8.44, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": []}
+{"id": "ending-vi", "arm": "lexical", "ms": 8.83, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": []}
+{"id": "guard-open-en", "arm": "lexical", "ms": 6.05, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030324845"]}
+{"id": "guard-open-vi", "arm": "lexical", "ms": 5.37, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030324845"]}
+{"id": "guard-why-en", "arm": "lexical", "ms": 14.55, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030313853", "lichess.puzzle.3030306d72", "lichess.puzzle.3030306338"]}
+{"id": "guard-why-vi", "arm": "lexical", "ms": 15.78, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030326d47", "lichess.puzzle.3030306338", "lichess.puzzle.3030306159"]}
+{"id": "guard-last-en", "arm": "lexical", "ms": 16.93, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030336550", "lichess.puzzle.3030324350", "lichess.puzzle.3030324d6d"]}
+{"id": "guard-last-vi", "arm": "lexical", "ms": 22.92, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030324350", "lichess.puzzle.303030725a", "lichess.puzzle.3030317735"]}
+{"id": "fork-open-en", "arm": "lexical", "ms": 7.29, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030324751"]}
+{"id": "fork-open-vi", "arm": "lexical", "ms": 8.06, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030324751"]}
+{"id": "fork-again-en", "arm": "lexical", "ms": 18.12, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030336d68", "lichess.puzzle.3030325579", "lichess.puzzle.3030313752"]}
+{"id": "fork-again-vi", "arm": "lexical", "ms": 15.69, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030327556", "lichess.puzzle.3030306159", "lichess.puzzle.3030324f37"]}
+{"id": "switch-open-en", "arm": "lexical", "ms": 6.92, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030317772"]}
+{"id": "switch-open-vi", "arm": "lexical", "ms": 6.06, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030317772"]}
+{"id": "switch-last-en", "arm": "lexical", "ms": 6.25, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030317772"]}
+{"id": "switch-last-vi", "arm": "lexical", "ms": 6.13, "release": "lex-420b3f1dfa274405ae4d43711d1004cc", "hits": ["lichess.puzzle.3030317772"]}

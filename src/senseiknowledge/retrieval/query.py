@@ -16,7 +16,8 @@ TACTICS = (
      "ghim tuyệt đối", "ghim tương đối", "ghim", "bị ghim"),
     ("skewer", "skewers", "skewering", "đòn xiên", "xiên quân"),
     ("discovered attack", "discovered check", "discovered checks", "tấn công mở", "chiếu mở"),
-    ("zwischenzug", "intermediate move", "nước trung gian", "nước đi trung gian", "nước xen giữa"),
+    ("zwischenzug", "intermediate move", "in-between move", "in-between check", "intermezzo",
+     "nước trung gian", "nước đi trung gian", "nước xen giữa", "nước chiếu xen giữa", "chiếu trung gian"),
 )
 FAMILIES = TACTICS + (
     ("scholar's mate", "scholars mate", "four-move mate", "4-move mate",
@@ -27,7 +28,8 @@ FAMILIES = TACTICS + (
     ("rook endgame", "rook ending", "rook endings", "tàn cuộc xe"),
     ("castling", "castle", "nhập thành"),
     ("en passant", "bắt tốt qua đường", "bắt qua đường"),
-    ("fifty move rule", "fifty move", "50 move", "luật 50 nước"),
+    ("fifty move rule", "fifty move", "50 move", "luật 50 nước", "hòa 50 nước", "50 nước",
+     "luật năm mươi nước", "hòa năm mươi nước"),
     ("lucena", "lucena position", "thế lucena"),
     ("stalemate", "hết nước đi"),
     ("threefold repetition", "lặp lại ba lần"),
@@ -138,6 +140,10 @@ def parameters(query):
     if codes:
         codes.update(code for code in OTHER_CODE.findall(raw) if any(c.isdigit() for c in code))
     puzzle = next(iter(codes)) if len(codes) == 1 else ""
+    if puzzle and intent != "unsupported":
+        # The public ID identifies one whole annotated puzzle. Motifs and verbs
+        # in the learner's question are not separate requested lessons.
+        titles, intent = (), ""
     if not puzzle and "lichess" in phrase.split():
         intent = "unsupported"
     if squares and not titles and intent == "defense" and "chan" in phrase.split():

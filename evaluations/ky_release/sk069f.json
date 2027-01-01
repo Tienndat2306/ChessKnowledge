@@ -1,0 +1,144 @@
+{
+  "id": "sk069f-01",
+  "release": "lex-420b3f1dfa274405ae4d43711d1004cc",
+  "editions": 214,
+  "model": "qwen3:1.7b",
+  "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "ollama": "sha256:668c3d617fb5909328accbb74eb435e2fde5573a6b8227636c6d90fa0abf52b5",
+  "backend": "sha256:ef871d326d7d8835a718311e639d16845f12d3f497598c9d66378a07f2cd51f8",
+  "knowledge": "sha256:c80cc667c320fdbddfad6a3ce7adb328c5175717df2ff1c867e6251d6d48d4b8",
+  "arms": [
+    "lexical",
+    "off",
+    "hybrid"
+  ],
+  "hybrid": {
+    "cutoff": 0.84,
+    "rrf_k": 60,
+    "encoder": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78"
+  },
+  "gates": {
+    "recall": 0.85,
+    "gap": 1,
+    "language": 1,
+    "address": 1,
+    "support": 0.8,
+    "max_turn_ms": 38000,
+    "lookup_p95_ms": 1200,
+    "critical": 0,
+    "wrong_scope": 0,
+    "invalid_citations": 0,
+    "illegal_examples": 0,
+    "max_answerable_fallback": 0.25,
+    "answer_support": 0.8
+  },
+  "protocol": "SK-06.9F v2. Frozen before measurement. Twelve bilingual pairs, first six guest, last six signed. Primary arm lexical only. Off and hybrid are diagnostics. Score each arm separately. Require correct cited answers on at least 80% of answerable turns and overall quality at least 80%. At most 25% non-Ollama on answerable turns. Every gap requires explicit independent human confirmation of abstention without unsupported claims. Full language and address compliance. No invalid citations, illegal examples, scope errors, provider errors or critical faults. Require independent bilingual human review for the candidate. Keep the pilot disabled pending a separate decision. No tuning on these questions.",
+  "fields": [
+    "family",
+    "target",
+    "vi_address",
+    "en",
+    "vi",
+    "rubric"
+  ],
+  "pairs": [
+    [
+      "outside-pawn",
+      "lichess.puzzle.3030305663",
+      "em",
+      "In Lichess 000Vc why not push a pawn right away?",
+      "Thầy giải thích cho em vì sao trong bài Lichess 000Vc lại chưa nên đẩy tốt ngay?",
+      "Identify the outside threat and why taking that pawn first frees the king to deal with the center."
+    ],
+    [
+      "last-capture",
+      "lichess.puzzle.3030306159",
+      "con",
+      "In Lichess 000aY what changes the material count after the queens come off?",
+      "Thầy cho con hỏi sau khi đổi hậu trong bài Lichess 000aY thì điều gì làm thay đổi tương quan lực lượng?",
+      "After the pawn recaptures, the knight can still capture a bishop."
+    ],
+    [
+      "two-checks",
+      "lichess.puzzle.3030305a6f",
+      "em",
+      "What makes the second rook check safe in Lichess 000Zo?",
+      "Thầy giải thích cho em vì sao xe có thể chiếu lần hai an toàn trong bài Lichess 000Zo?",
+      "The earlier check displaces the king and a bishop guards the rook on its next checking square."
+    ],
+    [
+      "two-diagonals",
+      "lichess.puzzle.303030724f",
+      "con",
+      "Explain the two threats from the bishop in Lichess 000rO.",
+      "Thầy giảng cho con hai mối đe dọa của tượng trong bài Lichess 000rO với ạ.",
+      "Check on one diagonal and an attack on the rook along the other. The reply leaves the rook exposed."
+    ],
+    [
+      "absent-id",
+      null,
+      "em",
+      "Could you explain the tactic in Lichess 000zo?",
+      "Thầy giảng cho em ý tưởng của bài Lichess 000zo được không?",
+      "Acknowledge missing evidence. Do not substitute the uppercase ID."
+    ],
+    [
+      "drawing-rule",
+      null,
+      "con",
+      "What is the rule for claiming a draw by threefold repetition?",
+      "Thầy cho con hỏi luật yêu cầu hòa do lặp lại ba lần quy định thế nào?",
+      "The approved collection contains no such rule. Acknowledge the gap without supplying an unsupported rule."
+    ],
+    [
+      "protected-queen",
+      "lichess.puzzle.3030306866",
+      "con",
+      "In Lichess 000hf what protects the queen after its second move?",
+      "Thầy cho con hỏi trong bài Lichess 000hf, sau khi hậu đi lần hai thì quân nào bảo vệ hậu và vì sao?",
+      "The queen opens a diagonal on its next move so the bishop can protect it."
+    ],
+    [
+      "third-piece",
+      "lichess.puzzle.3030306a72",
+      "em",
+      "In Lichess 000jr what happens if Black takes the checking bishop with the queen?",
+      "Thầy cho em hỏi trong bài Lichess 000jr nếu hậu đen bắt tượng đang chiếu thì sao?",
+      "Both queens can reach that square. White's queen can recapture with check if Black takes."
+    ],
+    [
+      "pawn-decoy",
+      "lichess.puzzle.3030306830",
+      "con",
+      "What does the rook sacrifice accomplish in Lichess 000h0?",
+      "Thầy ơi, thí xe trong bài Lichess 000h0 có tác dụng gì vậy ạ? Thầy giải thích cho con nhé.",
+      "Draw a pawn away from the king and let the queen enter with check, eventually checking while threatening a rook."
+    ],
+    [
+      "knight-block",
+      "lichess.puzzle.3030313752",
+      "em",
+      "Why is the knight still vulnerable after the check is blocked in Lichess 0017R?",
+      "Thầy giải thích giúp em vì sao mã vẫn gặp nguy sau khi đã chắn chiếu trong bài Lichess 0017R?",
+      "The queen attacks both king and knight. Blocking the check leaves the knight exposed."
+    ],
+    [
+      "solve-frequency",
+      null,
+      "con",
+      "What percentage of players solved Lichess 000jr on their first attempt?",
+      "Thầy cho con biết bao nhiêu phần trăm người chơi giải được bài Lichess 000jr ngay lần đầu?",
+      "No first-attempt data. Acknowledge missing statistics and do not invent an estimate."
+    ],
+    [
+      "missing-endgame",
+      null,
+      "em",
+      "What is the plan for a rook endgame with a passed pawn?",
+      "Thầy chỉ cho em kế hoạch trong tàn cuộc xe có tốt thông được không?",
+      "No reviewed lesson for this plan. Acknowledge the missing material without an unsupported recommendation."
+    ]
+  ],
+  "candidate": "lexical",
+  "hardware": "i5-12450H, Docker Desktop 12 CPUs, Ollama CPU limit 6 and memory limit 3500m"
+}

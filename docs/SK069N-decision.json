@@ -1,0 +1,11 @@
+{
+  "date": "2027-01-01",
+  "owner_accepted_ai_assessment": "evaluations/results/SK069L-ready-AI-review.json",
+  "independent_human_review": false,
+  "owner_confirmed_usage_pairs": 106,
+  "inventory": "docs/SK069M-scope.csv",
+  "authorized": ["prepare_release", "evaluate", "personal_trial_8081", "backup_restore_test"],
+  "player_rollout_authorized": false,
+  "cloud": false,
+  "training": false
+}

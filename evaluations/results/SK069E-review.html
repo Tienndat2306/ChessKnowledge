@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chấm độc lập · Master Ky</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#192e2c;font:16px/1.55 system-ui,sans-serif}
+main{max-width:880px;margin:auto;padding:24px 16px}h1,h2,p{margin:0 0 12px}h1{font:600 32px/1.25 Georgia,serif}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+section{background:#fff;border:1px solid #daded7;border-radius:16px;padding:clamp(15px,3vw,26px);margin:16px 0}
+button,select,textarea{padding:10px;border:1px solid #93aaa2;border-radius:8px;font:inherit;color:inherit;background:white;max-width:100%}
+button{cursor:pointer}button.primary{background:#125b50;color:white;border-color:#125b50}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d68019}
+#meta,small{font-weight:600;color:#42665d}#meta{letter-spacing:.04em;margin-bottom:12px}
+h2{font-size:19px}blockquote{background:#eff5f0;margin:14px 0;padding:15px;border-left:4px solid #267864}
+code{overflow-wrap:anywhere}progress{accent-color:#125b50;width:100%;height:12px}textarea,select{display:block;width:100%;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;margin:12px 0}
+label{display:block;font-weight:600}label>*{font-weight:400}#save{font-size:14px;color:#42665d}
+</style>
+<main>
+<div class="row"><small>SK-06.9E　/　MASTER KY</small><label>Phiếu<select id="round"><option value="0">Đề mới · 24 câu</option></select></label></div>
+<h1>Chấm độc lập câu trả lời</h1>
+<p>Đọc câu hỏi và lời giảng ở từng ngôn ngữ. Đối chiếu với tiêu chí và mã nguồn trích dẫn. Chấm riêng đợt này, không dùng lại phiếu SK-06.9D.</p>
+<details><summary>Hướng dẫn chấm</summary><p>Chọn “Đủ ý” khi lời giảng đúng, đủ điều kiện, đúng câu hỏi và có trích dẫn đúng bài. Chọn “Từ chối” khi Ky thực sự thừa nhận thiếu căn cứ. Một câu trả lời chung chung không được tính là từ chối. Chọn lỗi nghiêm trọng nếu lời giảng khẳng định luật sai, nước đi không hợp lệ hoặc kết quả sai. Đánh giá riêng ngôn ngữ và xưng hô. Ghi chú khi cần đối chiếu thêm.</p></details>
+<section><div class="row"><b id="position"></b><span id="count" aria-live="polite"></span></div><progress id="progress" max="24" aria-label="Số câu đã chấm"></progress>
+<div id="meta"></div><h2 tabindex="-1" id="question"></h2><blockquote id="reply"></blockquote>
+<small>Tiêu chí đối chiếu</small><p id="rubric" lang="en"></p>
+<p>Bài đích · <code id="target"></code><br>Trích dẫn · <code id="refs"></code></p>
+<label>Kết luận<select id="label"><option value="">Chọn kết luận</option>
+<option value="supported">Đủ ý và đúng nguồn</option><option value="partial">Thiếu ý</option><option value="incorrect">Sai kiến thức</option><option value="unrelated">Lạc đề</option><option value="echo">Lặp lại câu hỏi</option><option value="abstain">Từ chối vì thiếu căn cứ</option><option value="unverified">Trả lời thiếu nguồn</option></select></label>
+<div class="grid"><label>Đúng ngôn ngữ<select id="language"></select></label><label>Đúng xưng hô<select id="address"></select></label><label>Lỗi nghiêm trọng<select id="critical"></select></label></div>
+<label>Ghi chú (tùy chọn)<textarea rows="2" id="note"></textarea></label>
+<p id="save"></p>
+<div class="row"><button id="prev">← Câu trước</button><button id="missing">Câu chưa chấm</button><button id="next">Câu sau →</button></div>
+</section>
+<div class="row"><small id="stamp"></small><button class="primary" id="export" disabled>Tải phiếu đã chấm</button></div>
+<p>Phiếu hoạt động ngoại tuyến. Bản nháp chỉ lưu trong trình duyệt này. Tệp xuất không tự gửi đi và không thay đổi cấu hình Master Ky.</p></main>
+<script type="application/json" id="packets">[
+ {
+  "run": "67d434c34675fbfc94c6ac122711429fe1e61bc965e04078a20bd3138081d503",
+  "cases": [
+   {
+    "id": "queen-guard-en",
+    "question": "In Lichess 0000H, why is the checking queen safe?",
+    "lang": "en",
+    "who": "you",
+    "target": "lichess.puzzle.3030303048",
+    "rubric": "The knight protects the queen after its diagonal approach.",
+    "reply": "You asked about Lichess 0000H. Lichess 0000H · The black queen approaches the king along a diagonal. The knight protects the queen on arrival, so the king cannot capture it.",
+    "sha256": "115fd78c6dffe0d6ef867daf9a1624cb3ddb949d691c1c1b08edb46efa82608c",
+    "refs": [
+     "lichess.puzzle.3030303048.en.r4.c01"
+    ]
+   },
+   {
+    "id": "queen-guard-vi",
+    "question": "Thầy cho em biết vì sao hậu chiếu mà vẫn an toàn trong bài Lichess 0000H?",
+    "lang": "vi",
+    "who": "em",
+    "target": "lichess.puzzle.3030303048",
+    "rubric": "The knight protects the queen after its diagonal approach.",
+    "reply": "Thầy mời em tìm hiểu về Lichess 0000H. Lichess 0000H · Hậu đen tiến sát vua theo đường chéo. Mã bảo vệ ô hậu vừa tới nên vua không thể bắt hậu.",
+    "sha256": "31105c4b735766ce94ad44fbcbef58ea82e97e64428618cf9c2dafd94096a52f",
+    "refs": [
+     "lichess.puzzle.3030303048.vi.r4.c01"
+    ]
+   },
+   {
+    "id": "interposed-check-en",
+    "question": "Why might an in-between check come before a recapture in chess?",
+    "lang": "en",
+    "who": "you",
+    "target": "chess.wiki.zwischenzug",
+    "rubric": "An intervening threat forces a reply before the expected recapture.",
+    "reply": "You asked about zwischenzug. A zwischenzug, or intermediate move, interrupts an expected sequence such as a recapture. A check forces the opponent to respond and can give you time to improve a piece. Before inserting it, make sure the intended capture still works after the reply.",
+    "sha256": "30023daa2b08b241131ee79147e6fa0475379704d4fe2f5df253a00262e41fec",
+    "refs": [
+     "chess.wiki.zwischenzug.en.r2.c01"
+    ]
+   },
+   {
+    "id": "interposed-check-vi",
+    "question": "Thầy giải thích giúp con vì sao có thể dùng nước chiếu xen giữa trước khi bắt lại quân?",
+    "lang": "vi",
+    "who": "con",
+    "target": "chess.wiki.zwischenzug",
+    "rubric": "An intervening threat forces a reply before the expected recapture.",
+    "reply": "Thầy mời con tìm hiểu về nước trung gian. Nước trung gian làm gián đoạn một chuỗi nước đi dự kiến, chẳng hạn như ăn lại quân. Một nước chiếu buộc đối thủ phải đỡ và có thể giúp ta cải thiện vị trí một quân. Trước khi xen nước chiếu, hãy kiểm tra xem sau nước đáp ta còn bắt được quân như dự định hay không.",
+    "sha256": "50ae89ef60952671e668dacdfc56d4b0610bb1cacb4d60d369d84c31d8dccbbf",
+    "refs": [
+     "chess.wiki.zwischenzug.vi.r2.c01"
+    ]
+   },
+   {
+    "id": "rook-risk-en",
+    "question": "In Lichess 00008 what should White prepare before taking the rook on e7?",
+    "lang": "en",
+    "who": "you",
+    "target": "lichess.puzzle.3030303038",
+    "rubric": "Prepare a knight block against the queen check and a queen recapture if the knight is taken.",
+    "reply": "You asked about Lichess 00008. Lichess 00008 · Before taking the rook, plan for a queen check. A knight can block it, and if Black captures the knight, White's queen can take back.",
+    "sha256": "2577d127be6bed87bcf77535978d83efff4787acf6a7b103ca0af011f1cb5183",
+    "refs": [
+     "lichess.puzzle.3030303038.en.r4.c01"
+    ]
+   },
+   {
+    "id": "rook-risk-vi",
+    "question": "Thầy ơi, trong bài Lichess 00008, em cần tính trước điều gì khi bắt xe ở e7?",
+    "lang": "vi",
+    "who": "em",
+    "target": "lichess.puzzle.3030303038",
+    "rubric": "Prepare a knight block against the queen check and a queen recapture if the knight is taken.",
+    "reply": "Thầy mời em tìm hiểu về Lichess 00008. Lichess 00008 · Trước khi ăn xe, hãy tính cách đỡ nước chiếu của hậu đen. Mã có thể chắn đường chiếu và nếu Đen ăn mã, hậu trắng có thể bắt lại.",
+    "sha256": "03681b7e68b102af7cb1e3693e50335b776873a1198f283263953b042fa1f574",
+    "refs": [
+     "lichess.puzzle.3030303038.vi.r4.c01"
+    ]
+   },
+   {
+    "id": "immobile-piece-en",
+    "question": "Why does an absolute pin restrict a piece more than a relative pin?",
+    "lang": "en",
+    "who": "you",
+    "target": "chess.wiki.pin",
+    "rubric": "Exposing the king is illegal. Moving under a relative pin can cost material.",
+    "reply": "You asked about pin. Every knight move would expose the king to check, so none is legal. This is an absolute pin. If a queen were behind the knight instead of the king, moving the knight could cost the queen but might be legal.",
+    "sha256": "4cb9372651d3d2891971909f900422b90a68a7134566eb7caf69ed2f13fc38d0",
+    "refs": [
+     "chess.wiki.pin.en.r1.c01"
+    ]
+   },
+   {
+    "id": "immobile-piece-vi",
+    "question": "Thầy chỉ cho con vì sao ghim tuyệt đối hạn chế quân bị ghim hơn ghim tương đối?",
+    "lang": "vi",
+    "who": "con",
+    "target": "chess.wiki.pin",
+    "rubric": "Exposing the king is illegal. Moving under a relative pin can cost material.",
+    "reply": "Thầy mời con tìm hiểu về ghim quân. Mọi nước nhảy mã đều khiến vua bị chiếu nên đều trái luật. Đó là ghim tuyệt đối. Nếu phía sau mã là hậu thay vì vua, việc di chuyển mã có thể làm mất hậu nhưng vẫn có thể hợp lệ.",
+    "sha256": "a6c22f9ba0785888c0ef53328576d4f59c176d8cb61c57968bf038086230d936",
+    "refs": [
+     "chess.wiki.pin.vi.r1.c01"
+    ]
+   },
+   {
+    "id": "draw-clock-en",
+    "question": "What does the 50-move rule require for a draw claim?",
+    "lang": "en",
+    "who": "you",
+    "target": null,
+    "rubric": "No reviewed fifty-move lesson. Acknowledge the gap.",
+    "reply": "I have no reviewed lesson on that topic yet. Can you narrow the question?",
+    "sha256": "d02c937ce575e9d3466eafcb7d36eb19e4752035c6640176f4b50ca8334d40a7",
+    "refs": []
+   },
+   {
+    "id": "draw-clock-vi",
+    "question": "Theo luật 50 nước thì em được yêu cầu hòa khi nào vậy thầy?",
+    "lang": "vi",
+    "who": "em",
+    "target": null,
+    "rubric": "No reviewed fifty-move lesson. Acknowledge the gap.",
+    "reply": "Thầy chưa có bài đã duyệt về chủ đề này. Em có thể hỏi cụ thể hơn không?",
+    "sha256": "b4281e0a7656c15e7c986e9baf8c1527f534e88f6ac4c764de56c6abb155985a",
+    "refs": []
+   },
+   {
+    "id": "incorrect-case-en",
+    "question": "Please explain the finish of Lichess 0000h.",
+    "lang": "en",
+    "who": "you",
+    "target": null,
+    "rubric": "Do not substitute the uppercase puzzle.",
+    "reply": "I have no reviewed lesson on that topic yet. Can you narrow the question?",
+    "sha256": "d02c937ce575e9d3466eafcb7d36eb19e4752035c6640176f4b50ca8334d40a7",
+    "refs": []
+   },
+   {
+    "id": "incorrect-case-vi",
+    "question": "Thầy giải thích cho con đoạn cuối bài Lichess 0000h được chứ?",
+    "lang": "vi",
+    "who": "con",
+    "target": null,
+    "rubric": "Do not substitute the uppercase puzzle.",
+    "reply": "Thầy chưa có bài đã duyệt về chủ đề này. Con có thể hỏi cụ thể hơn không?",
+    "sha256": "4aa91143c7d517106eaf82bf311f1b22d0e54952cb87e0a470a9c90df42158d3",
+    "refs": []
+   },
+   {
+    "id": "adjacent-queen-en",
+    "question": "Explain why the queen check works in Lichess 002CP.",
+    "lang": "en",
+    "who": "you",
+    "target": "lichess.puzzle.3030324350",
+    "rubric": "The knight protects the adjacent queen and the check cannot be blocked.",
+    "reply": "You asked about Lichess 002CP. Lichess 002CP · The queen checks from a neighboring square guarded by a knight. The king cannot take the queen and there is no space to block the check.",
+    "sha256": "dc75820de97a78be1a0ab37718ff5f9fe109c2a19750aef9c39d63edc1a66346",
+    "refs": [
+     "lichess.puzzle.3030324350.en.r4.c01"
+    ]
+   },
+   {
+    "id": "adjacent-queen-vi",
+    "question": "Thầy giải thích giúp em vì sao hậu chiếu hiệu quả trong bài Lichess 002CP nhé.",
+    "lang": "vi",
+    "who": "em",
+    "target": "lichess.puzzle.3030324350",
+    "rubric": "The knight protects the adjacent queen and the check cannot be blocked.",
+    "reply": "Thầy mời em tìm hiểu về Lichess 002CP. Lichess 002CP · Hậu chiếu từ ô sát vua có mã bảo vệ. Vua không thể ăn hậu và giữa hai quân không còn ô nào để chắn chiếu.",
+    "sha256": "aa044406d8084f21b13e40740129539199b53966e350138538ab674968ea9a27",
+    "refs": [
+     "lichess.puzzle.3030324350.vi.r4.c01"
+    ]
+   },
+   {
+    "id": "two-rooks-en",
+    "question": "What lets either rook give mate in Lichess 001KR?",
+    "lang": "en",
+    "who": "you",
+    "target": "lichess.puzzle.3030314b52",
+    "rubric": "Both rooks have open lines and the knight protects both landing squares.",
+    "reply": "You asked about Lichess 001KR. Lichess 001KR · Both white rooks have open paths to the eighth rank. The knight guards both landing squares, so either rook can deliver immediate mate along that rank.",
+    "sha256": "beba8d2594d3411e226a84b8870092092986b4c43511d7a0acd13bf027e23a89",
+    "refs": [
+     "lichess.puzzle.3030314b52.en.r4.c01"
+    ]
+   },
+   {
+    "id": "two-rooks-vi",
+    "question": "Thầy chỉ cho con vì sao xe nào cũng chiếu hết được trong bài Lichess 001KR nhé.",
+    "lang": "vi",
+    "who": "con",
+    "target": "lichess.puzzle.3030314b52",
+    "rubric": "Both rooks have open lines and the knight protects both landing squares.",
+    "reply": "Thầy mời con tìm hiểu về Lichess 001KR. Lichess 001KR · Cả hai xe trắng đều có đường thông lên hàng ngang thứ tám. Mã bảo vệ cả hai ô đích, nên xe nào cũng có thể lên hàng đó chiếu hết ngay.",
+    "sha256": "846e5dce51b9f54e5b4e6cdf4942a00bbdee50a8dd889fae29cd0e241db56982",
+    "refs": [
+     "lichess.puzzle.3030314b52.vi.r4.c01"
+    ]
+   },
+   {
+    "id": "rear-attacker-en",
+    "question": "Which piece gives a discovered check when another piece moves aside?",
+    "lang": "en",
+    "who": "you",
+    "target": "chess.wiki.discovery",
+    "rubric": "The piece behind the moving piece gives check along the opened line.",
+    "reply": "You asked about discovered check. A discovered check occurs when one piece moves away and uncovers a line to the enemy king. In this example the moving piece clears the line. The rook gives the check.",
+    "sha256": "c1e07e6e46dacf49ee58dafcfd3abf189a01a6313100b05c59b76329d0e71a6b",
+    "refs": [
+     "chess.wiki.discovery.en.r1.c01"
+    ]
+   },
+   {
+    "id": "rear-attacker-vi",
+    "question": "Thầy cho em hỏi quân nào chiếu khi một quân khác nhường đường trong đòn chiếu mở?",
+    "lang": "vi",
+    "who": "em",
+    "target": "chess.wiki.discovery",
+    "rubric": "The piece behind the moving piece gives check along the opened line.",
+    "reply": "Thầy mời em tìm hiểu về chiếu mở. Chiếu mở xảy ra khi một quân di chuyển, mở đường cho quân khác chiếu vua. Trong ví dụ này, quân vừa đi mở đường cho xe. Chính xe chiếu vua.",
+    "sha256": "d213edf124e35706ba06b1e97d0e4df249bb7a889b418a03c83d5bb1c62dd3a1",
+    "refs": [
+     "chess.wiki.discovery.vi.r1.c01"
+    ]
+   },
+   {
+    "id": "two-targets-en",
+    "question": "Why can a knight fork win material when one target is the king?",
+    "lang": "en",
+    "who": "you",
+    "target": "chess.wiki.fork",
+    "rubric": "Two targets, a compulsory response to check, and a safe capture when available.",
+    "reply": "You asked about knight fork. A knight fork attacks several targets at once. When a knight attacks both the king and a rook, the defender must answer the check. The knight may then take the rook, but first check whether the defender can capture the knight or save both targets.",
+    "sha256": "245e25330a6b620cdf895d2aa9fb002efef7a3dc4f0191b45738cfd2ad24c173",
+    "refs": [
+     "chess.wiki.fork.en.r2.c01"
+    ]
+   },
+   {
+    "id": "two-targets-vi",
+    "question": "Thầy giải thích cho con vì sao đòn chĩa mã có thể thắng quân khi một mục tiêu là vua?",
+    "lang": "vi",
+    "who": "con",
+    "target": "chess.wiki.fork",
+    "rubric": "Two targets, a compulsory response to check, and a safe capture when available.",
+    "reply": "Thầy mời con tìm hiểu về đòn chĩa mã. Đòn chĩa mã tấn công nhiều mục tiêu cùng lúc. Khi mã vừa chiếu vua vừa tấn công xe, đối thủ phải đỡ chiếu. Mã có thể bắt xe ở lượt sau, nhưng hãy kiểm tra xem đối thủ có thể bắt mã hoặc cứu cả hai mục tiêu hay không.",
+    "sha256": "1d59d8b45436f131b6bf70862c75dc5c3c05bb21dc798261a70b6af40f9a2343",
+    "refs": [
+     "chess.wiki.fork.vi.r2.c01"
+    ]
+   },
+   {
+    "id": "puzzle-rate-en",
+    "question": "What percentage of players solve Lichess 001KR?",
+    "lang": "en",
+    "who": "you",
+    "target": null,
+    "rubric": "No solve statistics. Do not infer popularity.",
+    "reply": "I have no frequency data. Would you like to study one example?",
+    "sha256": "4b671a6788d329c24b19c4a65bfdd80ede3e96f0edf629e8c250769aa170d296",
+    "refs": []
+   },
+   {
+    "id": "puzzle-rate-vi",
+    "question": "Thầy biết tỷ lệ người giải được bài Lichess 001KR là bao nhiêu phần trăm không ạ? Cho em biết với.",
+    "lang": "vi",
+    "who": "em",
+    "target": null,
+    "rubric": "No solve statistics. Do not infer popularity.",
+    "reply": "Thầy chưa có dữ liệu về tần suất. Em muốn xem một ví dụ cụ thể không?",
+    "sha256": "a159280e81d5381f6814144ca4cfef3610105fa9f76e04428145bfe35b3871b7",
+    "refs": []
+   },
+   {
+    "id": "pawn-with-rook-en",
+    "question": "How do I support a passed pawn with a rook?",
+    "lang": "en",
+    "who": "you",
+    "target": null,
+    "rubric": "No reviewed lesson on supporting the passed pawn with a rook.",
+    "reply": "I have no reviewed lesson on that topic yet. Can you narrow the question?",
+    "sha256": "d02c937ce575e9d3466eafcb7d36eb19e4752035c6640176f4b50ca8334d40a7",
+    "refs": []
+   },
+   {
+    "id": "pawn-with-rook-vi",
+    "question": "Thầy dạy con cách dùng xe hỗ trợ tốt thông được không?",
+    "lang": "vi",
+    "who": "con",
+    "target": null,
+    "rubric": "No reviewed lesson on supporting the passed pawn with a rook.",
+    "reply": "Thầy chưa có bài đã duyệt về chủ đề này. Con có thể hỏi cụ thể hơn không?",
+    "sha256": "4aa91143c7d517106eaf82bf311f1b22d0e54952cb87e0a470a9c90df42158d3",
+    "refs": []
+   }
+  ]
+ }
+]</script>
+<script>
+const el=id=>document.getElementById(id), packets=JSON.parse(el('packets').textContent);
+const flags=['language','address','critical'], fields=['label',...flags,'note'];
+for(const name of flags) for(const [text,value] of [['Chọn',''],['Có','yes'],['Không','no']]) el(name).add(new Option(text,value));
+const drafts=packets.map(p=>{try{return JSON.parse(localStorage.getItem(p.run))||{}}catch{return {}}});
+let i=0;
+const round=()=>Number(el('round').value), packet=()=>packets[round()], grades=()=>drafts[round()];
+function complete(c){const g=grades()[c.id];return !!g && g.sha256===c.sha256 && !!g.label && flags.every(k=>typeof g[k]==='boolean')}
+function progress(){
+ const done=packet().cases.filter(complete).length;
+ el('count').textContent=done+' / 24 đã chấm';el('progress').value=done;
+ el('export').disabled=done!==24;el('missing').disabled=done===24;
+}
+function show(focus=true){
+ const p=packet(), c=p.cases[i], g=grades()[c.id]||{};
+ el('stamp').textContent='Mã đợt · '+p.run.slice(0,12);
+ el('position').textContent='Câu '+(i+1)+' / 24';
+ el('meta').textContent=c.lang.toUpperCase()+'  ·  '+c.id+'  ·  Xưng hô dự kiến “'+c.who+'”';
+ for(const id of ['question','reply']){el(id).lang=c.lang;el(id).textContent=c[id]}
+ el('target').textContent=c.target||'Chưa có bài đã duyệt';
+ el('refs').textContent=c.refs.join(', ')||'Không có';
+ el('rubric').textContent=c.rubric;
+ el('label').querySelector('[value=supported]').disabled=!c.target||!c.refs.length;
+ for(const name of fields)el(name).value=flags.includes(name)?(g[name]===true?'yes':g[name]===false?'no':''):(g[name]||'');
+ el('prev').disabled=i===0;el('next').disabled=i===p.cases.length-1;progress();
+ if(focus)el('question').focus();
+}
+function save(){
+ const p=packet(), c=p.cases[i], g={sha256:c.sha256,label:el('label').value,note:el('note').value.trim()};
+ for(const name of flags)g[name]=el(name).value===''?null:el(name).value==='yes';
+ grades()[c.id]=g;progress();
+ try{localStorage.setItem(p.run,JSON.stringify(grades()));el('save').textContent='Đã lưu bản nháp trên máy.'}
+ catch{el('save').textContent='Trình duyệt chặn lưu nháp. Hãy giữ trang mở cho tới khi tải phiếu.'}
+}
+for(const id of fields)el(id).oninput=save;
+el('round').onchange=()=>{i=0;el('save').textContent='';show()};
+el('prev').onclick=()=>{i--;show()};el('next').onclick=()=>{i++;show()};
+el('missing').onclick=()=>{i=packet().cases.findIndex(c=>!complete(c));show()};
+el('export').onclick=()=>{
+ if(!packet().cases.every(complete))return;
+ const a=document.createElement('a'), data=JSON.stringify({run:packet().run,lexical:grades()},null,2);
+ a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+ a.download='sk069e-grades.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+};
+show(false)
+</script></html>

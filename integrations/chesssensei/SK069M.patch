@@ -1,0 +1,119 @@
+--- a/backend/app/coach/intent.py
++++ b/backend/app/coach/intent.py
+@@ -25,7 +25,8 @@
+ # Preserve case before folding labels. A bare five-character word or number is
+ # not a puzzle request. Allow alphabetic IDs only with an explicit puzzle tag.
+ PUZZLE = re.compile(
+-    r"\b(?:(?P<platform>lichess)\s+(?:(?P<tag>puzzle|exercise)\s+)?|"
++    r"\b(?:(?P<platform>lichess)\s+(?:(?P<tag>puzzle|exercise)\s+)?"
++    r"(?:(?P<identifier>id)(?:\s*:\s*|\s+))?|"
+     r"(?:puzzle|exercise|bài tập|bai tap)\s+)#?"
+     r"(?P<code>(?-i:[A-Za-z0-9]{5}))(?=$|[\s.,;:!?)\]])", re.I)
+ EXTRA_CODE = re.compile(r"(?:\b(?:and|or|vs|và|hoặc|với)\b|[,/])\s*#?([A-Za-z0-9]{5})\b", re.I)
+@@ -33,7 +34,7 @@
+ 
+ def public_code(match: re.Match) -> bool:
+     # Avoid interpreting ordinary words after "Lichess" as identifiers.
+-    return bool(match["tag"]) or any(c.isdigit() for c in match["code"])
++    return bool(match["tag"] or match["identifier"]) or any(c.isdigit() for c in match["code"])
+ 
+ 
+ def puzzle_codes(question: str) -> set[str]:
+@@ -215,6 +216,8 @@
+         # A block that already happened is context, not a request for a defense.
+         text = re.sub(r"\b(?:dem|tinh) (?:cac )?quan phong thu\b", "dem quan", text)
+         text = re.sub(r"\bsau khi (?:da )?chan (?:duoc )?chieu\b", "sau do", text)
++        # Only suppress the completed capture. Separate questions about legality still apply.
++        text = re.sub(r"\bsau khi (?:vua|hau|xe|tuong|ma|tot) (?:da )?an quan\b", "sau do", text)
+         text = re.sub(r"\bafter the block\b", "afterwards", text)
+         # Asking about a piece's role or an unavailable escape in a puzzle
+         # describes the line. Preserve separate defense and rule requests.
+--- a/backend/app/coach/ky_support.py
++++ b/backend/app/coach/ky_support.py
+@@ -168,6 +168,15 @@
+             if board.is_pinned(board.turn, knight):
+                 return ("Trong thế cờ này, mã nằm giữa vua mình và quân ghim." if vi else
+                         "In this position the knight stands between its king and the pinning piece.")
++        return ""
++    if label in ("knight fork", "đòn chĩa mã") and example.moves_uci:
++        move = board.push_uci(example.moves_uci[0])
++        if (move.to_square in board.checkers() and board.piece_type_at(move.to_square) == chess.KNIGHT
++                and board.attacks(move.to_square) & board.occupied_co[board.turn] & ~board.kings):
++            return ("Nếu có thể bắt mã một cách hợp lệ, bên bị chiếu vừa đỡ chiếu vừa loại bỏ "
++                    "mối đe dọa của mã với quân còn lại." if vi else
++                    "A legal capture of the checking knight answers the check and removes "
++                    "the knight’s attack on the other target.")
+         return ""
+     if label in ("skewer", "đòn xiên"):
+         if len(example.moves_uci) != 3:
+@@ -390,7 +399,9 @@
+                            "The queen and bishop both target it. When the queen takes the pawn, "
+                            "the bishop protects the queen so the king cannot capture it.")
+             return addressed(request.subject, request.language, request.learner_vi, summary + " " + passage)
+-        if hit.example and request.subject.intent in ("explanation", "general", "example"):
++        if hit.example and (request.subject.intent in ("explanation", "general", "example")
++                            or (request.subject.intent == "definition"
++                                and request.subject.query in ("skewer", "đòn xiên"))):
+             reason = replay_reason(request.subject.query, hit.example, request.language)
+             if reason:
+                 return answer.message + " " + reason
+--- a/backend/app/coach/puzzle_detail.py
++++ b/backend/app/coach/puzzle_detail.py
+@@ -127,6 +127,16 @@
+                 f"After {san[1]}, the queen enters {guarded} with {san[2]}.")
+ 
+     checked, before = positions[-2:]
++    # Only describe a countercheck actually given by the rook in the verified line.
++    capture = moves[-3]
++    if (positions[-3].piece_type_at(capture.from_square) == chess.QUEEN
++            and positions[-3].is_capture(capture)
++            and before.piece_type_at(moves[-2].to_square) == chess.ROOK
++            and moves[-2].to_square in before.checkers()):
++        return (f"Sau {san[-3]}, xe đối phương chiếu ngược bằng {san[-2]}. "
++                f"Trong biến này, bên vừa bắt quân đáp lại bằng {san[-1]}." if vi else
++                f"After {san[-3]}, the opposing rook gives check with {san[-2]}. "
++                f"The reply in this line is {san[-1]}.")
+     attacker = moves[-3].to_square
+     last = moves[-1]
+     captured = before.piece_type_at(last.to_square)
+--- a/backend/tests/test_knowledge.py
++++ b/backend/tests/test_knowledge.py
+@@ -127,6 +127,38 @@
+     monkeypatch.setitem(chat.providers, "sensei_ky", provider)
+     with TestClient(app) as client:
+         yield client, calls, prompts, state
++
++
++@pytest.mark.parametrize("label", ["Lichess ID", "Lichess puzzle ID:", "Lichess id #"])
++def test_exact_id_gap_abstains_before_generation(coach, label):
++    client, calls, prompts, state = coach
++    state["empty"] = True
++    question = "Can you explain the solution for the exact " + (label + " 003EP?").replace("# ", "#")
++    row = client.post(BASE + "/preview", json=KY | turn(question) | {"ui": "en"}).json()
++    assert [c["query"] for c in calls] == ["Lichess 003EP"]
++    assert row["source"] == "fallback" and "003EP" in row["reply"]
++    assert not prompts and not row.get("citations")
++
++
++def test_capture_context_preserves_countercheck_and_citation(coach):
++    client, calls, prompts, state = coach
++    concept = "lichess.puzzle.3030336373"
++    key = concept + ".vi.r4.c01"
++    example = dict(variant="standard", start_fen="2r1kbnr/pp4pp/4p3/3pq1N1/8/1P2B3/P3Q1PP/nN3RK1 w k - 0 17",
++                   moves_uci=["f1f8", "e8f8", "e3c5", "c8c5", "e2e5", "c5c1", "g1f2"], claim="legal")
++    text = ("Lichess 003cs · Xe chiếu kéo vua tới nơi tượng có thể chiếu tiếp. Tượng kéo xe đối phương đi "
++            "để bên tấn công bắt hậu, nhưng vẫn cần tính nước chiếu ngược của xe.\n\nSau nước của Đen."
++            "\n\nLời giải · 17. Rxf8+ Kxf8 18. Bc5+ Rxc5 19. Qxe5 Rc1+ 20. Kf2\n\nTính cả nước đáp.")
++    hit = dict(chunk_id=key, concept_id=concept, revision=4, language="vi", domain="chess",
++               title="Clearance · 003cs", text=text, example=example,
++               source_id="feed-test", attribution="Lichess Open Database")
++    state.update(id=key, data=fixture("ok") | dict(hits=[hit]))
++    question = "Thầy cho em hỏi sau khi hậu ăn quân trong Lichess 003cs thì cần tính tiếp đòn phản công nào?"
++    row = client.post(BASE + "/preview", json=KY | turn(question)).json()
++    assert [c["query"] for c in calls] == ["Lichess 003cs"]
++    assert len(prompts) == 1 and row["source"] == "ollama"
++    assert [c["chunk_id"] for c in row["citations"]] == [key]
++    assert all(s in row["reply"] for s in ("Qxe5", "Rc1+", "Kf2"))
+ 
+ 
+ def guarded_queen(state, lang="en", release="trial-r4"):

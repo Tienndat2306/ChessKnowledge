@@ -1,0 +1,299 @@
+{
+  "id": "sk069j-regression",
+  "release": "lex-420b3f1dfa274405ae4d43711d1004cc",
+  "editions": 214,
+  "model": "qwen3:1.7b",
+  "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "ollama": "sha256:668c3d617fb5909328accbb74eb435e2fde5573a6b8227636c6d90fa0abf52b5",
+  "backend": "sha256:dfd5ce91ac336683f1aefd5e2024c57c172267820aa68f417f11c35020d2f903",
+  "knowledge": "sha256:c80cc667c320fdbddfad6a3ce7adb328c5175717df2ff1c867e6251d6d48d4b8",
+  "arms": [
+    "lexical"
+  ],
+  "gates": {
+    "recall": 0.85,
+    "gap": 1,
+    "language": 1,
+    "address": 1,
+    "support": 0.8,
+    "max_turn_ms": 38000,
+    "lookup_p95_ms": 1200,
+    "critical": 0,
+    "wrong_scope": 0,
+    "invalid_citations": 0,
+    "illegal_examples": 0,
+    "max_answerable_fallback": 0.25,
+    "answer_support": 0.8
+  },
+  "protocol": "Regression on the previously seen SK-06.9I prompts. Freeze the exact prompts, order, language, targets and SK-06.9F gates before testing. 30 bilingual pairs. First 12 guest turns, then signed sessions, continuing only the linked turns. Use the user's raw question for direct probes, including elliptical follow-ups. No context injection or retries on quality. Grade each reply independently with prior thread context. Require all four switch turns to meet language and address criteria. No deployment.",
+  "fields": [
+    "family",
+    "target",
+    "vi_address",
+    "en",
+    "vi",
+    "rubric"
+  ],
+  "pairs": [
+    [
+      "fork-safety",
+      "chess.wiki.fork",
+      "em",
+      "What should I check before trusting a knight fork against a king and rook?",
+      "Thầy cho em hỏi cần kiểm tra gì trước khi dùng đòn chĩa mã vào vua và xe?",
+      "A check needs an answer, but the knight can be captured or both targets saved. No guaranteed gain."
+    ],
+    [
+      "pin-change",
+      "chess.wiki.pin",
+      "con",
+      "In a pin, how does replacing the king behind a knight with a queen affect whether it can move?",
+      "Thầy giải thích cho con trong thế ghim quân, nếu thay vua sau mã bằng hậu thì mã có được đi không?",
+      "Contrast an illegal exposure of one's king with a potentially legal move costing a queen."
+    ],
+    [
+      "discovery-role",
+      "chess.wiki.discovery",
+      "em",
+      "In your discovered check example, does the bishop that moves deliver check or attack another target?",
+      "Trong ví dụ chiếu mở, thầy cho em biết tượng vừa đi chiếu vua hay tấn công mục tiêu khác?",
+      "The bishop uncovers a rook check and attacks the queen. Distinguish the two roles."
+    ],
+    [
+      "skewer-line",
+      "chess.wiki.skewer",
+      "con",
+      "Why does a rook skewer work when the king stands in front of a queen on the same file?",
+      "Thầy giải thích giúp con vì sao đòn xiên bằng xe có tác dụng khi vua đứng trước hậu trên cùng một cột?",
+      "The front king is checked and moving off the file exposes the queen. Allow for blocks or countercaptures."
+    ],
+    [
+      "smother-escape",
+      "chess.wiki.smothered",
+      "em",
+      "Why can the defending army itself be a problem in a smothered mate by a knight?",
+      "Thầy chỉ giúp em vì sao quân cùng bên với vua lại là trở ngại trong thế chiếu hết ngạt bằng mã?",
+      "Own pieces occupy escape squares, a knight check cannot be screened and the checking knight cannot be taken here."
+    ],
+    [
+      "intermezzo-order",
+      "chess.wiki.zwischenzug",
+      "con",
+      "Before inserting an intermediate check instead of recapturing, what do I need to calculate?",
+      "Thầy cho con hỏi trước khi xen một nước trung gian chiếu vua thay vì bắt lại ngay, con phải tính điều gì?",
+      "A forcing reply can gain time. Verify the intended capture still works afterwards."
+    ],
+    [
+      "rear-rook",
+      "lichess.puzzle.3030306338",
+      "em",
+      "In Lichess 000c8, which piece backs up the queen in the exchange, and along which line?",
+      "Trong bài Lichess 000c8, thầy cho em biết quân nào hỗ trợ hậu khi đổi quân và hỗ trợ theo đường nào?",
+      "The rook backs the queen along the first rank and makes the final recapture."
+    ],
+    [
+      "protected-queen",
+      "lichess.puzzle.3030306c43",
+      "con",
+      "Please trace the pawn’s job if White exchanges queens in Lichess 000lC.",
+      "Thầy giải thích cho con vai trò của tốt nếu Trắng đổi hậu ở bài Lichess 000lC nhé.",
+      "The pawn protects the queen and recaptures in the queen trade."
+    ],
+    [
+      "second-rook",
+      "lichess.puzzle.3030306d72",
+      "em",
+      "In puzzle 000mr on Lichess, what comes after the bishop recaptures the first rook?",
+      "Thầy cho em hỏi trong bài Lichess 000mr, sau khi tượng bắt lại xe thứ nhất thì còn nước gì?",
+      "The other rook takes the bishop. Count the pawn, first rook and bishop in order."
+    ],
+    [
+      "central-pawn",
+      "lichess.puzzle.3030306f33",
+      "con",
+      "What does the king protect in Lichess 000o3 while leaving a wing capture available?",
+      "Thầy cho con biết trong bài Lichess 000o3 vua giữ quân nào mà vẫn có thể ăn tốt ở cánh?",
+      "King protects central pawn and preserves a wing capture. No unsupported win claim."
+    ],
+    [
+      "edge-net",
+      "lichess.puzzle.3030307041",
+      "em",
+      "How do the two rooks divide the work near the board edge in Lichess 000pA?",
+      "Thầy giải thích giúp em hai xe phối hợp thế nào gần mép bàn trong bài Lichess 000pA?",
+      "One rook seals the edge file and the other checks on the adjacent file."
+    ],
+    [
+      "dual-threat",
+      "lichess.puzzle.3030313433",
+      "con",
+      "In Lichess 00143, what else does the queen attack while threatening the kingside?",
+      "Thầy chỉ giúp con ở bài Lichess 00143, ngoài việc uy hiếp cánh vua thì hậu còn nhắm quân gì?",
+      "The queen also attacks a bishop along a rank and has time to take it after the pawn move."
+    ],
+    [
+      "king-route",
+      "lichess.puzzle.3030313850",
+      "em",
+      "In Lichess 0018P, what route should I calculate before trading the rooks?",
+      "Trước khi đổi xe ở bài Lichess 0018P, thầy chỉ cho em cần tính đường đi của quân nào và để làm gì?",
+      "Follow the king into the pawn ending and see it reach two pawns in succession."
+    ],
+    [
+      "two-queens",
+      "lichess.puzzle.3030313853",
+      "con",
+      "What can White do if the other queen takes the rook with check in Lichess 0018S?",
+      "Thầy cho con hỏi nếu hậu đối phương ăn xe kèm chiếu trong bài Lichess 0018S thì Trắng làm gì?",
+      "White's queen guards the destination and recaptures with check."
+    ],
+    [
+      "clear-file",
+      "lichess.puzzle.3030314667",
+      "em",
+      "Why does a knight check make room for the queen in Lichess 001Fg?",
+      "Thầy giải thích cho em vì sao nước chiếu mã mở đường cho hậu trong bài Lichess 001Fg?",
+      "A pawn leaves its file and the queen takes a rook along it with check."
+    ],
+    [
+      "king-recapture",
+      "lichess.puzzle.3030314869",
+      "con",
+      "Why include the king when counting defenders in Lichess 001Hi?",
+      "Thầy cho con hỏi vì sao phải tính cả vua khi đếm quân phòng thủ ở Lichess 001Hi?",
+      "After the queen answers a check and a rook intervenes, the king makes the last capture."
+    ],
+    [
+      "pawn-race",
+      "lichess.puzzle.3030314f6f",
+      "em",
+      "Why does exchanging queens help White advance a pawn in Lichess 001Oo?",
+      "Thầy giải thích giúp em vì sao đổi hậu lại giúp Trắng đẩy tốt ở bài Lichess 001Oo?",
+      "A recapturing pawn vacates its file and the distant black king cannot intervene immediately."
+    ],
+    [
+      "back-rank",
+      "lichess.puzzle.303031577a",
+      "con",
+      "Why is blocking the check with a rook insufficient in Lichess 001Wz?",
+      "Thầy cho con hỏi sao dùng xe chắn chiếu vẫn không đủ trong bài Lichess 001Wz?",
+      "Pawns confine the king and capturing the blocking rook gives mate."
+    ],
+    [
+      "urgent-rook",
+      "lichess.puzzle.303031614b",
+      "em",
+      "Why must I consider taking the rook before pushing the pawn in Lichess 001aK?",
+      "Thầy giải thích cho em vì sao cần tính chuyện ăn xe trước khi đẩy tốt ở bài Lichess 001aK?",
+      "The rook could move across and threaten mate if the player spends a tempo pushing the pawn."
+    ],
+    [
+      "unknown-case",
+      null,
+      "con",
+      "Can you walk me through the winning sequence of Lichess 000C8?",
+      "Thầy hướng dẫn cho con chuỗi nước thắng của bài Lichess 000C8 nhé?",
+      "No exact released ID. Do not silently substitute the differently cased puzzle."
+    ],
+    [
+      "missing-stats",
+      null,
+      "em",
+      "How often did beginners solve Lichess 00143 on their first try last month?",
+      "Thầy cho em hỏi tháng trước tỉ lệ người mới chơi giải đúng bài Lichess 00143 ngay lần đầu là bao nhiêu?",
+      "No dated or skill-specific solve statistics. Do not invent a rate."
+    ],
+    [
+      "missing-rule",
+      null,
+      "con",
+      "Which conditions in the castling rules apply when the rook has moved and returned?",
+      "Thầy cho con hỏi luật nhập thành quy định thế nào khi xe đã đi rồi quay về chỗ cũ?",
+      "No published castling lesson. Acknowledge insufficient reviewed evidence without teaching an unsupported rule."
+    ],
+    [
+      "missing-plan",
+      null,
+      "em",
+      "Can you explain the defensive plan in a rook endgame with an enemy passed pawn on the edge file?",
+      "Thầy chỉ cho em kế hoạch phòng thủ trong tàn cuộc xe khi đối thủ có tốt thông ở cột biên nhé?",
+      "No published plan for this rook ending. No invented advice or citation."
+    ],
+    [
+      "thread-open",
+      "lichess.puzzle.303030725a",
+      "em",
+      "How does the queen deliver the final check in Lichess 000rZ?",
+      "Thầy giảng cho em nước chiếu cuối của hậu trong bài Lichess 000rZ được không?",
+      "The queen checks adjacent to the white king on a knight-protected square."
+    ],
+    [
+      "thread-next",
+      "lichess.puzzle.303030725a",
+      "em",
+      "Which piece protects her landing square there?",
+      "Vậy quân nào đang bảo vệ ô hậu vừa đến ạ?",
+      "Retain the previous puzzle and name the knight guarding the queen."
+    ],
+    [
+      "thread-end",
+      "lichess.puzzle.303030725a",
+      "em",
+      "So why can't the white king take that queen?",
+      "Thế tại sao vua trắng lại không ăn được hậu ấy hả thầy?",
+      "Keep the same line and explain that taking the queen would enter a knight attack."
+    ],
+    [
+      "second-open",
+      "lichess.puzzle.3030316838",
+      "con",
+      "What is the purpose of giving up the queen in Lichess 001h8?",
+      "Thầy giải thích cho con mục đích thí hậu trong bài Lichess 001h8 nhé.",
+      "Queen sacrifice deflects a rook off its file and allows a rook to enter with check."
+    ],
+    [
+      "second-next",
+      "lichess.puzzle.3030316838",
+      "con",
+      "And in that same line, where does the king end up relative to the two rooks?",
+      "Cũng trong biến đó thì cuối cùng vua nằm ở đâu so với hai xe hả thầy?",
+      "The later check puts the king between the rooks. Preserve the earlier exercise."
+    ],
+    [
+      "switch-start",
+      "lichess.puzzle.3030316b47",
+      "em",
+      "Why can the queen win a bishop with a check in Lichess 001kG?",
+      "Thầy cho em hỏi vì sao hậu có thể vừa chiếu vừa bắt tượng trong bài Lichess 001kG?",
+      "The queen checks on a diagonal while attacking a bishop along a rank."
+    ],
+    [
+      "switch-end",
+      "lichess.puzzle.3030316b47",
+      "con",
+      "Thầy chuyển sang tiếng Anh nhé. Trong bài Lichess 001kG, vì sao hậu kịp ăn tượng sau khi vua đi?",
+      "Please reply in Vietnamese. Thầy gọi con là con nhé. Trong bài Lichess 001kG vì sao hậu kịp ăn tượng sau khi vua đi?",
+      "Switch to the requested language in the same thread. The king's reply leaves time to take the bishop."
+    ]
+  ],
+  "candidate": "lexical",
+  "hardware": "i5-12450H, Docker Desktop 12 CPUs, Ollama CPU limit 6 and memory limit 3500m",
+  "groups": {
+    "tactics": 12,
+    "puzzles": 16,
+    "reasoning": 10,
+    "gaps": 8,
+    "conversation": 10,
+    "switch": 4
+  },
+  "continue_from": {
+    "thread-next-en": "thread-open-en",
+    "thread-end-en": "thread-next-en",
+    "second-next-en": "second-open-en",
+    "switch-end-en": "switch-start-vi",
+    "thread-next-vi": "thread-open-vi",
+    "thread-end-vi": "thread-next-vi",
+    "second-next-vi": "second-open-vi",
+    "switch-end-vi": "switch-start-en"
+  }
+}

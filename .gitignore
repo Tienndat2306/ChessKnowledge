@@ -9,6 +9,13 @@ dist/
 build/
 data/
 downloads/
+sk069i-grades*.json
+sk069k-grades*.json
+sk069k-initial-grades*.json
+sk069l-grades*.json
+sk069l-initial-grades*.json
+sk069l-second-grades*.json
+sk069n-grades*.json
 models/
 indexes/
 pgdata/

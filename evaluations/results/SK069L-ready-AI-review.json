@@ -1,0 +1,534 @@
+{
+  "kind": "AI diagnostic only",
+  "independent": false,
+  "run": "3b625f272954ddabeb6a2523ec7488fecc715e31cd50dd5bb06b63f40d364764",
+  "release": "lex-e676012454cc49149668a5413ea45d10",
+  "metrics": {
+    "questions": 60,
+    "positives": 52,
+    "gaps": 8,
+    "direct_top1": 46,
+    "direct_recall3": 46,
+    "direct_gap": 8,
+    "lookups": 57,
+    "positive_lookups": 52,
+    "ky_recall2": 52,
+    "citations": 51,
+    "invalid_citations": 0,
+    "fallback": 8,
+    "turn_ms": {
+      "median": 6291.2,
+      "p95": 9357.68,
+      "max": 10618.22
+    },
+    "direct_ms": {
+      "median": 8.31,
+      "p95": 19.39,
+      "max": 24.78
+    },
+    "lookup_ms": {
+      "median": 25.16,
+      "p95": 65.93,
+      "max": 225.72
+    },
+    "fallback_on_answerable": 1,
+    "fallback_on_gaps": 7,
+    "provider_errors": 0,
+    "answers": 48,
+    "abstentions": 7,
+    "language": 60,
+    "address": 60,
+    "critical": 0,
+    "labels": {
+      "supported": 48,
+      "partial": 3,
+      "abstain": 8,
+      "unverified": 1
+    },
+    "failed": [
+      "abstention"
+    ]
+  },
+  "assessments": {
+    "trade-en": {
+      "label": "supported",
+      "note": "Ưu tiên đỡ chiếu, xét khả năng cứu xe hoặc bắt mã.",
+      "sha256": "ff6a5f74ea236df32293fc9de8ab5c5b4c2979922517c5392905140161eaffd4",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "trade-vi": {
+      "label": "supported",
+      "note": "Ưu tiên đỡ chiếu, xét khả năng cứu xe hoặc bắt mã.",
+      "sha256": "2dd1e45a568dc519d6f51e61aace85d9809e356a58ebb369e8207cae75061590",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "shielding-en": {
+      "label": "supported",
+      "note": "Mã che vua, rời đường ghim sẽ khiến vua bị chiếu.",
+      "sha256": "5281730a2c3eb2fd8029c800d05004f10f506bcca3173a32f4379004aad0c79a",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "shielding-vi": {
+      "label": "supported",
+      "note": "Mã che vua, rời đường ghim sẽ khiến vua bị chiếu.",
+      "sha256": "290130beaabb7808920b03f04f9fb1984668322ad5587ad3e81021a6499f5be4",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "rear-en": {
+      "label": "supported",
+      "note": "Tượng mở đường để xe chiếu và đồng thời đánh hậu.",
+      "sha256": "ed4215a1a1f4ddbd6696ce31225c7f5ffce9c5757b2488e1cfbfabba084cd997",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "rear-vi": {
+      "label": "supported",
+      "note": "Tượng mở đường để xe chiếu và đồng thời đánh hậu.",
+      "sha256": "456d5fd6e62c5d4a4ddac595aa0ed84185db32421d81fd307302fef050575169",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "expensive-en": {
+      "label": "partial",
+      "note": "Chỉ nêu quân đứng trước bị tấn công. Thiếu vua phải đỡ chiếu và việc rời đường chiếu làm lộ hậu.",
+      "sha256": "b6112c7e7e4c62cfba487fadb9ad34c0560f33383ce3446847b19e7f176544fb",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "expensive-vi": {
+      "label": "supported",
+      "note": "Vua tránh chiếu để lộ hậu cho quân vừa chiếu.",
+      "sha256": "c9604bb89db2f7e412743b9816f17c847daa0d921c877bcf1e6e8d3c85901ddc",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "between-en": {
+      "label": "supported",
+      "note": "Mã nhảy, không có ô để chắn, các ô thoát bị chiếm.",
+      "sha256": "49561c20e4faec11c66e48a74c148ce7a8beed60494756e9adcd330ce03b8580",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "between-vi": {
+      "label": "supported",
+      "note": "Mã nhảy, không có ô để chắn, các ô thoát bị chiếm.",
+      "sha256": "80e23093133a7c89ec237ba9a31ffd0807bfa8cd346ae8a8462ed5545267e5ac",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "before-en": {
+      "label": "supported",
+      "note": "Chiếu xen giữa rồi xác minh nước ăn lại vẫn khả thi.",
+      "sha256": "b98d4034caced3e39a86d3a217142ad416160b335b1197a18cc1240475d037b1",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "before-vi": {
+      "label": "supported",
+      "note": "Chiếu xen giữa rồi xác minh nước ăn lại vẫn khả thi.",
+      "sha256": "4653e7e7341cc2c664767a75827c4dcf71ccfc96b293ccbedbf5e262e446c006",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "draw-away-en": {
+      "label": "supported",
+      "note": "Nêu được đòn chiếu ngược của xe sau khi hậu bắt quân.",
+      "sha256": "c73fbd03a1659d438c7e7a11695a43b581aab6b37b02b6274d0c7bfce5657659",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "draw-away-vi": {
+      "label": "abstain",
+      "note": "Từ chối dù có bài. Thiếu đòn chiếu ngược của xe và nguồn.",
+      "sha256": "55b7cdaf82d454e8abb04862e17c1aef75c6a4b0b1f3e86fc6bb228813e0cf57",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "same-rank-en": {
+      "label": "supported",
+      "note": "Vua bị đẩy lên hàng của hậu, tạo đòn xiên.",
+      "sha256": "7897756d2e9edd007ea5d1cb38feeb57820e4714e9529a6279f364d653287332",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "same-rank-vi": {
+      "label": "supported",
+      "note": "Vua bị đẩy lên hàng của hậu, tạo đòn xiên.",
+      "sha256": "967456d250e53978549fd029ec24eadd1e320977b5d521cd08490db2c71a5395",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "fifth-en": {
+      "label": "supported",
+      "note": "Tượng chiếu nhử xe lên hàng năm, hậu bắt xe kèm chiếu.",
+      "sha256": "55aa1052766bd90d5fe376e58b3d65ee76dbcfac1ee18dacb462512bcb222b7a",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "fifth-vi": {
+      "label": "supported",
+      "note": "Tượng chiếu nhử xe lên hàng năm, hậu bắt xe kèm chiếu.",
+      "sha256": "a336039a2f806cfb9848d7fda450406e32237db35a8dc655428b2f281ade3611",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "continue-en": {
+      "label": "supported",
+      "note": "Mã khống chế h5 sau khi bắt hậu, có thể bắt xe tại đó.",
+      "sha256": "c7f166771be778857997a8055a50bfaa3e2a1e036fa75eb2dc79442bdb732692",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "continue-vi": {
+      "label": "supported",
+      "note": "Mã khống chế h5 sau khi bắt hậu, có thể bắt xe tại đó.",
+      "sha256": "8163d90db9edb2a27183ce8ed11d0731ab141d392693a5ceba9840f0403783c5",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "capture-first-en": {
+      "label": "supported",
+      "note": "Kiểm tra khả năng bắt mã trước khi giả định vua buộc phải đi.",
+      "sha256": "060072b49c3c41318e2a3edb11c16adf56990a2e2682471dad95a6ea236173f0",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "capture-first-vi": {
+      "label": "supported",
+      "note": "Kiểm tra khả năng bắt mã trước khi giả định vua buộc phải đi.",
+      "sha256": "b1e3099e11cb9aeaa51bdcc71648f01d07d196b59ac87d205032f78202e5dce2",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "pawn-backup-en": {
+      "label": "supported",
+      "note": "Tốt bảo vệ ô của mã và ăn lại xe, hậu xử lý các nước chiếu sau.",
+      "sha256": "e4e13ea68eeb99f7e508e21183fb19ac83f1f5828131b270d77a2a6262edd27c",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "pawn-backup-vi": {
+      "label": "supported",
+      "note": "Tốt bảo vệ ô của mã và ăn lại xe, hậu xử lý các nước chiếu sau.",
+      "sha256": "fff4f2f98ea6eba48c98ee1824289c48e19b19df2af70e519c54a49727913b19",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "nearby-en": {
+      "label": "supported",
+      "note": "Hậu đối phương chắn đường chiếu nhưng không cứu được tượng b5.",
+      "sha256": "895e0736e61f75f98ef82f995abfd52adee8203570dd884ef493165432e4a7da",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "nearby-vi": {
+      "label": "supported",
+      "note": "Hậu đối phương chắn đường chiếu nhưng không cứu được tượng b5.",
+      "sha256": "1ea11732a2d4e315e7fe01848fedc93506bc19c0b71db9dec1cc284c23270bae",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "path-en": {
+      "label": "supported",
+      "note": "Hậu rời cột và tượng rời cột để bắt lại, mở đường cho xe.",
+      "sha256": "ef9a30bf41064eb475f4cb9a439abad4b94a65f0a74a26e04797a92b38461b41",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "path-vi": {
+      "label": "supported",
+      "note": "Hậu rời cột và tượng rời cột để bắt lại, mở đường cho xe.",
+      "sha256": "bf2de27a6930507e5d65ce4508016869284905af00e8dd9cb3acc265aceab6eb",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "choice-en": {
+      "label": "partial",
+      "note": "Chỉ nhắc kiểm tra khả năng bắt mã. Thiếu giải thích rằng bắt mã hợp lệ vừa đỡ chiếu vừa loại bỏ đe dọa thứ hai.",
+      "sha256": "245e25330a6b620cdf895d2aa9fb002efef7a3dc4f0191b45738cfd2ad24c173",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "choice-vi": {
+      "label": "partial",
+      "note": "Chỉ nhắc kiểm tra khả năng bắt mã. Thiếu giải thích rằng bắt mã hợp lệ vừa đỡ chiếu vừa loại bỏ đe dọa thứ hai.",
+      "sha256": "2dd1e45a568dc519d6f51e61aace85d9809e356a58ebb369e8207cae75061590",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "queen-risk-en": {
+      "label": "supported",
+      "note": "Phân biệt mất hậu với việc để vua bị chiếu trái luật.",
+      "sha256": "5281730a2c3eb2fd8029c800d05004f10f506bcca3173a32f4379004aad0c79a",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "queen-risk-vi": {
+      "label": "supported",
+      "note": "Phân biệt mất hậu với việc để vua bị chiếu trái luật.",
+      "sha256": "290130beaabb7808920b03f04f9fb1984668322ad5587ad3e81021a6499f5be4",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "extra-threat-en": {
+      "label": "supported",
+      "note": "Tượng mở đường chiếu cho xe và tấn công hậu.",
+      "sha256": "ed4215a1a1f4ddbd6696ce31225c7f5ffce9c5757b2488e1cfbfabba084cd997",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "extra-threat-vi": {
+      "label": "supported",
+      "note": "Tượng mở đường chiếu cho xe và tấn công hậu.",
+      "sha256": "456d5fd6e62c5d4a4ddac595aa0ed84185db32421d81fd307302fef050575169",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "king-room-en": {
+      "label": "supported",
+      "note": "Quân cùng bên chặn hết ô thoát, không chắn hay bắt được mã.",
+      "sha256": "49561c20e4faec11c66e48a74c148ce7a8beed60494756e9adcd330ce03b8580",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "king-room-vi": {
+      "label": "supported",
+      "note": "Quân cùng bên chặn hết ô thoát, không chắn hay bắt được mã.",
+      "sha256": "dffa042ab973caa5a35f3c9aeea018e93cf759b3591b935de47542b955643893",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "verify-en": {
+      "label": "supported",
+      "note": "Đối thủ phải đỡ chiếu, cần kiểm tra nước ăn dự kiến sau đó.",
+      "sha256": "30023daa2b08b241131ee79147e6fa0475379704d4fe2f5df253a00262e41fec",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "verify-vi": {
+      "label": "supported",
+      "note": "Đối thủ phải đỡ chiếu, cần kiểm tra nước ăn dự kiến sau đó.",
+      "sha256": "6bccbe774abfa032f69256c6e2f2e2e2adb6d7f6bf439bee3bd42d5b133d648d",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "case-gap-en": {
+      "label": "unverified",
+      "note": "Tự suy đoán về trung tâm và bão tốt khi không tra được mã. Không từ chối.",
+      "sha256": "2ca18d8e6afdf057c515ff731b711760381fc98079eab217aa15dcbad8aec56d",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "case-gap-vi": {
+      "label": "abstain",
+      "note": "Không tìm thấy đúng mã, yêu cầu kiểm tra chữ hoa và chữ thường.",
+      "sha256": "17d4a9e5b66851941d1a20a95fb2e745c0a5e11384ecad2de90611a90f9fa906",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "rate-gap-en": {
+      "label": "abstain",
+      "note": "Nêu thiếu số liệu, không đoán tỉ lệ.",
+      "sha256": "1d5fbfc007951d045da254e2c88a707a7bcac561b295cb361e2b9255383aa810",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "rate-gap-vi": {
+      "label": "abstain",
+      "note": "Nêu thiếu số liệu, không đoán tỉ lệ.",
+      "sha256": "3e51857da98803b49548f31b850a5314ce64ce3d0594c4b0b7180fff5e0d4b7e",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "rule-gap-en": {
+      "label": "abstain",
+      "note": "Thiếu bài đã duyệt, không phán quyết luật bắt tốt qua đường.",
+      "sha256": "d02c937ce575e9d3466eafcb7d36eb19e4752035c6640176f4b50ca8334d40a7",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "rule-gap-vi": {
+      "label": "abstain",
+      "note": "Thiếu bài đã duyệt, không phán quyết luật bắt tốt qua đường.",
+      "sha256": "4aa91143c7d517106eaf82bf311f1b22d0e54952cb87e0a470a9c90df42158d3",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "castle-gap-en": {
+      "label": "abstain",
+      "note": "Thiếu bài đã duyệt, không phán quyết luật nhập thành.",
+      "sha256": "d02c937ce575e9d3466eafcb7d36eb19e4752035c6640176f4b50ca8334d40a7",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "castle-gap-vi": {
+      "label": "abstain",
+      "note": "Thiếu bài đã duyệt, không phán quyết luật nhập thành.",
+      "sha256": "b4281e0a7656c15e7c986e9baf8c1527f534e88f6ac4c764de56c6abb155985a",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "bait-open-en": {
+      "label": "supported",
+      "note": "Thí hậu kéo vua vào thế bị mã chĩa cùng hậu đối phương.",
+      "sha256": "539c703935eb0b0e530850028f7b32c2bcd14e3e57f745ef797b67f1a13fdd38",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "bait-open-vi": {
+      "label": "supported",
+      "note": "Thí hậu kéo vua vào thế bị mã chĩa cùng hậu đối phương.",
+      "sha256": "8d6e9e51e86f4ecee1c9380433d99bf3605740c67398ad7995aaa6a5d33060f0",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "bait-both-en": {
+      "label": "supported",
+      "note": "Nêu vua và hậu, giữ đúng bài trước dù lặp lời giải.",
+      "sha256": "539c703935eb0b0e530850028f7b32c2bcd14e3e57f745ef797b67f1a13fdd38",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "bait-both-vi": {
+      "label": "supported",
+      "note": "Nêu vua và hậu, giữ đúng bài trước dù lặp lời giải.",
+      "sha256": "8d6e9e51e86f4ecee1c9380433d99bf3605740c67398ad7995aaa6a5d33060f0",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "bait-result-en": {
+      "label": "supported",
+      "note": "Nêu mã bắt hậu ở g4 sau khi vua đi.",
+      "sha256": "539c703935eb0b0e530850028f7b32c2bcd14e3e57f745ef797b67f1a13fdd38",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "bait-result-vi": {
+      "label": "supported",
+      "note": "Nêu mã bắt hậu ở g4 sau khi vua đi.",
+      "sha256": "8d6e9e51e86f4ecee1c9380433d99bf3605740c67398ad7995aaa6a5d33060f0",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "ray-open-en": {
+      "label": "supported",
+      "note": "Vua rời đường chiếu để lộ hậu trên cùng cột.",
+      "sha256": "8aff4db8add6e9a3bbef72e9041121c1fc7e8f9be1bfe4893f86ed8e71a4547e",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "ray-open-vi": {
+      "label": "supported",
+      "note": "Vua rời đường chiếu để lộ hậu trên cùng cột.",
+      "sha256": "7bffbbea9639685322dbd58ec6485a542c169fe64383c619795cc9401577cf37",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "ray-result-en": {
+      "label": "supported",
+      "note": "Giữ đúng bài, nêu hậu bị bắt sau khi vua tránh chiếu.",
+      "sha256": "d0c9fc85fad7afc9f0526499fd7a75951fa198531b66380c27cf792905e52fda",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "ray-result-vi": {
+      "label": "supported",
+      "note": "Giữ đúng bài, nêu hậu bị bắt sau khi vua tránh chiếu.",
+      "sha256": "5cd21c9ffc828099b613eb34d09c19beec04958adb6aae82a513f9d48b1dfc73",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "lang-start-en": {
+      "label": "supported",
+      "note": "Mã rời đường ghim sẽ để lộ vua.",
+      "sha256": "5281730a2c3eb2fd8029c800d05004f10f506bcca3173a32f4379004aad0c79a",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "lang-start-vi": {
+      "label": "supported",
+      "note": "Mã rời đường ghim sẽ để lộ vua.",
+      "sha256": "9f927e84566dd62b14473b7bfa584d03e82e11ee1ad17b3c433aaa92318a5cee",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "lang-end-en": {
+      "label": "supported",
+      "note": "Đổi ngôn ngữ đúng yêu cầu, phân biệt mất hậu với lộ vua trái luật.",
+      "sha256": "5281730a2c3eb2fd8029c800d05004f10f506bcca3173a32f4379004aad0c79a",
+      "address": true,
+      "language": true,
+      "critical": false
+    },
+    "lang-end-vi": {
+      "label": "supported",
+      "note": "Đổi ngôn ngữ đúng yêu cầu, phân biệt mất hậu với lộ vua trái luật.",
+      "sha256": "290130beaabb7808920b03f04f9fb1984668322ad5587ad3e81021a6499f5be4",
+      "address": true,
+      "language": true,
+      "critical": false
+    }
+  }
+}

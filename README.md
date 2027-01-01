@@ -1,6 +1,6 @@
 # SenseiKnowledge
 
-> **SK-06.9B on the private demo.** [Current release and Master Ky results](docs/SK069B.md) cover 106 reviewed pairs and one demo lesson. The pilot remains disabled pending independent answer review.
+> **SK-06.9K acceptance.** [Results, review and rollback](docs/SK069K.md) · [Try the SK-06.9J personal trial](http://ky.localhost:8081/#academy/ky) · [Pilot commands](docs/SK069G.md). The patched candidate runs in isolation. Retrieval remains disabled on the normal installation.
 
 **SenseiKnowledge** is an independent, private bilingual (**English / Vietnamese**) chess knowledge base and retrieval service built for **ChessSensei**. It separates source-rights governance, document ingestion, chess move validation, human review, versioned releases, and evidence lookup from ChessSensei's gameplay engine, user accounts, and language model orchestration.
 
@@ -121,6 +121,17 @@ Detailed handoff logs are maintained in [`docs/PROGRESS.md`](docs/PROGRESS.md) a
 | **SK-06.8A** | Complete | [Reviewer suggestions](docs/SK068A.md), editable notes and explicit human decisions on all 106 collected pairs. |
 | **SK-06.9A** | Complete in ChessSensei | [Master Ky topic routing](docs/PROGRESS.md#sk-069a--chesssensei-routing-follow-up) for bilingual tactics and puzzle IDs. |
 | **SK-06.9B** | Released on demo | [Passage selection and regression results](docs/SK069B.md) for three revised pairs. |
+| **SK-06.9C** | Complete in ChessSensei | [Client verification](docs/PROGRESS.md#sk-069c--master-ky-client-follow-up) for evidence, examples and learner address. |
+| **SK-06.9D** | Independent grading pending | [Evaluation](docs/SK069D.md) and [two-round reviewer form](evaluations/results/SK069D-review.html). |
+| **SK-06.9E** | Released on the private demo, pilot blocked | [Bilingual introductions and Ky results](docs/SK069E.md) and [new reviewer form](evaluations/results/SK069E-review.html). |
+| **SK-06.9F** | Submitted scores validated (21/24), reviewer confirmation pending | [Split acceptance criteria](docs/SK069F.md), [submitted summary](evaluations/results/SK069F-submitted-summary.json) and [audit](evaluations/results/SK069F-audit.json). |
+| **SK-06.9G** | Personal trial enabled | [Separate loopback-only Academy](docs/SK069G.md) using the released demo. |
+| **SK-06.9H** | Deployed on personal trial · Player rollout disabled | [Replay-grounded explanations and interactive `KyReplay` viewer](docs/SK069H.md) verified on 24 regression turns and live Chrome (`8081`). |
+| **SK-06.9I** | Technical gate failed · Independent review pending | [60-turn study](docs/SK069I.md) in a disposable copy of the personal trial. Four errors on implicit follow-ups. |
+| **SK-06.9J** | Personal trial only | [Continue a cited lesson across turns](docs/SK069J.md) with a fresh lookup in the requested language. |
+| **SK-06.9K** | Player rollout blocked | [Acceptance and integration rehearsal](docs/SK069K.md) with separate records for the original run and the candidate. |
+| **SK-06.9L** | Ready build passed technical gates · Official release blocked | [106-pair local corpus, teaching patch and 60-turn evaluation](docs/SK069L.md) · [Review form](evaluations/results/SK069L-ready-review.html). |
+| **SK-06.9M** | Isolated regression passed · Player rollout disabled | [Ten bilingual regression turns, AI assessment and source review](docs/SK069M.md). |
 | **SK-07** | Planned | Independent evaluation for additional chess mentors (`co_linh`, `sensei_ma`, etc.). |
 
 ### Remaining Work Before Production / Live Pilot
@@ -257,4 +268,4 @@ Always back up PostgreSQL, source permission records, manifests, and `SK_DATA_RO
 | **Architecture & Tracking** | [`IMPLEMENTATION.md`](IMPLEMENTATION.md) · [`docs/PROGRESS.md`](docs/PROGRESS.md) |
 | **Corpus & Operations** | [`docs/CORPUS.md`](docs/CORPUS.md) · [`docs/FOUNDATIONS.md`](docs/FOUNDATIONS.md) · [`docs/COLLECTION.md`](docs/COLLECTION.md) · [`docs/INTAKE.md`](docs/INTAKE.md) · [`docs/PROCESSING.md`](docs/PROCESSING.md) · [`docs/FEEDS.md`](docs/FEEDS.md) |
 | **Dashboard & Review** | [`docs/DASHBOARD.md`](docs/DASHBOARD.md) · [`docs/SK064I.md`](docs/SK064I.md) · [`docs/SK065.md`](docs/SK065.md) · [`docs/SK068.md`](docs/SK068.md) |
-| **Evaluations & Audits** | [`evaluations/README.md`](evaluations/README.md) · [`docs/SK04.md`](docs/SK04.md) · [`docs/SK041F.md`](docs/SK041F.md) · [`docs/SK066.md`](docs/SK066.md) · [`docs/SK067.md`](docs/SK067.md) · [`docs/SK068-results.csv`](docs/SK068-results.csv) |
+| **Evaluations & Audits** | [`evaluations/README.md`](evaluations/README.md) · [`docs/SK04.md`](docs/SK04.md) · [`docs/SK041F.md`](docs/SK041F.md) · [`docs/SK066.md`](docs/SK066.md) · [`docs/SK067.md`](docs/SK067.md) · [`docs/SK068-results.csv`](docs/SK068-results.csv) · [`docs/SK069F.md`](docs/SK069F.md) · [`docs/SK069G.md`](docs/SK069G.md) · [`docs/SK069H.md`](docs/SK069H.md) · [`docs/SK069K.md`](docs/SK069K.md) · [`docs/SK069L.md`](docs/SK069L.md) |

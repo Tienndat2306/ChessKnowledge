@@ -1,0 +1,38 @@
+{
+  "run": "486ba33a14e131fc7336aeee49915d2ea588bc4009068e6a6eba1b6ae236014a",
+  "release": "lex-420b3f1dfa274405ae4d43711d1004cc",
+  "arm": "lexical",
+  "questions": 24,
+  "positives": 16,
+  "gaps": 8,
+  "answers": 13,
+  "abstentions": 8,
+  "language": 24,
+  "address": 24,
+  "critical": 0,
+  "invalid_citations": 0,
+  "labels": {
+    "supported": 13,
+    "abstain": 8,
+    "partial": 3
+  },
+  "failed_turns": [
+    "pawn-decoy-en",
+    "pawn-decoy-vi",
+    "knight-block-vi"
+  ],
+  "failed": [],
+  "passed": 21,
+  "by_language": {
+    "en": {
+      "passed": 11,
+      "total": 12
+    },
+    "vi": {
+      "passed": 10,
+      "total": 12
+    }
+  },
+  "source": "Submitted SK-06.9F review export",
+  "deployment_changed": false
+}

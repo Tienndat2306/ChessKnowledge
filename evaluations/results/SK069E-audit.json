@@ -1,0 +1,122 @@
+{
+  "followup": {
+    "study": "sk069e-new",
+    "run": "67d434c34675fbfc94c6ac122711429fe1e61bc965e04078a20bd3138081d503",
+    "release": "lex-420b3f1dfa274405ae4d43711d1004cc",
+    "review": "pending",
+    "decision": "keep_disabled",
+    "questions": 24,
+    "positives": 16,
+    "gaps": 8,
+    "direct_top1": 16,
+    "direct_recall3": 16,
+    "direct_gap": 8,
+    "lookups": 22,
+    "positive_lookups": 16,
+    "ky_recall2": 16,
+    "citations": 16,
+    "invalid_citations": 0,
+    "fallback": 8,
+    "turn_ms": {
+      "median": 7716.26,
+      "p95": 12526.07,
+      "max": 16265.37
+    },
+    "direct_ms": {
+      "median": 9.2,
+      "p95": 12.89,
+      "max": 13.26
+    },
+    "lookup_ms": {
+      "median": 37.72,
+      "p95": 68.98,
+      "max": 146.25
+    },
+    "max_supported_turns": 24,
+    "failed": [
+      "fallback"
+    ],
+    "fallback_on_answerable": 0,
+    "fallback_on_gaps": 8
+  },
+  "replay1": {
+    "study": "sk069e-replay1",
+    "run": "3be296f0cbb497c82d737837f6893a74641ed89c272bfd5c37d7edb909a95606",
+    "release": "lex-420b3f1dfa274405ae4d43711d1004cc",
+    "review": "pending",
+    "decision": "keep_disabled",
+    "questions": 24,
+    "positives": 16,
+    "gaps": 8,
+    "direct_top1": 16,
+    "direct_recall3": 16,
+    "direct_gap": 8,
+    "lookups": 22,
+    "positive_lookups": 16,
+    "ky_recall2": 16,
+    "citations": 16,
+    "invalid_citations": 0,
+    "fallback": 8,
+    "turn_ms": {
+      "median": 6749.99,
+      "p95": 13651.24,
+      "max": 15111.15
+    },
+    "direct_ms": {
+      "median": 16.45,
+      "p95": 35.14,
+      "max": 42.86
+    },
+    "lookup_ms": {
+      "median": 36.61,
+      "p95": 119.79,
+      "max": 134.42
+    },
+    "max_supported_turns": 24,
+    "failed": [
+      "fallback"
+    ],
+    "fallback_on_answerable": 0,
+    "fallback_on_gaps": 8
+  },
+  "replay2": {
+    "study": "sk069e-replay2",
+    "run": "00619848750732f5711ba70726188760acf5aceea237d3e54790afdb83c6cbe3",
+    "release": "lex-420b3f1dfa274405ae4d43711d1004cc",
+    "review": "pending",
+    "decision": "keep_disabled",
+    "questions": 24,
+    "positives": 16,
+    "gaps": 8,
+    "direct_top1": 16,
+    "direct_recall3": 16,
+    "direct_gap": 8,
+    "lookups": 22,
+    "positive_lookups": 16,
+    "ky_recall2": 16,
+    "citations": 16,
+    "invalid_citations": 0,
+    "fallback": 8,
+    "turn_ms": {
+      "median": 4636.22,
+      "p95": 7496.12,
+      "max": 7616.96
+    },
+    "direct_ms": {
+      "median": 10.33,
+      "p95": 13.52,
+      "max": 14.13
+    },
+    "lookup_ms": {
+      "median": 21.85,
+      "p95": 37.41,
+      "max": 94.1
+    },
+    "max_supported_turns": 24,
+    "failed": [
+      "fallback"
+    ],
+    "fallback_on_answerable": 0,
+    "fallback_on_gaps": 8
+  }
+}

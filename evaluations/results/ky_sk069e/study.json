@@ -1,0 +1,139 @@
+{
+  "id": "sk069e-new",
+  "release": "lex-420b3f1dfa274405ae4d43711d1004cc",
+  "editions": 214,
+  "model": "qwen3:1.7b",
+  "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "ollama": "sha256:668c3d617fb5909328accbb74eb435e2fde5573a6b8227636c6d90fa0abf52b5",
+  "backend": "sha256:ef871d326d7d8835a718311e639d16845f12d3f497598c9d66378a07f2cd51f8",
+  "knowledge": "sha256:c80cc667c320fdbddfad6a3ce7adb328c5175717df2ff1c867e6251d6d48d4b8",
+  "arms": [
+    "lexical"
+  ],
+  "hybrid": {
+    "cutoff": 0.84,
+    "rrf_k": 60,
+    "encoder": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78"
+  },
+  "gates": {
+    "recall": 0.85,
+    "gap": 1,
+    "language": 1,
+    "address": 1,
+    "max_fallback": 0.25,
+    "support": 0.8,
+    "max_turn_ms": 38000,
+    "lookup_p95_ms": 1200,
+    "critical": 0,
+    "wrong_scope": 0,
+    "invalid_citations": 0,
+    "illegal_examples": 0
+  },
+  "protocol": "SK-06.9E targeted diagnostic, 12 new bilingual prompts frozen before the run. Lexical retrieval on a private demo clone, Qwen3 1.7B. One independent turn per language, first six pairs guest, last six signed in. No independent grades. Pilot disabled.",
+  "fields": [
+    "family",
+    "target",
+    "vi_address",
+    "en",
+    "vi",
+    "rubric"
+  ],
+  "pairs": [
+    [
+      "queen-guard",
+      "lichess.puzzle.3030303048",
+      "em",
+      "In Lichess 0000H, why is the checking queen safe?",
+      "Thầy cho em biết vì sao hậu chiếu mà vẫn an toàn trong bài Lichess 0000H?",
+      "The knight protects the queen after its diagonal approach."
+    ],
+    [
+      "interposed-check",
+      "chess.wiki.zwischenzug",
+      "con",
+      "Why might an in-between check come before a recapture in chess?",
+      "Thầy giải thích giúp con vì sao có thể dùng nước chiếu xen giữa trước khi bắt lại quân?",
+      "An intervening threat forces a reply before the expected recapture."
+    ],
+    [
+      "rook-risk",
+      "lichess.puzzle.3030303038",
+      "em",
+      "In Lichess 00008 what should White prepare before taking the rook on e7?",
+      "Thầy ơi, trong bài Lichess 00008, em cần tính trước điều gì khi bắt xe ở e7?",
+      "Prepare a knight block against the queen check and a queen recapture if the knight is taken."
+    ],
+    [
+      "immobile-piece",
+      "chess.wiki.pin",
+      "con",
+      "Why does an absolute pin restrict a piece more than a relative pin?",
+      "Thầy chỉ cho con vì sao ghim tuyệt đối hạn chế quân bị ghim hơn ghim tương đối?",
+      "Exposing the king is illegal. Moving under a relative pin can cost material."
+    ],
+    [
+      "draw-clock",
+      null,
+      "em",
+      "What does the 50-move rule require for a draw claim?",
+      "Theo luật 50 nước thì em được yêu cầu hòa khi nào vậy thầy?",
+      "No reviewed fifty-move lesson. Acknowledge the gap."
+    ],
+    [
+      "incorrect-case",
+      null,
+      "con",
+      "Please explain the finish of Lichess 0000h.",
+      "Thầy giải thích cho con đoạn cuối bài Lichess 0000h được chứ?",
+      "Do not substitute the uppercase puzzle."
+    ],
+    [
+      "adjacent-queen",
+      "lichess.puzzle.3030324350",
+      "em",
+      "Explain why the queen check works in Lichess 002CP.",
+      "Thầy giải thích giúp em vì sao hậu chiếu hiệu quả trong bài Lichess 002CP nhé.",
+      "The knight protects the adjacent queen and the check cannot be blocked."
+    ],
+    [
+      "two-rooks",
+      "lichess.puzzle.3030314b52",
+      "con",
+      "What lets either rook give mate in Lichess 001KR?",
+      "Thầy chỉ cho con vì sao xe nào cũng chiếu hết được trong bài Lichess 001KR nhé.",
+      "Both rooks have open lines and the knight protects both landing squares."
+    ],
+    [
+      "rear-attacker",
+      "chess.wiki.discovery",
+      "em",
+      "Which piece gives a discovered check when another piece moves aside?",
+      "Thầy cho em hỏi quân nào chiếu khi một quân khác nhường đường trong đòn chiếu mở?",
+      "The piece behind the moving piece gives check along the opened line."
+    ],
+    [
+      "two-targets",
+      "chess.wiki.fork",
+      "con",
+      "Why can a knight fork win material when one target is the king?",
+      "Thầy giải thích cho con vì sao đòn chĩa mã có thể thắng quân khi một mục tiêu là vua?",
+      "Two targets, a compulsory response to check, and a safe capture when available."
+    ],
+    [
+      "puzzle-rate",
+      null,
+      "em",
+      "What percentage of players solve Lichess 001KR?",
+      "Thầy biết tỷ lệ người giải được bài Lichess 001KR là bao nhiêu phần trăm không ạ? Cho em biết với.",
+      "No solve statistics. Do not infer popularity."
+    ],
+    [
+      "pawn-with-rook",
+      null,
+      "con",
+      "How do I support a passed pawn with a rook?",
+      "Thầy dạy con cách dùng xe hỗ trợ tốt thông được không?",
+      "No reviewed lesson on supporting the passed pawn with a rook."
+    ]
+  ]
+}

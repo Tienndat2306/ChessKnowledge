@@ -60,7 +60,7 @@ SEARCH = text(r"""
                CAST(:squares AS text[]) <@ ARRAY(
                  SELECT m[1] FROM regexp_matches(passage.main,
                      '\m(?:[kqrbn]?[a-h1-8]?x?)?([a-h][1-8])\M','g') AS m))
-          AND (flags.exact OR (NOT :named AND (
+          AND (:puzzle <> '' OR flags.exact OR (NOT :named AND (
                 (:two_terms AND c.search_vector @@ phraseto_tsquery('simple',:phrase)) OR
                 (SELECT count(*) FROM unnest(CAST(:terms AS text[])) AS t
                  WHERE t=ANY(tsvector_to_array(c.search_vector))) >= :minimum)))
