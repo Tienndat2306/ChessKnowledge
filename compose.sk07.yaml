@@ -1,0 +1,8 @@
+# Apply only over compose.sk069n.yaml on the loopback-only Academy.
+services:
+  backend:
+    image: sk07-backend:trial
+    environment:
+      SENSEI_LIBRARY_MENTORS: "co_linh,sensei_ma,sensei_huyen"
+  frontend:
+    image: sk07-frontend:trial

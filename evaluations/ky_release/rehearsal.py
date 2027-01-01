@@ -14,11 +14,8 @@ from .score import check
 from .sk069k import CANDIDATE, protocol
 
 
-def stage_candidate(chess, folder, *, final=False, regression=False):
+def stage_patch(chess, folder, patch):
     """Apply the reviewed patch only in a newly created directory, outside Git."""
-    patch = ROOT / "integrations/chesssensei/SK069K.patch"
-    check(digest(patch) == "64bbc520beeb83f2a64a781661202a4f5580b0b9066df3e181591d612012e555",
-          "Candidate patch changed")
     chess, folder = chess.resolve(strict=True), folder.resolve()
     check(chess not in folder.parents, "Use a staging directory outside ChessSensei")
     folder.mkdir()
@@ -35,6 +32,15 @@ def stage_candidate(chess, folder, *, final=False, regression=False):
     env["GIT_CEILING_DIRECTORIES"] = str(folder.parent)
     subprocess.run(["git", "apply", "--no-index", "--whitespace=error", str(patch)],
                    check=True, cwd=folder, env=env)
+    return env
+
+
+def stage_candidate(chess, folder, *, final=False, regression=False):
+    """Apply the archived candidate to its original ChessSensei baseline."""
+    patch = ROOT / "integrations/chesssensei/SK069K.patch"
+    check(digest(patch) == "64bbc520beeb83f2a64a781661202a4f5580b0b9066df3e181591d612012e555",
+          "Candidate patch changed")
+    env = stage_patch(chess, folder, patch)
     check("test_multiple_guards_on_a_checking_queen" in
           (folder / "backend/tests/test_ky_teaching.py").read_text("utf8"), "Patch not applied")
     if final or regression:

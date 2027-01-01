@@ -88,7 +88,7 @@ Keep bulk data outside Git under `D:\Data_Mining\SenseiKnowledgeData`. Ignore `.
 | SK-06.9K | [Final acceptance and ChessSensei integration rehearsal](docs/SK069K.md). | Freeze a new bilingual bank, require all eight linked citations, preserve failures and distinguish regression from fresh independent evaluation. Rehearse the private bridge and rollback before a separate release decision. |
 | SK-06.9L | [Standardize 106-pair local corpus and teaching candidate](docs/SK069L.md). | Exclude demo pairs from the candidate release, fix SK-06.9K partial explanations and cold-start behavior in an isolated patch, rehearse bridge and rollback, and require fresh independent grading before any official rollout. |
 | SK-06.9M | [Repair puzzle routing and teaching details](docs/SK069M.md). | Verify exact case, abstention, counterchecks and tactical explanations in isolation. Keep the release decision separate. |
-| SK-07 | Evaluate additional mentors for chess only. | Each chess mentor passes its own rights, policy, language and quality checks. |
+| SK-07 | [Shared chess library trial](docs/SK07.md) for Ky, Linh, Ma and Huyen on 8081. | Each chess mentor passes its own rights, policy, language and quality checks. |
 
 **First coding session.** Complete SK-01 and a failing SK-02 test for the opening example below. Do not change ChessSensei during SK-01. Record the implemented commands, contract version and remaining work in the new repository's `docs/PROGRESS.md` at each handoff.
 
